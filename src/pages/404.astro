@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+// A record about missing evidence should not be smug about a missing page, but it can at
+// least be useful: offer the three indexes rather than a dead end.
+const people = await getCollection('people');
+const sources = await getCollection('sources');
+---
+
+<Base title="Not found — The Reeves" description="No page at this address.">
+  <h1>Not in the record</h1>
+  <p class="standfirst">There is no page at this address.</p>
+
+  <p>
+    That may be a mistyped link, or it may be somebody this record does not yet hold. If it is
+    the second, it belongs on the
+    <a href="/about#what-is-still-open">list of things still open</a>.
+  </p>
+
+  <ul class="ways">
+    <li><a href="/#pedigree">The pedigree</a> — everyone, and how they connect</li>
+    <li><a href="/people">All {people.length} people</a>, nearest generation first</li>
+    <li><a href="/things">Things &amp; places</a> — the crest, the wreck, the parishes</li>
+    <li><a href="/sources">All {sources.length} sources</a>, and how far each has been checked</li>
+  </ul>
+</Base>
+
+<style>
+  .standfirst {
+    font-size: var(--step-1);
+    color: var(--ink-soft);
+    margin-top: 1.2rem;
+  }
+  .ways {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+  }
+  .ways li {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+</style>

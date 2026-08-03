@@ -1,0 +1,36 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "reeve-family-tree",
+  "compatibility_date": "2026-08-03",
+
+  // No `main`. This is a static Astro build with no server routes, so the Worker runtime is
+  // only serving assets — Cloudflare handles that without a script entrypoint.
+  "assets": {
+    "directory": "./dist",
+    // Astro emits a real 404.html; let Cloudflare serve it rather than rewriting unknown
+    // paths to index.html, which would make every typo look like the homepage.
+    "not_found_handling": "404-page"
+  },
+
+  "observability": { "enabled": true, "head_sampling_rate": 1 }
+
+  // ---- the address ---------------------------------------------------------------------
+  //
+  // reevehunt.com is NOT in this Cloudflare account (ac28e6ba…). Its nameservers point at
+  // Cloudflare (braden/emely.ns.cloudflare.com) and it currently serves the D60 puzzle hunt,
+  // but neither the zone nor a `reeve-hunt` Worker is visible to this login — so the zone
+  // belongs to a different Cloudflare account.
+  //
+  // To serve this site there, do ONE of:
+  //   a) `wrangler login` as the account that owns the zone, then uncomment the block below;
+  //   b) move the zone into this account (Cloudflare dashboard → add site → re-verify
+  //      nameservers at the registrar), then uncomment the block below.
+  //
+  // Adding a custom_domain that another Worker already holds will fail until that Worker's
+  // route is removed, so the hunt's routes must be detached first.
+  //
+  // "routes": [
+  //   { "pattern": "reevehunt.com", "custom_domain": true },
+  //   { "pattern": "www.reevehunt.com", "custom_domain": true }
+  // ]
+}
