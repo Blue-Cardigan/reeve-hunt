@@ -39,12 +39,12 @@
       <div class="ledger-head">Entered in the return</div>
       <dl>
         <div><dt>Salary</dt><dd>£45</dd></div>
-        <div><dt>Share of seizures</dt><dd id="sz-share">£60</dd></div>
-        <div class="ledger-total"><dt>Declared income</dt><dd id="sz-declared">£105</dd></div>
+        <div><dt>Share of seizures</dt><dd id="sz-share">£54</dd></div>
+        <div class="ledger-total"><dt>Declared income</dt><dd id="sz-declared">£99</dd></div>
       </dl>
       <div class="ledger-head ledger-head--off">Not entered anywhere</div>
       <dl>
-        <div><dt id="sz-off-label">—</dt><dd id="sz-off">£0</dd></div>
+        <div><dt id="sz-off-label">Nothing</dt><dd id="sz-off">£0</dd></div>
       </dl>
     </div>
 
@@ -58,7 +58,7 @@
     </p>
   </div>
   <div class="widget-foot">
-    The structure — small fixed salary plus a share of condemned seizures — is on the record.
+    The structure, a small fixed salary plus a share of condemned seizures, is on the record.
     The pounds are illustrative, not Law Simms's own accounts, which do not survive.
   </div>
 </div>
@@ -140,7 +140,7 @@
 
       verdict.innerHTML =
         mode === 'paid'
-          ? `He books <strong>${seized}</strong> seizure${seized === 1 ? '' : 's'} and earns <strong>£${SALARY + shareValue + hush}</strong>. His return shows <strong>£${SALARY + shareValue}</strong> — and looks exactly like a return from a quiet stretch of coast.`
+          ? `He books <strong>${seized}</strong> seizure${seized === 1 ? '' : 's'} and earns <strong>£${SALARY + shareValue + hush}</strong>. His return shows <strong>£${SALARY + shareValue}</strong>, which looks exactly like a return from a quiet stretch of coast.`
           : `He books <strong>${seized}</strong> seizure${seized === 1 ? '' : 's'} and earns <strong>£${SALARY + shareValue}</strong>, all of it declared. In a lean year that return is indistinguishable from a bought man's.`;
     };
 

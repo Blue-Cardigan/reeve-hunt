@@ -28,7 +28,7 @@ const MAX = 11;
         ROWS.map((r) => (
           <div>
             <div class="row" style="justify-content:space-between">
-              <span><strong>{r.who}</strong> <span class="muted">— {r.note}</span></span>
+              <span><strong>{r.who}</strong> <span class="muted">({r.note})</span></span>
               <span class="readout">£{r.m}M</span>
             </div>
             <div style="height:8px;background:var(--paper-sunk);border-radius:4px;overflow:hidden;margin-top:.25rem">
@@ -39,7 +39,7 @@ const MAX = 11;
       }
       <div>
         <div class="row" style="justify-content:space-between">
-          <span><strong>John and Peter</strong> <span class="muted">— what reached the next generation</span></span>
+          <span><strong>John and Peter</strong> <span class="muted">(what reached the next generation)</span></span>
           <span class="readout">a cottage</span>
         </div>
         <div style="height:8px;background:var(--paper-sunk);border-radius:4px;margin-top:.25rem">

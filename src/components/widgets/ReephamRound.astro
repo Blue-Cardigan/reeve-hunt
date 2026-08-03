@@ -18,7 +18,7 @@
       <line x1="30" y1="100" x2="290" y2="100" stroke="currentColor" stroke-opacity="0.3" />
       <line x1="30" y1="10" x2="30" y2="100" stroke="currentColor" stroke-opacity="0.3" />
       <line x1="30" y1="45" x2="290" y2="45" stroke="var(--accent-verified)" stroke-width="2" />
-      <text x="34" y="40" font-size="9" fill="var(--accent-verified)">stipend — flat</text>
+      <text x="34" y="40" font-size="9" fill="var(--accent-verified)">stipend, flat</text>
       <line id="rp-cost" x1="30" y1="95" x2="290" y2="60" stroke="var(--seal)" stroke-width="2" />
       <text id="rp-cost-label" x="34" y="90" font-size="9" fill="var(--seal)">drugs, horse, time</text>
       <circle id="rp-dot" cx="160" cy="77" r="4" fill="var(--seal)" />
@@ -33,20 +33,20 @@
       <div class="stat">
         <span class="k">Paid by the Union</span>
         <span class="big">£90</span>
-        <span class="muted"> — whatever happens</span>
+        <span class="muted">, whatever happens</span>
       </div>
       <div class="stat">
         <span class="k">Spent on the round</span>
         <span class="big" id="rp-spend">£54</span>
-        <span class="muted" id="rp-balance"> — £36 left</span>
+        <span class="muted" id="rp-balance">, £36 left</span>
       </div>
     </div>
 
     <p style="margin-top:.9rem" id="rp-verdict"></p>
     <p class="muted">
       In many unions the medical officer bought the drugs out of his own pocket. Because the
-      Union paid the same sum however many fell ill, every hard winter meant the guardians
-      were, in a quiet accounting sense, hoping.
+      Union paid the same sum however many fell ill, a hard winter cost the guardians nothing and
+      cost him everything.
     </p>
   </div>
   <div class="widget-foot">
@@ -74,7 +74,7 @@
 
       casesOut.textContent = String(cases);
       spend.textContent = `£${spent.toFixed(0)}`;
-      balance.textContent = left >= 0 ? ` — £${left.toFixed(0)} left` : ` — £${Math.abs(left).toFixed(0)} short`;
+      balance.textContent = left >= 0 ? `, £${left.toFixed(0)} left` : `, £${Math.abs(left).toFixed(0)} short`;
       balance.style.color = left >= 0 ? '' : 'var(--seal)';
 
       verdict.textContent =
