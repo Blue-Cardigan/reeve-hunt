@@ -1,0 +1,22 @@
+# The kill-switch worker must never be served from a cache — a stale copy would keep the old
+# puzzle-hunt worker resident in browsers that have not yet updated. Browsers already bypass
+# the HTTP cache when checking a worker script, but the intermediary caches in front of this
+# origin do not, so say it explicitly.
+/sw.js
+  Cache-Control: no-store, must-revalidate
+  Content-Type: application/javascript; charset=utf-8
+
+# The hunt's manifest is gone. Anyone who "installed" it to a home screen still has a launcher
+# pointing here; make sure they get a fresh answer rather than a cached 404.
+/manifest.webmanifest
+  Cache-Control: no-store
+/manifest.json
+  Cache-Control: no-store
+
+# Content-addressed build output is safe to cache forever.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Source scans change only when a new one is added under a new name.
+/sources/*
+  Cache-Control: public, max-age=86400

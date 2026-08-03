@@ -9,6 +9,29 @@ const withWidgets = people.filter((p) => p.data.widget);
 const peopleCount = people.length;
 const thingsCount = (await getCollection('things')).length + (await getCollection('places')).length;
 const sourceCount = (await getCollection('sources')).length;
+
+/**
+ * The questions the family actually asks. Each goes to the entry that answers it — not to a
+ * search, and not to the tree. The second line is the short answer, so the list is useful
+ * even to somebody who never clicks.
+ */
+const QUESTIONS = [
+  {
+    q: 'Where did the Reeve signet come from, and is it a wyvern or a dragon?',
+    a: "Neither, strictly — it is a dragon's head, collared. And the ring is a copy.",
+    href: '/things/the-signet',
+  },
+  {
+    q: 'Are we really Reeves?',
+    a: 'Yes. Peter worried about it all his life, and the record settles it twice.',
+    href: '/people/peter-reeve',
+  },
+  {
+    q: 'How wealthy were the Reeves, and where did the money go?',
+    a: 'About £11M came in by marriage. Two generations later: a cottage with no running water.',
+    href: '/things/the-money',
+  },
+];
 ---
 
 <Base
@@ -27,6 +50,23 @@ const sourceCount = (await getCollection('sources')).length;
       comes from, and again to go and read it. <a href="/about">How this record works →</a>
     </p>
   </section>
+
+  {/*
+    The three questions the family actually asks, each going straight to the entry that
+    answers it. They lead because a pedigree is not what anybody arrives wanting — these are.
+  */}
+  <ul class="questions">
+    {
+      QUESTIONS.map((q) => (
+        <li>
+          <a href={q.href}>
+            <span class="q">{q.q}</span>
+            <span class="a">{q.a}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
 
   {/* NB: the anchor is `pedigree`, not `tree` — FamilyTree's own container owns `id="tree"`,
       and duplicating it made getElementById return this heading instead, which silently
@@ -90,5 +130,46 @@ const sourceCount = (await getCollection('sources')).length;
   .panel-sum {
     display: block;
     color: var(--ink-faint);
+  }
+
+  .questions {
+    list-style: none;
+    margin: 0 0 3.5rem;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .questions a {
+    display: block;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--seal);
+    border-radius: 4px;
+    background: var(--paper-raised);
+    text-decoration: none;
+    transition: background-color 0.12s ease, transform 0.12s ease;
+  }
+  .questions a:hover {
+    background: var(--seal-tint);
+    transform: translateY(-1px);
+  }
+  .questions .q {
+    display: block;
+    font-size: var(--step-0);
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  .questions .a {
+    display: block;
+    margin-top: 0.3rem;
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    color: var(--ink-faint);
+    line-height: 1.45;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .questions a:hover {
+      transform: none;
+    }
   }
 </style>

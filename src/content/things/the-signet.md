@@ -8,17 +8,47 @@ imageCaption: The crest, inked.
 people: [joseph-newman-reeve, duncan-reeve]
 ---
 
-The ring at the centre of the family's story is **a copy**.
+## Is it a wyvern or a dragon?
 
-The object is a **dragon's head, collared and erased** — confirmed by its owner in July 2026.
-That matches **Reeve of Norfolk** exactly, collar and all[^fairbairn-1905], which puts the
-family considerably closer to a real claim than [[the-crest|the printed record]] suggests.
+**Neither, strictly. It is a dragon's *head*** — collared and erased, confirmed by its owner in
+July 2026.
 
-Because it is a copy, it carries **no hallmark**. There is no way to date it, and therefore no
-way to work out which generation acquired the original. **Where is the original, and does it
-still exist?** Any dating now has to come from that, or from the gold watchchain seal, or from
-the old silver seal that belonged to [[edmund-reeve-sheriff|Edmund Reeve, Sheriff of Norwich]].
-None of the three has been located.
+The distinction the family has argued about is a distinction between two whole beasts: a
+**wyvern** has two legs and wings, a **dragon** has four legs. The ring carries no body at all,
+so the question as usually asked has no answer. On a bezel the size of a fingernail, a dragon's
+head is very easily called a wyvern by anyone not steeped in blazon, and that is almost certainly
+where the family's version came from.
+
+Once it is read as a head, it matches a real and documented crest exactly:
+
+| | Blazon | Match |
+|---|---|---|
+| **Reeve of Norfolk** | a dragon's head erased proper, **collared or** | **the ring** |
+| Reeve of Wigton, Norfolk | a dragon's head couped sable, bezantée, holding a lily argent | no |
+
+**The collar is the discriminator**, and the ring has one[^fairbairn-1905]. So the object on the
+hand is closer to a legitimate claim than [[the-crest|the printed record]] suggests — it is the
+printed record that is wrong, since Fairbairn in 1905 listed the Brancaster Reeves against a
+Lincolnshire family's **horse's head**, which nobody in this family has ever worn.
+
+## Where did it come from?
+
+Three seals are recorded, and **not one of them has been located**.
+
+1. **An old silver seal**, the earliest, belonging to
+   [[edmund-reeve-sheriff|Edmund Reeve, Sheriff of Norwich in 1796]] — who the 1912 letter
+   establishes was [[stephen-reeve|Stephen Reeve]]'s elder brother, and so
+   [[joseph-newman-reeve|Joseph Newman Reeve]]'s uncle[^sr-letter].
+2. **A gold fob seal** on a watchchain, engraved with a crest and the initials **J.N.R.**, in
+   Joseph's possession before his marriage in 1821 or 1822 — and used to seal the 1912 letter
+   itself[^sr-letter].
+3. **The ring worn today**, which is **a copy**.
+
+Because it is a copy it carries **no hallmark**, so it cannot be dated, and the question of which
+generation acquired the original cannot be answered from the object. **Where is the original, and
+does it still exist?** That is the single most useful open question in this record: a hallmark
+would date it, and dating it would settle whether the family were using these arms before or
+after they had any standing to.
 
 ### The seal predates the wreck
 
