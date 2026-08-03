@@ -12,25 +12,26 @@
     "not_found_handling": "404-page"
   },
 
-  "observability": { "enabled": true, "head_sampling_rate": 1 }
+  "observability": { "enabled": true, "head_sampling_rate": 1 },
+
+  // Pinned deliberately. There are two Cloudflare logins in play for this project — the
+  // reevehunt.com zone and the old `reeve-hunt` Worker live under jethro.reeve@gmail.com,
+  // NOT under jethro@primeradiant.studio. Naming the account means a deploy from the wrong
+  // login fails loudly instead of quietly publishing to the wrong place.
+  "account_id": "fbe85970caea62956a822b84d9dd865a",
 
   // ---- the address ---------------------------------------------------------------------
   //
-  // reevehunt.com is NOT in this Cloudflare account (ac28e6ba…). Its nameservers point at
-  // Cloudflare (braden/emely.ns.cloudflare.com) and it currently serves the D60 puzzle hunt,
-  // but neither the zone nor a `reeve-hunt` Worker is visible to this login — so the zone
-  // belongs to a different Cloudflare account.
+  // Cloudflare issues and renews the certificate and manages the DNS record itself; there is
+  // no proxied A record to maintain.
   //
-  // To serve this site there, do ONE of:
-  //   a) `wrangler login` as the account that owns the zone, then uncomment the block below;
-  //   b) move the zone into this account (Cloudflare dashboard → add site → re-verify
-  //      nameservers at the registrar), then uncomment the block below.
-  //
-  // Adding a custom_domain that another Worker already holds will fail until that Worker's
-  // route is removed, so the hunt's routes must be detached first.
-  //
-  // "routes": [
-  //   { "pattern": "reevehunt.com", "custom_domain": true },
-  //   { "pattern": "www.reevehunt.com", "custom_domain": true }
-  // ]
+  // These two hostnames were previously custom domains on the `reeve-hunt` Worker (the D60
+  // puzzle hunt). They were detached from it on 2026-08-03 and attached here. The hunt Worker
+  // itself still exists, with its HuntDO Durable Object and its state intact — it is simply no
+  // longer addressable at this domain. A custom domain can only be held by one Worker at a
+  // time, so it had to be released there before it could be claimed here.
+  "routes": [
+    { "pattern": "reevehunt.com", "custom_domain": true },
+    { "pattern": "www.reevehunt.com", "custom_domain": true }
+  ]
 }
