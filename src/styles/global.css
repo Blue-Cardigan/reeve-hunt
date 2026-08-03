@@ -31,6 +31,15 @@
       serif;
     --font-ui: ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
 
+    /*
+     * The reading column. Widened in steps rather than fluidly, because a measure that
+     * drifts with the viewport gives every window a slightly different line-break rhythm.
+     *
+     * The ceiling is 46rem — about 78 characters at the body size. Past that, prose this
+     * long gets hard to track from the end of one line to the start of the next, which is
+     * the whole reason a measure exists. Anything that genuinely wants more room (the
+     * pedigree, the embedded scans) breaks out with .wide instead.
+     */
     --measure: 34rem;
     --step--1: clamp(0.82rem, 0.79rem + 0.14vw, 0.9rem);
     --step-0: clamp(1.03rem, 0.99rem + 0.2vw, 1.15rem);
@@ -39,6 +48,20 @@
     --step-3: clamp(1.95rem, 1.6rem + 1.7vw, 3rem);
 
     color-scheme: light dark;
+  }
+
+  /* Laptops and up. */
+  @media (min-width: 62rem) {
+    :root {
+      --measure: 41rem;
+    }
+  }
+
+  /* Large desktop displays, where 41rem starts to look marooned in the middle. */
+  @media (min-width: 88rem) {
+    :root {
+      --measure: 46rem;
+    }
   }
 
   @media (prefers-color-scheme: dark) {
