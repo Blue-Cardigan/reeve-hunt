@@ -408,6 +408,18 @@
     border-radius: 3px;
     background: var(--paper-sunk);
   }
+  /*
+   * Portraits are taller than they are wide, and at full column width a 3:4 print runs past
+   * the bottom of the viewport, so the caption and the whole biography start below the fold.
+   * Cap the height and centre what is then a narrower image.
+   */
+  figure img[height] {
+    max-height: 70vh;
+    width: auto;
+    max-width: 100%;
+    margin-inline: auto;
+    display: block;
+  }
   figcaption {
     font-family: var(--font-ui);
     font-size: var(--step--1);

@@ -6,8 +6,8 @@ kinship: collateral
 generation: 1
 father: adolphus-reeve
 mother: mary-durell-barnes
-portrait: ../../assets/people/peter-and-john-reeve.jpg
-portraitCaption: Peter and John Reeve. Undated.
+portrait: ../../assets/people/peter-reeve-portrait.jpg
+portraitCaption: Peter Reeve. Undated studio portrait.
 portraitSource: photo-captions
 summary: Grew up in the Brancaster cottage; doubted the name all his life
 birthOrder: 2
@@ -34,7 +34,7 @@ That is the whole of it: no birth year, no death year, no occupation, no address
 clearest case of a pattern that runs through the last part of this record, which is that
 **family history gets harder as it gets closer.** The 1786 murder of [[john-raven|John Raven]] is
 documented down to the pattern of nails in a footprint. Peter, who was alive within living memory
-and whose children are alive now, is a face in an undated photograph beside his brother.
+and whose children are alive now, is an undated studio portrait and a first name.
 
 ## Are we really Reeves?
 

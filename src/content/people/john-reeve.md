@@ -2,15 +2,17 @@
 name: John Reeve
 qualifier: the mathematician
 shortName: John Reeve
-dates: fl. 1957–1969
+dates: fl. 1954–1969
 trade: Mathematician
 place: Reading; King's College London
 kinship: spine
 generation: 1
 father: adolphus-reeve
 mother: mary-durell-barnes
-portrait: ../../assets/people/peter-and-john-reeve.jpg
-portraitCaption: Peter and John Reeve. Undated.
+portrait: ../../assets/people/john-reeve-graduation-1954.jpg
+portraitCaption: >-
+  John Reeve in academic dress, signed "John" and dated 19 March 1954. The gown and hood make
+  this a graduation portrait.
 portraitSource: photo-captions
 summary: Proved Pick's theorem has no 3D version, then built one anyway
 widget: reeve-tetrahedron
@@ -19,6 +21,9 @@ birthOrder: 1
 
 He grew up in a Brancaster cottage with no running water, and published a result that carries his
 name in every textbook on lattice geometry.
+
+His full name was **John Edmund Reeve**, which is why the papers are signed
+**J. E. Reeve**[^photo-captions].
 
 **Pick's theorem**, in the plane, is one of the tidiest facts in mathematics: draw a polygon
 whose corners sit on grid points, count the points inside (*I*) and on the boundary (*B*), and its
@@ -38,7 +43,9 @@ working three-dimensional formula**, got by counting on finer lattices and bring
 characteristic, and he extended it two years later in a further note[^reeve-plms-1957]
 [^reeve-jlms-1959]. He broke the easy generalisation and then built the harder replacement.
 
-He was at the **University of Reading** when the 1957 paper appeared[^reeve-plms-1957]. He moved
+A portrait of him in gown and hood is signed *"John"* and dated **19 March
+1954**[^photo-captions], so he had graduated by then. He was at the **University of Reading**
+when the 1957 paper appeared[^reeve-plms-1957]. He moved
 to **King's College London**, where he had taken his own doctorate under Bernard Scott, and
 supervised at least two students there: **Peter Giblin** (1968) and **Roger Fenn** (1969), whose
 own academic descendants now number in the dozens[^math-genealogy].
@@ -49,8 +56,10 @@ he arranged for Colin Rourke to come and lecture the seminar on it[^fenn-rourke-
 small thing, and it is the shape of a good supervisor: he noticed what his students could not get
 in London, and went and fetched it.
 
-His birth and death dates are not recorded in the family's papers, and have not been established
-from any public record. The probate calendar would settle them, but it is indexed by year of
+His birth and death dates are still not recorded in the family's papers, and have not been
+established from any public record. The 1954 photograph narrows the birth: a first degree taken
+that year puts it somewhere around the early 1930s, though that is inference from a gown and not
+a date from a register. The probate calendar would settle the death, but it is indexed by year of
 death, and that is precisely the thing nobody has written down.
 
 His sons were **[[dominic-reeve|Dominic]]**, **[[david-reeve|David]]**,
