@@ -65,7 +65,7 @@ const relations: Array<[string, typeof all]> = [
 ---
 
 <Base
-  title={`${label(person)} — The Reeves`}
+  title={`${label(person)} · The Reeves`}
   description={person.data.summary}
 >
   <article>
@@ -130,7 +130,7 @@ const relations: Array<[string, typeof all]> = [
               <span>
                 <a href={`/people/${p.id}`}>{p.data.name}</a>
                 {p.data.qualifier && <>, {p.data.qualifier}</>}
-                <> — {p.data.summary.toLowerCase()}</>
+                <> · {p.data.summary.toLowerCase()}</>
               </span>
             </div>
           ))

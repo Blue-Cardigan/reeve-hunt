@@ -11,13 +11,12 @@ A Leith smack running the London–Edinburgh packet service, lost on a sandbank 
 1833**[^shipwreck-brancaster].
 
 What killed the passengers was a decision, not the sandbank. The captain sent **eleven women and
-children** below to their berths and **failed to batten the hatches**. Seas smashed the
-skylights and filled the women's cabin. **Everyone inside drowned. Every man on deck reached the
+children** below to their berths and **failed to batten the hatches**. Seas smashed the skylights
+and filled the women's cabin. **Everyone inside drowned. Every man on deck reached the
 beach.**[^shipwreck-brancaster]
 
-Survivors were put up at the Ship Hotel. The bodies were laid out in St Mary's church,
-Brancaster, and by the time they arrived they had already been searched and
-stripped[^brancaster-annals].
+Survivors were put up at the Ship Hotel. The bodies were laid out in St Mary's church, Brancaster,
+and by the time they arrived they had already been searched and stripped[^brancaster-annals].
 
 **Susanna Roche and four-year-old Alexander Roche** share a grave in the churchyard. The worn
 headstone records that their persons were stripped of every valuable and their property

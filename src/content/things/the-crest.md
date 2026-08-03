@@ -13,11 +13,15 @@ people: [edmund-reeve-sheriff, joseph-newman-reeve, simms-reeve]
 The family bears **a dragon's head, erased and collared**. The interesting question is whether
 they were ever entitled to it, and the honest answer has changed twice in the last year.
 
-### It is not a wyvern
+### Wyvern or dragon?
 
-A wyvern has two legs and wings; a dragon has four legs. The family object is a **head**, which
-settles the argument before it starts. On a signet bezel the size of a fingernail, a dragon's
-head is very easily called a wyvern by anyone not steeped in blazon.
+A wyvern has two legs and wings; a dragon has four legs. Read as a **head**, the family object is
+neither, and the argument stops before it starts. On a signet bezel the size of a fingernail, a
+dragon's head is very easily called a wyvern by anyone not steeped in blazon.
+
+Everything below assumes the head reading, which is the family's own. The magnified photographs
+taken in 2026 do not settle it: see [[the-signet|the signet ring]], where what may be a wing and a
+leg would make it a whole beast instead, and no recorded Reeve crest is a whole beast.
 
 ### No Reeve family bears a wyvern, and two bear a dragon's head
 
@@ -40,8 +44,8 @@ Fairbairn 1905 has two consecutive lines:
 > **Reeve, Simms, of Brancaster, Norf., same crest and motto.**[^fairbairn-1905]
 
 So in 1905 the Brancaster Reeves were publicly listed under **a Lincolnshire family's horse's
-head**, not a wyvern, and not even a dragon. That looks like an editor matching by surname, and
-it is the one demonstrably wrong thing in the whole story.
+head**, not a wyvern, and not even a dragon. That looks like an editor matching by surname, and it
+is the one demonstrably wrong thing in the whole story.
 
 ### And the vetted list leaves them out
 
@@ -61,15 +65,14 @@ bearer named Reeve since 1840.**
 
 ### Where that leaves it
 
-Assumed arms were completely normal. Fox-Davies described the mechanism in 1895: arms *"found
-for 3s. 6d. at an heraldic stationer's"*, then quoted in Burke's as belonging to a family of the
-same name, which family were promptly claimed as ancestors[^fox-davies]. There was no legal
-consequence, the Court of Chivalry did not sit between 1737 and 1954, and the Armorial
-Bearings tax charged you for *using* arms without asking whether you were entitled to them.
+Assumed arms were completely normal. Fox-Davies described the mechanism in 1895: arms *"found for
+3s. 6d. at an heraldic stationer's"*, then quoted in Burke's as belonging to a family of the same
+name, which family were promptly claimed as ancestors[^fox-davies]. There was no legal consequence,
+since the Court of Chivalry did not sit between 1737 and 1954, and the Armorial Bearings tax
+charged you for *using* arms without asking whether you were entitled to them.
 
 [[simms-reeve|Simms Reeve QC]], head of the family, wrote the doubt down himself: *"I heard from
 my father that the Sheriff had an old silver seal with the arms we bear (rightly or wrongly)
-engraved upon it."*[^sr-letter] The Sheriff in question —
-[[edmund-reeve-sheriff|Edmund Reeve, Sheriff of Norwich in 1796]], was
-[[stephen-reeve|Stephen Reeve]]'s elder brother, which places the earliest known bearer of these
-arms squarely inside the family rather than beside it.
+engraved upon it."*[^sr-letter] The Sheriff in question, [[edmund-reeve-sheriff|Edmund Reeve,
+Sheriff of Norwich in 1796]], was [[stephen-reeve|Stephen Reeve]]'s elder brother, which places
+the earliest known bearer of these arms squarely inside the family rather than beside it.

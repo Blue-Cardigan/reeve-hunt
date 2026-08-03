@@ -21,8 +21,8 @@ The younger son of **[[adolphus-reeve|Adolphus Edmund Reeve]]** and
 brother **[[john-reeve|John]]** were brought up largely by their mother, in a cottage that had
 been their father's and in which Mary held a life interest[^family-research]. The money that
 should have been there had gone; family tradition says his parents gambled it
-away[^family-research]. Whatever the cause, the arithmetic of his childhood is not in dispute.
-See [[the-money|the money]].
+away[^family-research]. Whatever the cause, the arithmetic of his childhood is not in dispute. See
+[[the-money|the money]].
 
 Something was caught on the way down. **[[muriel-reeve|Muriel]]**, his grandfather's second wife
 and no blood relation to him at all, left something to Peter and John[^family-research].
@@ -30,11 +30,11 @@ and no blood relation to him at all, left something to Peter and John[^family-re
 His children are **[[elizabeth-reeve|Elizabeth]]**, **[[jennifer-reeve|Jennifer]]** and
 **[[christopher-reeve|Christopher]]**.
 
-**And that is the whole of it.** No birth year, no death year, no occupation, no address. He is
-the clearest case of the pattern that runs through the last part of this record: **family
-history gets harder as it gets closer.** The 1786 murder of [[john-raven|John Raven]] is
-documented down to the pattern of nails in a footprint. Peter, who was alive within living
-memory and whose children are alive now, is a face in an undated photograph beside his brother.
+That is the whole of it: no birth year, no death year, no occupation, no address. He is the
+clearest case of a pattern that runs through the last part of this record, which is that
+**family history gets harder as it gets closer.** The 1786 murder of [[john-raven|John Raven]] is
+documented down to the pattern of nails in a footprint. Peter, who was alive within living memory
+and whose children are alive now, is a face in an undated photograph beside his brother.
 
 ## Are we really Reeves?
 
@@ -58,24 +58,24 @@ his son. **The descent is intact**, and Peter was a Reeve.
 
 There is a real abandonment in the family, one generation earlier. **[[sarah-dodman|Sarah]]**,
 Josephine's mother, married twice, moved to Jersey, was widowed, appears to have left her
-stepchildren, handed her daughter to a childless aunt in London, moved to Devon, and did not
-come to Josephine's wedding, where she goes entirely unmentioned[^norfolk-news-1889].
+stepchildren, handed her daughter to a childless aunt in London, moved to Devon, and did not come
+to Josephine's wedding, where she goes entirely unmentioned[^norfolk-news-1889].
 
 A woman left behind, a daughter raised by somebody else, an Irish surname that stops. Repeated
 down two generations, that becomes a story about the wrong woman.
 
 ### Why it matters
 
-It is the second of the family's two myths, the other being the tale that explains the
-nickname. Both were carried for generations by people who believed them, and both are settled by
-paperwork: a birth record and a wedding column in this case, a court record in the other.
+It is the second of the family's two myths, the other being the tale that explains the nickname.
+Both were carried for generations by people who believed them, and both are settled by paperwork:
+a birth record and a wedding column in this case, a court record in the other.
 
-Peter could have had the answer in an afternoon at any point in his life. Nobody looked.
+Peter could have had the answer in an afternoon at any point in his life, and nobody looked.
 
 ---
 
 **Open.** No eulogy, obituary or death notice for him has been located, and the two candidates
-found online (a 1930–2009 grave at Merrow in Surrey, and an undated memorial page) have
-nothing tying them to the Reeves, and are **not** him on any evidence held here. A death year
-from the family would unlock the probate calendar, which is indexed by year of death and cannot
-be searched without one.
+found online (a 1930–2009 grave at Merrow in Surrey, and an undated memorial page) have nothing
+tying them to the Reeves, and are **not** him on any evidence held here. A death year from the
+family would unlock the probate calendar, which is indexed by year of death and cannot be searched
+without one.

@@ -20,7 +20,7 @@ const entries = (
           <li id={`source-${slug}`}>
             <a href={`/sources/${slug}`}>{entry.data.title}</a>
             {!entry.data.checked && (
-              <> — <span class="chip chip--reported">not independently checked</span></>
+              <> · <span class="chip chip--reported">not independently checked</span></>
             )}
           </li>
         ))}

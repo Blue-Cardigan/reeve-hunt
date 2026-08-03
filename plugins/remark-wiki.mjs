@@ -11,7 +11,7 @@ import { visit } from 'unist-util-visit';
  *
  * An unresolved link is NOT silently dropped. It renders as a visible broken reference and
  * logs a warning, because a family record whose links quietly stop working is worse than one
- * that admits it. See STYLE-GUIDE.md §6.
+ * that admits it.
  */
 
 const COLLECTIONS = ['people', 'things', 'places'];

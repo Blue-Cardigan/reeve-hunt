@@ -12,26 +12,26 @@ mother: mary-durell-barnes
 portrait: ../../assets/people/peter-and-john-reeve.jpg
 portraitCaption: Peter and John Reeve. Undated.
 portraitSource: photo-captions
-summary: Proved that Pick's theorem has no 3D version — then built one anyway
+summary: Proved Pick's theorem has no 3D version, then built one anyway
 widget: reeve-tetrahedron
 birthOrder: 1
 ---
 
-He grew up in a Brancaster cottage with no running water, and published a result that carries
-his name in every textbook on lattice geometry.
+He grew up in a Brancaster cottage with no running water, and published a result that carries his
+name in every textbook on lattice geometry.
 
 **Pick's theorem**, in the plane, is one of the tidiest facts in mathematics: draw a polygon
-whose corners sit on grid points, count the points inside (*I*) and on the boundary (*B*), and
-its area is exactly **I + B/2 − 1**. No measuring. Just counting. The obvious next question is
-whether the same trick works in three dimensions.
+whose corners sit on grid points, count the points inside (*I*) and on the boundary (*B*), and its
+area is exactly **I + B/2 − 1**. No measuring. Just counting. The obvious next question is whether
+the same trick works in three dimensions.
 
 It does not, and John Reeve is the man who proved it. In *On the volume of lattice polyhedra*,
 published in the *Proceedings of the London Mathematical Society* in **1957**, he produced a
-family of tetrahedra with vertices at (0,0,0), (1,0,0), (0,1,0) and **(1,1,r)**. Every one of
-them has exactly four lattice points — the four corners — and no others anywhere on the surface
-or inside. And the volume is **r/6**, which grows without limit[^reeve-plms-1957]. The counting
-stays the same while the solid gets arbitrarily large, so no formula of Pick's kind can possibly
-exist. They are called the **[[reeve-tetrahedra|Reeve tetrahedra]]**[^reeve-tetrahedra-wiki].
+family of tetrahedra with vertices at (0,0,0), (1,0,0), (0,1,0) and **(1,1,r)**. Every one of them
+has exactly four lattice points, its own corners, and no others anywhere on the surface or inside.
+And the volume is **r/6**, which grows without limit[^reeve-plms-1957]. The counting stays the
+same while the solid gets arbitrarily large, so no formula of Pick's kind can possibly exist. They
+are called the **[[reeve-tetrahedra|Reeve tetrahedra]]**[^reeve-tetrahedra-wiki].
 
 The part usually left out is that he did not stop at the demolition. **The same paper supplies a
 working three-dimensional formula**, got by counting on finer lattices and bringing in the Euler
@@ -44,10 +44,10 @@ supervised at least two students there: **Peter Giblin** (1968) and **Roger Fenn
 own academic descendants now number in the dozens[^math-genealogy].
 
 Fenn left the only first-hand description of him at work. Reeve ran a **topology seminar** at
-King's for his own and other students, and because geometric topology was then uncommon in
-London he arranged for Colin Rourke to come and lecture the seminar on it[^fenn-rourke-memoir].
-It is a small thing, and it is the shape of a good supervisor: he noticed what his students
-could not get in London, and went and fetched it.
+King's for his own and other students, and because geometric topology was then uncommon in London
+he arranged for Colin Rourke to come and lecture the seminar on it[^fenn-rourke-memoir]. It is a
+small thing, and it is the shape of a good supervisor: he noticed what his students could not get
+in London, and went and fetched it.
 
 His birth and death dates are not recorded in the family's papers, and have not been established
 from any public record. The probate calendar would settle them, but it is indexed by year of

@@ -19,7 +19,9 @@ npm install && npm run dev
 | `public/sources/` | Scans and PDFs, served as citation targets and embedded inline. |
 | `reference/` | The upstream D60 puzzle-hunt record this was built from, kept for provenance. |
 
-`STYLE-GUIDE.md` is the contract every entry follows. Read it before writing a biography.
+Prose follows the `deslop` skill (`~/.claude/skills/deslop`). No em dashes, no tricolons on
+autopilot, no dramatic fragments, no rhetorical questions answered on the spot. Say the fact and
+stop.
 
 ## Writing prose
 
@@ -44,10 +46,10 @@ restart**.
 Every claim is `verified` (checked against the source text), `reported` (secondary, or the
 family's own papers) or `unproved` (the record does not establish it). The distinction is carried
 in the prose itself, not only in the citation, and a reported fact must never lose its
-attribution. See `STYLE-GUIDE.md` §4.
+attribution.
 
-People also carry a `placement` field, which is the certainty of their **position in the
-pedigree** — a different question from how well documented their life is. Anything other than
+People also carry a `placement` field: the certainty of their **position in the pedigree**,
+which is a different question from how well documented their life is. Anything other than
 `verified` requires a `placementNote` saying what would settle it; the schema enforces this.
 
 ## The tree

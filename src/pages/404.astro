@@ -8,20 +8,20 @@ const people = await getCollection('people');
 const sources = await getCollection('sources');
 ---
 
-<Base title="Not found — The Reeves" description="No page at this address.">
+<Base title="Not found · The Reeves" description="No page at this address.">
   <h1>Not in the record</h1>
   <p class="standfirst">There is no page at this address.</p>
 
   <p>
     That may be a mistyped link, or it may be somebody this record does not yet hold. If it is
-    the second, it belongs on the
+    the second, it belongs on the{' '}
     <a href="/about#what-is-still-open">list of things still open</a>.
   </p>
 
   <ul class="ways">
-    <li><a href="/#pedigree">The pedigree</a> — everyone, and how they connect</li>
+    <li><a href="/#pedigree">The pedigree</a>, everyone and how they connect</li>
     <li><a href="/people">All {people.length} people</a>, nearest generation first</li>
-    <li><a href="/things">Things &amp; places</a> — the crest, the wreck, the parishes</li>
+    <li><a href="/things">Things &amp; places</a>, the crest, the wreck, the parishes</li>
     <li><a href="/sources">All {sources.length} sources</a>, and how far each has been checked</li>
   </ul>
 </Base>

@@ -14,13 +14,13 @@ The trams were not early work the firm happened to pick up. **They are the reaso
 exists.**
 
 Norwich then declined to have any. There were **never any horse trams in the city**, and no tram
-ran until **July 1900** — twenty years after the partnership was formed to service them. In
+ran until **July 1900**, twenty years after the partnership was formed to service them. In
 **1883** the Norwich Tramways Bill, promoted by the Hallidie Patent Cable Tramways Corporation
 (Andrew Hallidie being the man behind the San Francisco cable cars), was opposed by the Town
-Council, who petitioned against it *in its entirety*, citing the nuisance and discomfort of
-their construction and working. Norwich came within a committee vote of cable cars. The Norwich
-Electric Tramways were eventually promoted in the 1890s, the streets dug in 1898–99, and the
-system opened in 1900.
+Council, who petitioned against it *in its entirety*, citing the nuisance and discomfort of their
+construction and working. Norwich came within a committee vote of cable cars. The Norwich Electric
+Tramways were eventually promoted in the 1890s, the streets dug in 1898–99, and the system opened
+in 1900.
 
 So **the firm outlasted its own reason for existing**, by a wide margin. It merged with the
 Cambridge firm Francis & Co in **1987** to become Mills & Reeve Francis, and is now a major UK

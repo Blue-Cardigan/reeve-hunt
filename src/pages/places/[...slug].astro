@@ -19,7 +19,7 @@ const related = people.filter((p) =>
 );
 ---
 
-<Base title={`${entry.data.name} — The Reeves`} description={entry.data.summary}>
+<Base title={`${entry.data.name} · The Reeves`} description={entry.data.summary}>
   <article>
     <header class="masthead">
       <span class="qualifier">
@@ -54,7 +54,7 @@ const related = people.filter((p) =>
         {related.map((p) => (
           <div class="connection">
             <span class="rel">{p.data.qualifier ?? 'In the family'}</span>
-            <span><a href={`/people/${p.id}`}>{p.data.name}</a> — {p.data.summary.toLowerCase()}</span>
+            <span><a href={`/people/${p.id}`}>{p.data.name}</a> · {p.data.summary.toLowerCase()}</span>
           </div>
         ))}
       </section>

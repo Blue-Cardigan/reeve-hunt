@@ -2,10 +2,10 @@
 name: The signet ring
 kind: object
 dates: original lost; the copy is undated
-summary: A dragon's head, collared and erased — and a copy, so undateable
+summary: A dragon's head, collared and erased, and a copy, so undateable
 image: ../../assets/objects/crest-ring.jpg
 imageCaption: >-
-  The bezel under magnification. The engraving is intaglio — cut into the metal — so it reads
+  The bezel under magnification. The engraving is intaglio, cut into the metal, so it reads
   reversed and hollow here; the wax impression on the crest page shows it the right way round.
 people: [joseph-newman-reeve, duncan-reeve]
 ---
@@ -18,20 +18,20 @@ The family's own identification, given by its owner in July 2026, is **a dragon'
 and erased**. Read that way it matches a documented crest exactly, and everything below follows.
 
 The photographs complicate it. In the wax impression the head and the banded neck are plain, and
-so is a ragged termination at the foot consistent with **erased**. But there is also a long
-curved element down the left of the field, and shapes at the lower edge that read as a limb. If
-those are a **wing and a leg**, the device is not a head at all but a **whole beast**, and that
-matches no recorded Reeve crest.
+so is a ragged termination at the foot consistent with **erased**. But there is also a long curved
+element down the left of the field, and shapes at the lower edge that read as a limb. If those are
+a **wing and a leg**, the device is not a head at all but a **whole beast**, and that matches no
+recorded Reeve crest.
 
 That is an observation about a photograph, not a determination. It wants a herald, or better
 impressions taken in flat raking light against a plain ground. Until then this page carries the
 owner's reading and the doubt together, because the difference decides whether the family were
 close to a real claim or not.
 
-The distinction the family has argued about is between two whole beasts: a **wyvern** has two
-legs and wings, a **dragon** has four legs. If the device is a head, the question as usually
-asked has no answer. And on a bezel this size a dragon's head is easily called a wyvern by
-anyone not steeped in blazon, which is the likeliest origin of the family's version.
+The distinction the family has argued about is between two whole beasts: a **wyvern** has two legs
+and wings, a **dragon** has four legs. If the device is a head, the question as usually asked has
+no answer. And on a bezel this size a dragon's head is easily called a wyvern by anyone not
+steeped in blazon, which is the likeliest origin of the family's version.
 
 Once it is read as a head, it matches a real and documented crest exactly:
 
@@ -61,8 +61,8 @@ Three seals are recorded, and **not one of them has been located**.
 Because it is a copy it carries **no hallmark**, so it cannot be dated, and the question of which
 generation acquired the original cannot be answered from the object. **Where is the original, and
 does it still exist?** That is the single most useful open question in this record: a hallmark
-would date it, and dating it would settle whether the family were using these arms before or
-after they had any standing to.
+would date it, and dating it would settle whether the family were using these arms before or after
+they had any standing to.
 
 ### The seal predates the wreck
 
@@ -74,17 +74,16 @@ explicit:
 > which was worn upon his watchchain with crest and his initials, J.N.R. engraved on it with
 > which I seal this letter."*[^sr-letter]
 
-The crest was in use **a decade before** the wreck, and an older silver seal existed before
-that.
+The crest was in use **a decade before** the wreck, and an older silver seal existed before that.
 
-One caveat the letter itself imposes: it says the seal carried *"crest and his initials"*, it
-does not say **which** crest.
+One caveat the letter itself imposes: it says the seal carried *"crest and his initials"*, it does
+not say **which** crest.
 
 ### A grocer with a seal is not remarkable
 
-Before gummed envelopes and the Penny Post of 1840, a letter was folded and closed with wax, so
-a seal was ordinary equipment for anybody who wrote letters. A fob seal on a watchchain, a
-stone in a swivel mount, engraved to order, was standard male jewellery for tradesmen as much
-as gentry, and a city grocer handled deeds, bonds, bills and parish papers.
+Before gummed envelopes and the Penny Post of 1840, a letter was folded and closed with wax, so a
+seal was ordinary equipment for anybody who wrote letters. A fob seal on a watchchain, a stone in
+a swivel mount, engraved to order, was standard male jewellery for tradesmen as much as gentry,
+and a city grocer handled deeds, bonds, bills and parish papers.
 
 The seal itself is unremarkable. The crest engraved on it is not.

@@ -9,7 +9,7 @@ const unproved = people.filter((p) => p.data.placement !== 'verified');
 ---
 
 <Base
-  title="How this record works — The Reeves"
+  title="How this record works · The Reeves"
   description="What is verified, what is reported, what is unproved, and what is still missing."
 >
   <h1>How this record works</h1>
@@ -46,7 +46,7 @@ const unproved = people.filter((p) => p.data.placement !== 'verified');
 
   <p>
     The rule that matters most: <strong>a reported fact is never laundered into a verified one
-    by dropping its attribution.</strong> This family has carried two false stories about itself
+    by dropping its attribution.</strong> Our family has carried two false stories about itself
     for generations. The difference between what is known and what is repeated is the whole
     subject.
   </p>
@@ -69,7 +69,7 @@ const unproved = people.filter((p) => p.data.placement !== 'verified');
   <h2>Cross-references</h2>
   <p>
     People, places and things are linked on first mention, with the relationship named, so you
-    can tell who somebody is without opening the link. The
+    can tell who somebody is without opening the link. The{' '}
     <a href="/#pedigree">pedigree</a> is the backbone; everything else hangs off it.
   </p>
 
@@ -84,7 +84,7 @@ const unproved = people.filter((p) => p.data.placement !== 'verified');
     This record grew out of a puzzle hunt written for a sixtieth birthday, which mixed real
     history with invented narrative. <strong>None of the invented material has been carried
     over.</strong> The blue codebook, the sealed letters, the courtroom speeches, the smuggling
-    plot — all of it was fiction, and none of it appears here. What remains is what a source
+    plot: all of it was fiction, and none of it appears here. What remains is what a source
     says.
   </p>
 
@@ -98,7 +98,7 @@ const unproved = people.filter((p) => p.data.placement !== 'verified');
       unproved.map((p) => (
         <li>
           <a href={`/people/${p.id}`}>{p.data.name}</a>
-          {p.data.qualifier && <>, {p.data.qualifier}</>} — {p.data.placement}
+          {p.data.qualifier && <>, {p.data.qualifier}</>} · {p.data.placement}
         </li>
       ))
     }
@@ -124,7 +124,7 @@ const unproved = people.filter((p) => p.data.placement !== 'verified');
       manorial descent has not been checked.
     </li>
     <li>
-      <strong>Adolphus Reeve.</strong> No occupation, no marriage date, no probate entry — only
+      <strong>Adolphus Reeve.</strong> No occupation, no marriage date, no probate entry, only
       two dates off the back of a photograph. A birth registration, a marriage certificate and a
       1911 or 1921 census return would close most of it.
     </li>
@@ -137,7 +137,7 @@ const unproved = people.filter((p) => p.data.placement !== 'verified');
       generations is now blocked behind these. The probate calendar and the GRO death index are
       both free to search but both are indexed <em>by year of death</em>, so neither can be
       queried until someone in the family supplies one. With a year, probate would give the date,
-      the address and who benefited — which in turn usually names a spouse.
+      the address and who benefited, which in turn usually names a spouse.
     </li>
     <li>
       <strong>Ten drowned or eleven?</strong> The press reports an inquiry into ten women and

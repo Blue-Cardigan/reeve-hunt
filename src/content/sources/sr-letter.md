@@ -12,15 +12,15 @@ Edmund"*, dated from Brancaster Hall, King's Lynn, on **29 November 1912**, and 
 affectionate uncle, Simms Reeve."*
 
 It is the single most important document in this record. It is the source for the descent from
-Stephen Reeve, for the kinship of Edmund Reeve the Sheriff, for Law Simms's orphaned childhood
-and the building of Brancaster Hall, for the Marryat connection, for the gold seal that predates
-the wreck, and for the family's admission that they bear their arms *"rightly or wrongly"*.
+Stephen Reeve, for the kinship of Edmund Reeve the Sheriff, for Law Simms's orphaned childhood and
+the building of Brancaster Hall, for the Marryat connection, for the gold seal that predates the
+wreck, and for the family's admission that they bear their arms *"rightly or wrongly"*.
 
 ### Who wrote it, and the date problem
 
-The internal evidence is unambiguous. The writer calls Joseph Newman Reeve *"my father"*,
-Stephen Reeve and Law Simms *"my grandfather"*, and addresses Edmund as his nephew. That makes
-him a son of Joseph Newman Reeve and uncle to Edmund Reeve the solicitor — which is
+The internal evidence is unambiguous. The writer calls Joseph Newman Reeve *"my father"*, Stephen
+Reeve and Law Simms *"my grandfather"*, and addresses Edmund as his nephew. That makes him a son
+of Joseph Newman Reeve and uncle to Edmund Reeve the solicitor. That is
 **Simms Reeve QC**, and no one else.
 
 But Simms Reeve QC is recorded as having died in **1905**, seven years before the date on this
@@ -33,6 +33,6 @@ It has not been settled, and no prose on this site dates the letter without sayi
 
 ### What it does not do
 
-It is the family's own account of itself, written to rebut the antiquary Walter Rye's charge
-that the pedigree was invented. Most of it has held up where it has been checked. It is still
-one family's testimony about itself, and single-source claims are labelled as such throughout.
+It is the family's own account of itself, written to rebut the antiquary Walter Rye's charge that
+the pedigree was invented. Most of it has held up where it has been checked. It is still one
+family's testimony about itself, and single-source claims are labelled as such throughout.

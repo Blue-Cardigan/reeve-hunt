@@ -9,7 +9,8 @@ summary: John's eldest son
 birthOrder: 1
 ---
 
-Dominic is a child of [[john-reeve|John Reeve]] and appears here as a name and a place in the descent.
+Dominic is a child of [[john-reeve|John Reeve]] and appears here as a name and a place in the
+descent.
 
 Living members of the family carry no biography, no dates and no photographs on this site. See
 [how this record works](/about#living-people).

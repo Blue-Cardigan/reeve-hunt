@@ -18,7 +18,7 @@ wicked mind / Who shot him and his life he quick resigned."*[^burnham-epitaph]
 His killer was gibbeted beside the Burnham–Creake road at a place **still called Shilling's
 Piece**[^raven-annals].
 
-The inn at Burnham Market — then the **Pitt Arms**, now the Hoste — stabled Light Dragoons in
+The inn at Burnham Market, then the **Pitt Arms** and now the Hoste, stabled Light Dragoons in
 1783, when regiments and naval vessels coming home from the American war were turned on the
 Norfolk smuggling gangs[^norfolk-smugglers].
 

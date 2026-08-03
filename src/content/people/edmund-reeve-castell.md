@@ -15,7 +15,7 @@ birthOrder: 1
 He exists in this record for one reason: he married **[[elizabeth-castell|Elizabeth Castell]]**,
 and hers is the only French line the family has.
 
-Nothing else about him is established — not his dates, not his trade, and not how he connects to
+Nothing else about him is established: not his dates, not his trade, and not how he connects to
 the documented descent that begins with [[stephen-reeve|Stephen Reeve]] in Suffolk. He is one of
 **four Edmund Reeves** in this pedigree who are constantly conflated with one another, and the
 furthest upstream of them.

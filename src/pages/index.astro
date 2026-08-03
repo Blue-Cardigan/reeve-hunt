@@ -11,14 +11,14 @@ const thingsCount = (await getCollection('things')).length + (await getCollectio
 const sourceCount = (await getCollection('sources')).length;
 
 /**
- * The questions the family actually asks. Each goes to the entry that answers it — not to a
- * search, and not to the tree. The second line is the short answer, so the list is useful
+ * The questions the family actually asks. Each goes to the entry that answers it, not to a
+ * search and not to the tree. The second line is the short answer, so the list is useful
  * even to somebody who never clicks.
  */
 const QUESTIONS = [
   {
     q: 'Where did the Reeve signet come from, and is it a wyvern or a dragon?',
-    a: "Neither, strictly — it is a dragon's head, collared. And the ring is a copy.",
+    a: "Neither, strictly. It is a dragon's head, collared, and the ring is a copy.",
     href: '/things/the-signet',
   },
   {
@@ -53,7 +53,7 @@ const QUESTIONS = [
 
   {/*
     The three questions the family actually asks, each going straight to the entry that
-    answers it. They lead because a pedigree is not what anybody arrives wanting, these are.
+    answers it. They lead because a pedigree is not what anybody arrives wanting. These are.
   */}
   <ul class="questions">
     {
@@ -78,8 +78,8 @@ const QUESTIONS = [
 
   <h2>Illustrated panels</h2>
   <p class="muted" style="margin-bottom:1rem">
-    Each direct ancestor has one thing worth understanding, a rule, a mechanism, a piece of
-    arithmetic. These are those.
+    Each direct ancestor has one thing worth understanding: a rule, or a piece of arithmetic.
+    These are those.
   </p>
   <ul class="panel-list">
     {

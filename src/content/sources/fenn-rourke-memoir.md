@@ -11,7 +11,7 @@ A memoir by **Roger Fenn** about the topologist Colin Rourke, which incidentally
 seminar for his own and other students.
 
 Because geometric topology was then uncommon in London, Reeve arranged for Rourke to come and
-lecture the seminar on it. It is the only first-hand description of him as a working
-mathematician located so far.
+lecture the seminar on it. It is the only first-hand description of him as a working mathematician
+located so far.
 
 It gives no dates for him, and says nothing about his retirement or death.

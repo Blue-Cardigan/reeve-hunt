@@ -22,7 +22,7 @@ const KIND_LABEL: Record<string, string> = {
 const isImage = source.data.scan && /\.(jpe?g|png|webp)$/i.test(source.data.scan);
 ---
 
-<Base title={`${source.data.title} — Sources`} description={source.data.short}>
+<Base title={`${source.data.title} · Sources`} description={source.data.short}>
   <article>
     <header class="masthead">
       <span class="qualifier">{KIND_LABEL[source.data.kind] ?? source.data.kind}</span>
