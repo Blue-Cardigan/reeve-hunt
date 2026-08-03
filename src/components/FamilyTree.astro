@@ -28,16 +28,44 @@ while (cursor) {
   cursor = cursor.data.father ? byId.get(cursor.data.father.id) : undefined;
 }
 
+/**
+ * Order within a row: band, then which parent you hang from, then birth order.
+ *
+ * The middle term matters. Without it, siblings from two different families interleave —
+ * John's four sons and Peter's three children sorted together by birth order alone, so the
+ * row read Dominic, Elizabeth, David, Jennifer… Grouping by the parent's own position in the
+ * row above keeps each family together and stops the descent lines crossing.
+ *
+ * The living generation is deliberately excluded from the descent-line band. Duncan is on the
+ * direct line and still gets the highlight, but promoting him to the front of the row would
+ * lift him out of birth order and away from his brothers, which is a worse lie about the
+ * family than the highlight is a truth about the pedigree.
+ */
+const order = new Map<string, number>();
 const rows = gens.map((g) => {
   const inGen = people.filter((p) => p.data.generation === g);
-  // Sort: descent line first, then other direct ancestors, then collateral. Within each
-  // band, birth order. This keeps couples adjacent without needing a marriage layout engine.
-  const rank = (p: (typeof people)[number]) =>
-    descent.has(p.id) ? 0 : p.data.kinship === 'spine' ? 1 : 2;
-  return {
-    generation: g,
-    people: inGen.sort((a, b) => rank(a) - rank(b) || a.data.birthOrder - b.data.birthOrder),
+
+  const band = (p: (typeof people)[number]) =>
+    p.data.kinship === 'living' ? 2 : descent.has(p.id) ? 0 : p.data.kinship === 'spine' ? 1 : 2;
+
+  // Where this person's parent sits in the row above. Parentless nodes sort as if leftmost,
+  // which leaves the upper generations — where almost nobody has a recorded parent — in the
+  // band order they already had.
+  const parentPos = (p: (typeof people)[number]) => {
+    const f = p.data.father ? order.get(p.data.father.id) : undefined;
+    const m = p.data.mother ? order.get(p.data.mother.id) : undefined;
+    return f ?? m ?? -1;
   };
+
+  const sorted = inGen.sort(
+    (a, b) =>
+      band(a) - band(b) ||
+      parentPos(a) - parentPos(b) ||
+      a.data.birthOrder - b.data.birthOrder
+  );
+  sorted.forEach((p, i) => order.set(p.id, i));
+
+  return { generation: g, people: sorted };
 });
 
 const label = (p: (typeof people)[number]) => p.data.shortName ?? p.data.name;

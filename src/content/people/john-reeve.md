@@ -43,8 +43,18 @@ to **King's College London**, where he had taken his own doctorate under Bernard
 supervised at least two students there: **Peter Giblin** (1968) and **Roger Fenn** (1969), whose
 own academic descendants now number in the dozens[^math-genealogy].
 
-His birth and death dates are not recorded in the family's papers and have not been established
-from any public record.
+Fenn left the only first-hand description of him at work. Reeve ran a **topology seminar** at
+King's for his own and other students, and because geometric topology was then uncommon in
+London he arranged for Colin Rourke to come and lecture the seminar on it[^fenn-rourke-memoir].
+It is a small thing, and it is the shape of a good supervisor: he noticed what his students
+could not get in London, and went and fetched it.
+
+His birth and death dates are not recorded in the family's papers, and have not been established
+from any public record. The probate calendar would settle them, but it is indexed by year of
+death, and that is precisely the thing nobody has written down.
+
+His sons were **[[dominic-reeve|Dominic]]**, **[[david-reeve|David]]**,
+**[[duncan-reeve|Duncan]]** and **[[douglas-reeve|Douglas]]**, in that order.
 
 His brother was [[peter-reeve|Peter]], who spent his life worrying that they were not really
 Reeves at all.

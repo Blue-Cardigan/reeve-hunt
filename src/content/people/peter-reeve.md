@@ -35,8 +35,9 @@ What he was probably half-remembering is real, though, and belongs to the previo
 **[[sarah-dodman|Sarah]]**, Josephine's mother, was the one who disappeared — remarried, moved
 to Devon, left her daughter with a childless aunt in London, and did not come to the wedding.
 
-His dates are not recorded. Neither, in the papers this record is built from, are the names of
-his descendants; they belong on this tree and are missing from it.
+His children are **[[elizabeth-reeve|Elizabeth]]**, **[[jennifer-reeve|Jennifer]]** and
+**[[christopher-reeve|Christopher]]**, supplied by the family in August 2026; they appear on the
+tree as names only. His own dates are not recorded.
 
 It is the second of the family's two myths. Both were carried for generations, and both are
 settled by paperwork.
