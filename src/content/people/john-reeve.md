@@ -59,8 +59,13 @@ in London, and went and fetched it.
 His birth and death dates are still not recorded in the family's papers, and have not been
 established from any public record. The 1954 photograph narrows the birth: a first degree taken
 that year puts it somewhere around the early 1930s, though that is inference from a gown and not
-a date from a register. The probate calendar would settle the death, but it is indexed by year of
-death, and that is precisely the thing nobody has written down.
+a date from a register, and the photograph names no college.
+
+The registers that would settle it are not open. King's student files record date of birth, but
+they are closed for eighty years from the most recent document in the file, and the surviving
+files cover a sample of years that does not include 1954. The route that does not need a birth
+year is the **GRO birth index**, which from 1911 carries the mother's maiden name: his was
+**Barnes**[^family-research].
 
 His sons were **[[dominic-reeve|Dominic]]**, **[[david-reeve|David]]**,
 **[[duncan-reeve|Duncan]]** and **[[douglas-reeve|Douglas]]**, in that order.
