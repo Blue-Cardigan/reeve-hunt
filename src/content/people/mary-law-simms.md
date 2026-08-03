@@ -10,7 +10,7 @@ summary: The gauger's daughter, married to the grocer
 birthOrder: 1
 ---
 
-Her marriage joined the coastal half of this family to the Norwich half.
+Her marriage joined the coastal half of our family to the Norwich half.
 
 Daughter of **[[law-simms|Law Simms]]**, the Kentish orphan who ran the Excise on this coast and
 built [[brancaster-hall|Brancaster Hall]], and of **[[ann-raven|Ann Raven]]**, whose father was

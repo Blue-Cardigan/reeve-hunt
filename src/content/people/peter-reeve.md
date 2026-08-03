@@ -9,35 +9,73 @@ mother: mary-durell-barnes
 portrait: ../../assets/people/peter-and-john-reeve.jpg
 portraitCaption: Peter and John Reeve. Undated.
 portraitSource: photo-captions
-summary: Worried until his death that they were not really Reeves
+summary: Grew up in the Brancaster cottage; doubted the name all his life
 birthOrder: 2
 ---
 
-He spent his life believing the family had no right to its own name. He was wrong, and nobody
-checked the records in time to tell him.
+He was a boy in a Brancaster cottage with no running water, two generations after his
+great-grandfather had been sending wedding presents from [[brancaster-hall|the Hall]].
 
-Brother of **[[john-reeve|John Reeve]]**, son of **[[adolphus-reeve|Adolphus]]** and
-**[[mary-durell-barnes|Mary Durell Barnes]]**. The two boys grew up in a small Brancaster cottage
-with no running water, two generations after the family had been sending servants' wedding
-presents from [[brancaster-hall|Brancaster Hall]][^family-research].
+The younger son of **[[adolphus-reeve|Adolphus Edmund Reeve]]** and
+**[[mary-durell-barnes|Mary Durell Barnes]]**. Adolphus died in **1941**, so Peter and his
+brother **[[john-reeve|John]]** were brought up largely by their mother, in a cottage that had
+been their father's and in which Mary held a life interest[^family-research]. The money that
+should have been there had gone; family tradition says his parents gambled it
+away[^family-research]. Whatever the cause, the arithmetic of his childhood is not in dispute.
+See [[the-money|the money]].
 
-Peter always said that **[[josephine-mceneny|Josephine]] had been abandoned by a first husband,
-Patrick McEneny**, and that the Reeve name therefore did not properly belong to them. He worried
-about it until he died[^family-research].
-
-**It is false.** [[patrick-mceneny|Patrick McEneny]] was Josephine's *father*, not a first
-husband — confirmed by her birth record and, independently, by the newspaper report of her
-wedding, which describes her as *"only surviving child of the late Patrick McEneny
-Esq."*[^norfolk-news-1889] Josephine married [[edmund-reeve-solicitor|Edmund Reeve]] once, and
-[[adolphus-reeve|Adolphus]] was his son. The descent is intact.
-
-What he was probably half-remembering is real, though, and belongs to the previous generation:
-**[[sarah-dodman|Sarah]]**, Josephine's mother, was the one who disappeared — remarried, moved
-to Devon, left her daughter with a childless aunt in London, and did not come to the wedding.
+Something was caught on the way down. **[[muriel-reeve|Muriel]]**, his grandfather's second wife
+and no blood relation to him at all, left something to Peter and John[^family-research].
 
 His children are **[[elizabeth-reeve|Elizabeth]]**, **[[jennifer-reeve|Jennifer]]** and
-**[[christopher-reeve|Christopher]]**, supplied by the family in August 2026; they appear on the
-tree as names only. His own dates are not recorded.
+**[[christopher-reeve|Christopher]]**.
 
-It is the second of the family's two myths. Both were carried for generations, and both are
-settled by paperwork.
+**And that is the whole of it.** No birth year, no death year, no occupation, no address. He is
+the clearest case of the pattern that runs through the last part of this record: **family
+history gets harder as it gets closer.** The 1786 murder of [[john-raven|John Raven]] is
+documented down to the pattern of nails in a footprint. Peter, who was alive within living
+memory and whose children are alive now, is a face in an undated photograph beside his brother.
+
+## Are we really Reeves?
+
+The question he asked all his life, and the reason his name is on the front page of this record.
+
+**Peter always said that [[josephine-mceneny|Josephine]] had been abandoned by a first husband
+called Patrick McEneny**, and that the Reeve name therefore did not properly belong to them. He
+worried about it until he died[^family-research].
+
+### It is false, and the record says so twice
+
+**[[patrick-mceneny|Patrick McEneny]] was Josephine's father, not a first husband.** That is
+confirmed by her birth record, and independently by the newspaper report of her wedding, which
+describes her as *"only surviving child of the late Patrick McEneny Esq., of
+Dublin"*[^norfolk-news-1889].
+
+Josephine married [[edmund-reeve-solicitor|Edmund Reeve]] once. [[adolphus-reeve|Adolphus]] was
+his son. **The descent is intact**, and Peter was a Reeve.
+
+### Where the story probably came from
+
+There is a real abandonment in the family, one generation earlier. **[[sarah-dodman|Sarah]]**,
+Josephine's mother, married twice, moved to Jersey, was widowed, appears to have left her
+stepchildren, handed her daughter to a childless aunt in London, moved to Devon, and did not
+come to Josephine's wedding, where she goes entirely unmentioned[^norfolk-news-1889].
+
+A woman left behind, a daughter raised by somebody else, an Irish surname that stops. Repeated
+down two generations, that becomes a story about the wrong woman.
+
+### Why it matters
+
+It is the second of the family's two myths, the other being the tale that explains the
+nickname. Both were carried for generations by people who believed them, and both are settled by
+paperwork: a birth record and a wedding column in this case, a court record in the other.
+
+Peter could have had the answer in an afternoon at any point in his life. Nobody looked.
+
+---
+
+**Open.** No eulogy, obituary or death notice for him has been located, and the two candidates
+found online (a 1930–2009 grave at Merrow in Surrey, and an undated memorial page) have
+nothing tying them to the Reeves, and are **not** him on any evidence held here. A death year
+from the family would unlock the probate calendar, which is indexed by year of death and cannot
+be searched without one.

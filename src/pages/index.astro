@@ -24,7 +24,7 @@ const QUESTIONS = [
   {
     q: 'Are we really Reeves?',
     a: 'Yes. Peter worried about it all his life, and the record settles it twice.',
-    href: '/people/peter-reeve',
+    href: '/people/peter-reeve#are-we-really-reeves',
   },
   {
     q: 'How wealthy were the Reeves, and where did the money go?',
@@ -53,7 +53,7 @@ const QUESTIONS = [
 
   {/*
     The three questions the family actually asks, each going straight to the entry that
-    answers it. They lead because a pedigree is not what anybody arrives wanting — these are.
+    answers it. They lead because a pedigree is not what anybody arrives wanting, these are.
   */}
   <ul class="questions">
     {
@@ -68,7 +68,7 @@ const QUESTIONS = [
     }
   </ul>
 
-  {/* NB: the anchor is `pedigree`, not `tree` — FamilyTree's own container owns `id="tree"`,
+  {/* NB: the anchor is `pedigree`, not `tree`, FamilyTree's own container owns `id="tree"`,
       and duplicating it made getElementById return this heading instead, which silently
       stopped the descent lines from ever being drawn. */}
   <h2 id="pedigree">The pedigree</h2>
@@ -78,7 +78,7 @@ const QUESTIONS = [
 
   <h2>Illustrated panels</h2>
   <p class="muted" style="margin-bottom:1rem">
-    Each direct ancestor has one thing worth understanding — a rule, a mechanism, a piece of
+    Each direct ancestor has one thing worth understanding, a rule, a mechanism, a piece of
     arithmetic. These are those.
   </p>
   <ul class="panel-list">

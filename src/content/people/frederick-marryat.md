@@ -11,7 +11,7 @@ kinship: collateral
 generation: 5
 placement: reported
 placementNote: >-
-  Connected to this family only through Mary Davie of Southwold, the first wife of Stephen
+  Connected to the Reeves only through Mary Davie of Southwold, the first wife of Stephen
   Reeve — and therefore not by blood at all. The 1912 letter's "a relative and cousin of
   Captain Marryat" most likely describes a Davy kinship rather than a Marryat one.
 summary: Invented the flag code the world still uses; not actually an ancestor
@@ -19,7 +19,7 @@ widget: marryat-flags
 birthOrder: 1
 ---
 
-He is the most famous name attached to this family, and he is not a blood relation.
+He is the most famous name attached to our family, and he is not a blood relation.
 
 **Frederick Marryat RN** went to sea in **1806**, aged fourteen, under Lord Cochrane in HMS
 *Impérieuse*. He was elected **FRS at twenty-seven** — for signalling, not for seamanship. He
@@ -29,7 +29,7 @@ retired to a farm at **Langham, Norfolk** in 1843 and died there in **1848**, ag
 From 1820 to February 1822 he commanded **HMS *Rosario*** on Channel revenue duty, hunting
 smugglers, and told the Admiralty in writing that the preventive service was being run
 inefficiently. He was working out of Exmouth waters — The Maer was a landing ground, the Pole
-Sand and the Exe bar the real approach — while the Norfolk half of this family was in the same
+Sand and the Exe bar the real approach — while the Norfolk half of our family was in the same
 business from the other side. Nobody arranged that.
 
 ### The code

@@ -3,10 +3,10 @@ name: Titchwell
 county: Norfolk
 lat: 52.9600
 lon: 0.6100
-summary: Four separate threads of this family run through one small parish
+summary: Four threads of our family run through one small parish
 ---
 
-Four separate threads of this family run through this one small parish.
+Four separate threads of our family run through this one small parish.
 
 **[[anne-browne|Anne Browne]]**, who married [[simms-reeve|Simms Reeve QC]] in 1854, was of
 Titchwell[^sr-letter]. **[[martin-dodman|Martin Dodman]]**, whose granddaughter

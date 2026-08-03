@@ -20,12 +20,25 @@ const byId = new Map(people.map((p) => [p.id, p]));
 // Elizabeth Castell sits far upstream with nothing between her and Stephen Reeve.
 const gens = [...new Set(people.map((p) => p.data.generation))].sort((a, b) => b - a);
 
-/** The father-line from Duncan upwards, used to weight the centre of each row. */
+/**
+ * The highlighted line of descent.
+ *
+ * Walked upwards from BOTH John and Peter rather than from Duncan. The two brothers are
+ * equally the family's descent from Adolphus, and singling out one living branch made the
+ * tree a diagram of one person's ancestry instead of the family's. Their shared ancestors
+ * above Adolphus are the same either way, so the union is just the spine plus both brothers.
+ *
+ * Everyone below them, the living generation, is deliberately left out: see `band()` below.
+ * Highlighting some cousins and not others would say something about them that this record
+ * does not intend and could not support.
+ */
 const descent = new Set<string>();
-let cursor = byId.get('duncan-reeve');
-while (cursor) {
-  descent.add(cursor.id);
-  cursor = cursor.data.father ? byId.get(cursor.data.father.id) : undefined;
+for (const start of ['john-reeve', 'peter-reeve']) {
+  let cursor = byId.get(start);
+  while (cursor) {
+    descent.add(cursor.id);
+    cursor = cursor.data.father ? byId.get(cursor.data.father.id) : undefined;
+  }
 }
 
 /**
@@ -36,10 +49,8 @@ while (cursor) {
  * row read Dominic, Elizabeth, David, Jennifer… Grouping by the parent's own position in the
  * row above keeps each family together and stops the descent lines crossing.
  *
- * The living generation is deliberately excluded from the descent-line band. Duncan is on the
- * direct line and still gets the highlight, but promoting him to the front of the row would
- * lift him out of birth order and away from his brothers, which is a worse lie about the
- * family than the highlight is a truth about the pedigree.
+ * The living generation is excluded from the descent band, so all seven cousins sort and
+ * render alike, in birth order within their own family.
  */
 const order = new Map<string, number>();
 const rows = gens.map((g) => {
@@ -105,7 +116,7 @@ const label = (p: (typeof people)[number]) => p.data.shortName ?? p.data.name;
 </div>
 
 <p class="tree-key">
-  <span><b class="k-descent"></b> direct line of descent</span>
+  <span><b class="k-descent"></b> the line of descent</span>
   <span><b class="k-spine"></b> other direct ancestor</span>
   <span><b class="k-collateral"></b> collateral kin</span>
   <span><b class="k-unproved"></b> placement unproved</span>
@@ -173,15 +184,19 @@ const label = (p: (typeof people)[number]) => p.data.shortName ?? p.data.name;
     font-size: 0.7rem;
   }
 
-  .tree-node.is-descent {
-    border-color: var(--seal);
-    border-width: 1.5px;
-    background: var(--seal-tint);
-  }
   .tree-node.is-collateral {
     background: transparent;
     border-style: solid;
     opacity: 0.86;
+  }
+  /* After .is-collateral deliberately. Peter Reeve is collateral to Duncan but is on the
+     highlighted descent, and the two rules collide on him; the highlight has to win or he
+     renders faded next to his brother, which is the opposite of the intent. */
+  .tree-node.is-descent {
+    border-color: var(--seal);
+    border-width: 1.5px;
+    background: var(--seal-tint);
+    opacity: 1;
   }
   .tree-node.is-unproved {
     border-style: dashed;

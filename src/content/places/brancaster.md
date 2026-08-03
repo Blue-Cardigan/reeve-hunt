@@ -8,7 +8,7 @@ image: ../../assets/places/joseph-newman-reeve-law-simms-grave.jpg
 imageCaption: The grave of Joseph Newman Reeve and Law Simms.
 ---
 
-The village this family is from.
+The village the Reeves come from.
 
 It was a Roman town and port — *Branodunum* — and the harbour at **Brancaster Staithe** has been
 working ever since. Through the eighteenth and nineteenth centuries the quayside was busy with

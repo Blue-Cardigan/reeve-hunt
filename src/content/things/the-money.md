@@ -6,7 +6,7 @@ summary: Where the fortune came from, and where it went
 people: [ann-focking, edmund-reeve-solicitor, josephine-mceneny, adolphus-reeve, mary-durell-barnes, john-reeve, peter-reeve]
 ---
 
-Within two generations this family went from a sum that converts to something like **£11
+Within two generations the Reeves went from a sum that converts to something like **£11
 million** to two boys in a cottage with no running water. Both ends of that are documented. The
 middle is not.
 
@@ -31,8 +31,8 @@ Four sources, none of them the Reeve name itself.
   anybody named Reeve.
 - **A profession.** Edmund founded [[mills-and-reeve|Mills & Reeve]] in 1880 and led the Norwich
   Conservative party from 1911[^norwich-mercury-1911]. His uncle
-  [[simms-reeve|Simms Reeve QC]] took the other route — silk, the recordership of Great Yarmouth
-  for thirty-three years, the manor of Brancaster, High Sheriff of Norfolk.
+  [[simms-reeve|Simms Reeve QC]] took the other route: silk, the recordership of Great Yarmouth
+  for thirty-three years, the manor of Brancaster, and High Sheriff of Norfolk.
 - **Inheritance compounding.** [[josephine-mceneny|Josephine]] left about **£1.1M** to
   Edmund[^family-research]; [[adolphus-reeve|Adolphus]] left about **£1.4M** to his wife
   [[mary-durell-barnes|Mary Durell Barnes]], who had inherited substantially from her own family
@@ -52,7 +52,7 @@ clubbed together to send a flower vase to a family wedding, and the newspaper pr
 it[^norfolk-news-1889]. Fifty years later the family were in a cottage on the same coast.
 
 Some of it was caught on the way down. Edmund left the remainder of his estate to his second wife
-**[[muriel-reeve|Muriel]]**, who in turn left something to John and Peter — her husband's
+**[[muriel-reeve|Muriel]]**, who in turn left something to John and Peter, her husband's
 grandsons, and no blood of hers[^family-research].
 
 ## The last of the land
@@ -71,5 +71,5 @@ side[^family-research].
 
 The probate calendar is public and searchable, and it would replace every figure here with a
 recorded one. Entries for Ann Focking, Josephine, Adolphus, Mary and Muriel would establish what
-was actually left, to whom, and when — and would show whether the fall happened in one generation
-or two.
+was actually left, to whom, and when. They would also show whether the fall happened in one
+generation or two.

@@ -1,0 +1,2 @@
+# Legacy blind request. Modern browsers use the declared SVG; this stops everything else 404ing.
+/favicon.ico  /favicon-32.png  200
