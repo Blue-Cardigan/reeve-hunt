@@ -1,0 +1,30 @@
+---
+import { getEntry } from 'astro:content';
+
+interface Props {
+  slugs: string[];
+}
+const { slugs = [] } = Astro.props;
+
+const entries = (
+  await Promise.all(slugs.map(async (s) => ({ slug: s, entry: await getEntry('sources', s) })))
+).filter((e): e is { slug: string; entry: NonNullable<typeof e.entry> } => Boolean(e.entry));
+---
+
+{
+  entries.length > 0 && (
+    <section class="sources">
+      <h2>Sources</h2>
+      <ol>
+        {entries.map(({ slug, entry }) => (
+          <li id={`source-${slug}`}>
+            <a href={`/sources/${slug}`}>{entry.data.title}</a>
+            {!entry.data.checked && (
+              <> — <span class="chip chip--reported">not independently checked</span></>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}

@@ -1,0 +1,83 @@
+---
+/**
+ * The twenty-year gap.
+ *
+ * A firm founded to service a tram system that took two decades to exist is a joke that only
+ * lands if you can see the empty span. So: one timeline, one visibly empty stretch, and a
+ * running count of years the firm spent waiting.
+ */
+const EVENTS = [
+  { year: 1880, label: 'Mills & Reeve founded, to do the tram work', kind: 'firm' },
+  { year: 1883, label: 'Norwich Tramways Bill — Council petitions against it entirely', kind: 'fail' },
+  { year: 1898, label: 'Streets finally dug for electric tramways', kind: 'work' },
+  { year: 1900, label: 'First tram runs in Norwich, in July', kind: 'win' },
+  { year: 1911, label: 'Edmund Reeve elected leader of the Norwich Conservatives', kind: 'firm' },
+];
+const START = 1878;
+const END = 1914;
+const pos = (y: number) => ((y - START) / (END - START)) * 100;
+---
+
+<div class="widget" data-widget="tram">
+  <div class="widget-head">
+    <h2>Founded for a tram that had not been invented here yet</h2>
+    <span class="widget-sub">Norwich, 1880–1900</span>
+  </div>
+  <div class="widget-body">
+    <div style="position:relative;height:2.2rem;margin:.4rem 0 1.1rem">
+      <div style="position:absolute;inset:auto 0 1rem 0;height:2px;background:var(--rule)"></div>
+      <div
+        style={`position:absolute;bottom:1rem;height:6px;border-radius:3px;background:var(--seal);opacity:.25;left:${pos(1880)}%;width:${pos(1900) - pos(1880)}%`}
+        title="Twenty years with no tram to work on"
+      >
+      </div>
+      {
+        EVENTS.map((e) => (
+          <button
+            type="button"
+            data-year={e.year}
+            aria-label={`${e.year}: ${e.label}`}
+            style={`position:absolute;bottom:.55rem;left:${pos(e.year)}%;transform:translateX(-50%);width:14px;height:14px;padding:0;border-radius:50%;background:${e.kind === 'win' ? 'var(--accent-verified)' : e.kind === 'fail' ? 'var(--seal)' : 'var(--paper)'};border:2px solid ${e.kind === 'win' ? 'var(--accent-verified)' : 'var(--seal)'}`}
+          />
+        ))
+      }
+      <span style="position:absolute;bottom:0;left:0;font-size:.8em;color:var(--ink-faint)">1878</span>
+      <span style="position:absolute;bottom:0;right:0;font-size:.8em;color:var(--ink-faint)">1914</span>
+    </div>
+
+    <div class="stat" aria-live="polite">
+      <span class="k" id="tram-year">1880</span>
+      <p style="margin:.25rem 0 0" id="tram-label">
+        Mills &amp; Reeve founded, to do the tram work
+      </p>
+    </div>
+
+    <p style="margin-top:.9rem">
+      Norwich never had horse trams at all. In 1883 the city came within a committee vote of
+      being given <strong>San Francisco cable cars</strong> — the Hallidie Patent Cable Tramways
+      Corporation promoted the bill, and the Town Council petitioned against it in its entirety.
+    </p>
+    <p>
+      <strong>The firm outlasted its own reason for existing</strong>, and is still trading.
+    </p>
+  </div>
+  <div class="widget-foot">Mills &amp; Reeve's published history · Tramways Act 1870.</div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-widget="tram"]');
+  if (root) {
+    const yearOut = root.querySelector<HTMLElement>('#tram-year')!;
+    const labelOut = root.querySelector<HTMLElement>('#tram-label')!;
+    for (const dot of root.querySelectorAll<HTMLButtonElement>('[data-year]')) {
+      const show = () => {
+        const [year, ...rest] = (dot.getAttribute('aria-label') ?? '').split(': ');
+        yearOut.textContent = year;
+        labelOut.textContent = rest.join(': ');
+      };
+      dot.addEventListener('click', show);
+      dot.addEventListener('mouseenter', show);
+      dot.addEventListener('focus', show);
+    }
+  }
+</script>

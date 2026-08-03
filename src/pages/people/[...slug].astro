@@ -1,0 +1,145 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import SourceList from '../../components/SourceList.astro';
+import Widget from '../../components/Widget.astro';
+
+export async function getStaticPaths() {
+  const people = await getCollection('people');
+  return people.map((p) => ({ params: { slug: p.id }, props: { person: p } }));
+}
+
+const { person } = Astro.props;
+const { Content, remarkPluginFrontmatter } = await render(person);
+const cited: string[] = remarkPluginFrontmatter?.citedSources ?? [];
+
+const all = await getCollection('people');
+const byId = new Map(all.map((p) => [p.id, p]));
+
+const father = person.data.father ? byId.get(person.data.father.id) : undefined;
+const mother = person.data.mother ? byId.get(person.data.mother.id) : undefined;
+
+const children = all
+  .filter((p) => p.data.father?.id === person.id || p.data.mother?.id === person.id)
+  .sort((a, b) => a.data.birthOrder - b.data.birthOrder);
+
+/**
+ * Spouses are derived rather than declared on both sides. A marriage is a fact about two
+ * people, and asking an author to remember to write it twice is asking for a pedigree that
+ * disagrees with itself.
+ */
+const spouses = all.filter((p) => {
+  if (p.id === person.id) return false;
+  const shareChild = children.some(
+    (c) => c.data.father?.id === p.id || c.data.mother?.id === p.id
+  );
+  const declared =
+    person.data.spouses.some((s) => s.id === p.id) ||
+    p.data.spouses.some((s) => s.id === person.id);
+  return shareChild || declared;
+});
+
+const siblings = all
+  .filter(
+    (p) =>
+      p.id !== person.id &&
+      ((father && p.data.father?.id === father.id) || (mother && p.data.mother?.id === mother.id))
+  )
+  .sort((a, b) => a.data.birthOrder - b.data.birthOrder);
+
+const portraitSource = person.data.portraitSource
+  ? await getEntry('sources', person.data.portraitSource.id)
+  : undefined;
+
+const label = (p: (typeof all)[number]) =>
+  p.data.qualifier ? `${p.data.name}, ${p.data.qualifier}` : p.data.name;
+
+const relations: Array<[string, typeof all]> = [
+  ['Father', father ? [father] : []],
+  ['Mother', mother ? [mother] : []],
+  [spouses.length > 1 ? 'Married' : 'Married', spouses],
+  [siblings.length > 1 ? 'Siblings' : 'Sibling', siblings],
+  [children.length > 1 ? 'Children' : 'Child', children],
+];
+---
+
+<Base
+  title={`${label(person)} — The Reeves`}
+  description={person.data.summary}
+>
+  <article>
+    <header class="masthead">
+      {person.data.qualifier && <span class="qualifier">{person.data.qualifier}</span>}
+      <h1>{person.data.name}</h1>
+      <p class="dates">
+        <b>{person.data.dates}</b>
+        {person.data.trade && <> · {person.data.trade}</>}
+        {person.data.place && <> · {person.data.place}</>}
+      </p>
+    </header>
+
+    {
+      person.data.placement !== 'verified' && (
+        <aside class="note">
+          <p>
+            <span class={`chip chip--${person.data.placement}`}>
+              placement {person.data.placement}
+            </span>
+          </p>
+          <p>{person.data.placementNote}</p>
+        </aside>
+      )
+    }
+
+    {
+      person.data.portrait && (
+        <figure>
+          <Image
+            src={person.data.portrait}
+            alt={person.data.portraitCaption ?? person.data.name}
+            widths={[400, 800, 1200]}
+            sizes="(min-width: 40rem) 34rem, 100vw"
+            loading="eager"
+          />
+          <figcaption>
+            {person.data.portraitCaption}
+            {portraitSource && (
+              <> <a href={`/sources/${person.data.portraitSource!.id}`}>Source</a>.</>
+            )}
+          </figcaption>
+        </figure>
+      )
+    }
+
+    {person.data.widget && <Widget name={person.data.widget} />}
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <SourceList slugs={cited} />
+
+    <section class="connections">
+      <h2>In the pedigree</h2>
+      {
+        relations.map(([rel, people]) =>
+          people.map((p) => (
+            <div class="connection">
+              <span class="rel">{rel}</span>
+              <span>
+                <a href={`/people/${p.id}`}>{p.data.name}</a>
+                {p.data.qualifier && <>, {p.data.qualifier}</>}
+                <> — {p.data.summary.toLowerCase()}</>
+              </span>
+            </div>
+          ))
+        )
+      }
+      <div class="connection">
+        <span class="rel">In the tree</span>
+        <span><a href={`/#node-${person.id}`}>See the whole pedigree</a></span>
+      </div>
+    </section>
+  </article>
+</Base>

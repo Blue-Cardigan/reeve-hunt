@@ -1,0 +1,72 @@
+# The Reeves
+
+A sourced factual record of the Reeve family of north Norfolk. Astro static site; no runtime
+JavaScript beyond the citation tooltips and the per-ancestor widgets.
+
+```bash
+npm install && npm run dev
+```
+
+## How it is put together
+
+| Path | What it holds |
+|---|---|
+| `src/content/people/` | One markdown file per person. Frontmatter carries the pedigree links. |
+| `src/content/things/` | Objects, institutions, events and ideas — the crest, the wreck, the tetrahedra. |
+| `src/content/places/` | Brancaster, Titchwell, Reepham, Norwich, Burnham. |
+| `src/content/sources/` | The citation register. Every `[^slug]` in prose resolves to one of these. |
+| `src/components/widgets/` | One bespoke panel per direct ancestor. Registered in `Widget.astro`. |
+| `public/sources/` | Scans and PDFs, served as citation targets and embedded inline. |
+| `reference/` | The upstream D60 puzzle-hunt record this was built from, kept for provenance. |
+
+`STYLE-GUIDE.md` is the contract every entry follows. Read it before writing a biography.
+
+## Writing prose
+
+Two custom remark plugins (`plugins/`) handle the notation:
+
+```md
+his elder brother [[simms-reeve|Simms Reeve]] took the hall     ← cross-reference
+He was shot on 28 February 1786[^raven-annals].                  ← citation
+```
+
+- **Cross-references** resolve against filenames across the three content collections. An
+  unresolved link renders visibly broken and logs a build warning rather than disappearing.
+- **Citations** become numbered markers. First tap opens a tooltip with the source and whether
+  anyone has checked it; second tap goes to the source page. Without JavaScript the first tap
+  navigates.
+
+The slug index is built once at plugin construction, so **adding a new person needs a dev-server
+restart**.
+
+## The three labels
+
+Every claim is `verified` (checked against the source text), `reported` (secondary, or the
+family's own papers) or `unproved` (the record does not establish it). The distinction is carried
+in the prose itself, not only in the citation, and a reported fact must never lose its
+attribution. See `STYLE-GUIDE.md` §4.
+
+People also carry a `placement` field, which is the certainty of their **position in the
+pedigree** — a different question from how well documented their life is. Anything other than
+`verified` requires a `placementNote` saying what would settle it; the schema enforces this.
+
+## The tree
+
+Generations are laid out as rows; the descent lines are drawn client-side by measuring where the
+nodes actually landed, so the drawing cannot drift out of step with the data. Fathers get a solid
+line, mothers a dashed one, which makes visible which side of a marriage the record establishes.
+Without JavaScript the rows still read as a pedigree, minus the joining lines.
+
+## What is deliberately absent
+
+This grew out of a puzzle hunt that mixed real history with invented narrative. **None of the
+invented material was carried over.** Living people appear on the tree as names, with no
+biography, dates or photographs.
+
+## Commands
+
+| Command | Action |
+| :--- | :--- |
+| `npm run dev` | Dev server at `localhost:4321` |
+| `npm run build` | Build to `./dist/` |
+| `npm run preview` | Preview the build |

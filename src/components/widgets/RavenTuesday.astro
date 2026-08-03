@@ -1,0 +1,115 @@
+---
+/**
+ * The evidence that hanged John Shilling.
+ *
+ * Three physical objects convicted a man in 1786 without a single witness to the act. Laying
+ * them out as things you turn over — and then showing that they still do not answer *why* —
+ * is the honest shape of this story: the identity was settled, the motive never was.
+ */
+const EVIDENCE = [
+  {
+    id: 'horn',
+    label: 'A powder horn',
+    where: 'Behind the hedge, with a coat',
+    proves: 'Somebody had waited there with a loaded gun. This was not a chance encounter.',
+  },
+  {
+    id: 'prints',
+    label: 'Footprints in snow',
+    where: 'From the hedge to the Hare Inn at Docking',
+    proves:
+      'A distinctive pattern of nails in the sole. The snow that morning held the track, and the track led to a door.',
+  },
+  {
+    id: 'shot',
+    label: 'Loose shot in a pocket',
+    where: "On Shilling's person",
+    proves: "It matched the shot taken out of Raven's leg.",
+  },
+];
+---
+
+<div class="widget" data-widget="raven">
+  <div class="widget-head">
+    <h2>What the snow kept</h2>
+    <span class="widget-sub">28 February 1786</span>
+  </div>
+  <div class="widget-body">
+    <p class="muted">
+      No one saw the shots fired. Three objects convicted the man who fired them.
+    </p>
+
+    <div class="row" style="margin:.9rem 0" role="tablist" aria-label="Evidence">
+      {
+        EVIDENCE.map((e, i) => (
+          <button
+            type="button"
+            role="tab"
+            data-ev={e.id}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            class={i === 0 ? 'is-on' : ''}
+          >
+            {e.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="stat" aria-live="polite">
+      <span class="k" id="raven-where">{EVIDENCE[0].where}</span>
+      <p style="margin:.3rem 0 0" id="raven-proves">{EVIDENCE[0].proves}</p>
+    </div>
+
+    <ol style="margin:1rem 0 0;padding-left:1.2rem" class="muted">
+      <li>Shot at the top of the hill on the Creake road, and hit in the thigh.</li>
+      <li>Drove himself on to North Creake for help.</li>
+      <li>Carried back to Burnham; died early on 1 March, aged 59 — having named his killer.</li>
+      <li>Tried at Thetford for seven hours. Hanged on Castle Hill, 25 March, denying it.</li>
+    </ol>
+
+    <p style="margin-top:.9rem">
+      <strong>And none of it explains why.</strong> No motive was ever established, and there is
+      no evidence he carried anything worth two shots.
+    </p>
+  </div>
+  <div class="widget-foot">
+    Bernard Phillips, <em>The Death of John Raven</em>, Annals of Crime.
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-widget="raven"]');
+  if (root) {
+    const DATA: Record<string, { where: string; proves: string }> = {
+      horn: {
+        where: 'Behind the hedge, with a coat',
+        proves: 'Somebody had waited there with a loaded gun. This was not a chance encounter.',
+      },
+      prints: {
+        where: 'From the hedge to the Hare Inn at Docking',
+        proves:
+          'A distinctive pattern of nails in the sole. The snow that morning held the track, and the track led to a door.',
+      },
+      shot: {
+        where: "On Shilling's person",
+        proves: "It matched the shot taken out of Raven's leg.",
+      },
+    };
+
+    const where = root.querySelector<HTMLElement>('#raven-where')!;
+    const proves = root.querySelector<HTMLElement>('#raven-proves')!;
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-ev]')];
+
+    for (const t of tabs) {
+      t.addEventListener('click', () => {
+        for (const o of tabs) {
+          o.classList.toggle('is-on', o === t);
+          o.setAttribute('aria-selected', String(o === t));
+        }
+        const d = DATA[t.dataset.ev!];
+        where.textContent = d.where;
+        proves.textContent = d.proves;
+      });
+    }
+  }
+</script>

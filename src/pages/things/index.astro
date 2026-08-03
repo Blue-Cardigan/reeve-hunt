@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const things = (await getCollection('things')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const places = (await getCollection('places')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+---
+
+<Base title="Things and places — The Reeves" description="The objects, institutions and locations this family's story turns on.">
+  <h1>Things &amp; places</h1>
+  <p class="muted" style="margin-top:1rem">
+    Objects, institutions, events and locations get entries on the same terms as people: what
+    the record says, labelled, and what it does not.
+  </p>
+
+  <h2>Things</h2>
+  <ul class="index-list">
+    {things.map((t) => (
+      <li>
+        <a href={`/things/${t.id}`}>
+          <span class="il-name">{t.data.name}</span>
+          <span class="il-meta">{t.data.kind}{t.data.dates && <> · {t.data.dates}</>}</span>
+          <span class="il-sum">{t.data.summary}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <h2>Places</h2>
+  <ul class="index-list">
+    {places.map((p) => (
+      <li>
+        <a href={`/places/${p.id}`}>
+          <span class="il-name">{p.data.name}</span>
+          <span class="il-meta">{p.data.county}</span>
+          <span class="il-sum">{p.data.summary}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  .muted { color: var(--ink-faint); }
+  .index-list { list-style: none; margin: 1rem 0 0; padding: 0; }
+  .index-list a {
+    display: block; padding: .75rem 0; border-bottom: 1px solid var(--rule);
+    text-decoration: none; font-family: var(--font-ui); font-size: var(--step--1);
+  }
+  .index-list a:hover { background: var(--paper-raised); }
+  .il-name { display: block; font-weight: 600; font-size: var(--step-0); font-family: var(--font-body); }
+  .il-meta, .il-sum { display: block; color: var(--ink-faint); }
+</style>

@@ -1,0 +1,63 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import SourceList from '../../components/SourceList.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('places');
+  return entries.map((e) => ({ params: { slug: e.id }, props: { entry: e } }));
+}
+
+const { entry } = Astro.props;
+const { Content, remarkPluginFrontmatter } = await render(entry);
+const cited: string[] = remarkPluginFrontmatter?.citedSources ?? [];
+
+const people = await getCollection('people');
+const related = people.filter((p) =>
+  (entry.data as { people?: { id: string }[] }).people?.some((r) => r.id === p.id)
+);
+---
+
+<Base title={`${entry.data.name} — The Reeves`} description={entry.data.summary}>
+  <article>
+    <header class="masthead">
+      <span class="qualifier">
+        {'kind' in entry.data ? entry.data.kind : entry.data.county}
+      </span>
+      <h1>{entry.data.name}</h1>
+      <p class="dates">
+        {'dates' in entry.data && entry.data.dates ? <b>{entry.data.dates}</b> : null}
+        {'county' in entry.data ? <b>{entry.data.county}</b> : null}
+      </p>
+    </header>
+
+    {entry.data.image && (
+      <figure>
+        <Image
+          src={entry.data.image}
+          alt={entry.data.imageCaption ?? entry.data.name}
+          widths={[400, 800, 1200]}
+          sizes="(min-width: 40rem) 34rem, 100vw"
+        />
+        {entry.data.imageCaption && <figcaption>{entry.data.imageCaption}</figcaption>}
+      </figure>
+    )}
+
+    <div class="prose"><Content /></div>
+
+    <SourceList slugs={cited} />
+
+    {related.length > 0 && (
+      <section class="connections">
+        <h2>People</h2>
+        {related.map((p) => (
+          <div class="connection">
+            <span class="rel">{p.data.qualifier ?? 'In the family'}</span>
+            <span><a href={`/people/${p.id}`}>{p.data.name}</a> — {p.data.summary.toLowerCase()}</span>
+          </div>
+        ))}
+      </section>
+    )}
+  </article>
+</Base>

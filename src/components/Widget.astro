@@ -1,0 +1,43 @@
+---
+/**
+ * Dispatcher for the per-ancestor widgets.
+ *
+ * Static imports rather than a dynamic `import()` so that an unknown widget name is caught
+ * at build time by the map lookup below, and so nothing ships that no page references.
+ */
+import RavenTuesday from './widgets/RavenTuesday.astro';
+import SimmsSeizures from './widgets/SimmsSeizures.astro';
+import WreckRule from './widgets/WreckRule.astro';
+import ReephamRound from './widgets/ReephamRound.astro';
+import TramThatNeverCame from './widgets/TramThatNeverCame.astro';
+import MoneyInMoneyOut from './widgets/MoneyInMoneyOut.astro';
+import ReeveTetrahedron from './widgets/ReeveTetrahedron.astro';
+import TwoMarriages from './widgets/TwoMarriages.astro';
+import MarryatFlags from './widgets/MarryatFlags.astro';
+
+const REGISTRY = {
+  'raven-tuesday': RavenTuesday,
+  'simms-seizures': SimmsSeizures,
+  'wreck-rule': WreckRule,
+  'reepham-round': ReephamRound,
+  'tram-that-never-came': TramThatNeverCame,
+  'money-in-money-out': MoneyInMoneyOut,
+  'reeve-tetrahedron': ReeveTetrahedron,
+  'two-marriages': TwoMarriages,
+  'marryat-flags': MarryatFlags,
+} as const;
+
+interface Props {
+  name: string;
+}
+const { name } = Astro.props;
+const Component = REGISTRY[name as keyof typeof REGISTRY];
+
+if (!Component) {
+  throw new Error(
+    `Unknown widget "${name}". Add it to src/components/widgets/ and register it in Widget.astro.`
+  );
+}
+---
+
+<Component />

@@ -1,0 +1,264 @@
+---
+import { getCollection } from 'astro:content';
+
+/**
+ * THE PEDIGREE.
+ *
+ * Rows are generations, oldest at the top, Duncan at the foot. Within a row, people are
+ * ordered so that a couple sits together and collateral kin sit to the outside.
+ *
+ * The descent lines are drawn CLIENT-SIDE, after layout, by measuring where the nodes
+ * actually landed. That is deliberate: the alternative is hard-coding coordinates, which
+ * looks correct until somebody adds a person or reads it on a narrow phone, and then quietly
+ * lies about the genealogy. Without JavaScript the rows still read as a pedigree — they just
+ * lose the joining lines, which is a degradation rather than a failure.
+ */
+const people = await getCollection('people');
+const byId = new Map(people.map((p) => [p.id, p]));
+
+// Generations present in the data, oldest first. Sparse numbering is fine and expected —
+// Elizabeth Castell sits far upstream with nothing between her and Stephen Reeve.
+const gens = [...new Set(people.map((p) => p.data.generation))].sort((a, b) => b - a);
+
+/** The father-line from Duncan upwards, used to weight the centre of each row. */
+const descent = new Set<string>();
+let cursor = byId.get('duncan-reeve');
+while (cursor) {
+  descent.add(cursor.id);
+  cursor = cursor.data.father ? byId.get(cursor.data.father.id) : undefined;
+}
+
+const rows = gens.map((g) => {
+  const inGen = people.filter((p) => p.data.generation === g);
+  // Sort: descent line first, then other direct ancestors, then collateral. Within each
+  // band, birth order. This keeps couples adjacent without needing a marriage layout engine.
+  const rank = (p: (typeof people)[number]) =>
+    descent.has(p.id) ? 0 : p.data.kinship === 'spine' ? 1 : 2;
+  return {
+    generation: g,
+    people: inGen.sort((a, b) => rank(a) - rank(b) || a.data.birthOrder - b.data.birthOrder),
+  };
+});
+
+const label = (p: (typeof people)[number]) => p.data.shortName ?? p.data.name;
+---
+
+<div class="tree" id="tree">
+  <svg class="tree-lines" aria-hidden="true" focusable="false"></svg>
+
+  <ol class="tree-rows">
+    {
+      rows.map((row) => (
+        <li class="tree-row">
+          {row.people.map((p) => (
+            <a
+              class:list={[
+                'tree-node',
+                `is-${p.data.kinship}`,
+                descent.has(p.id) && 'is-descent',
+                p.data.placement !== 'verified' && 'is-unproved',
+              ]}
+              href={p.data.kinship === 'living' ? `/people/${p.id}` : `/people/${p.id}`}
+              id={`node-${p.id}`}
+              data-node={p.id}
+              data-father={p.data.father?.id}
+              data-mother={p.data.mother?.id}
+            >
+              <span class="tn-name">{label(p)}</span>
+              <span class="tn-dates">{p.data.dates}</span>
+              {p.data.trade && <span class="tn-trade">{p.data.trade}</span>}
+              {p.data.widget && <span class="tn-mark" title="Has an illustrated panel">◆</span>}
+            </a>
+          ))}
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<p class="tree-key">
+  <span><b class="k-descent"></b> direct line of descent</span>
+  <span><b class="k-spine"></b> other direct ancestor</span>
+  <span><b class="k-collateral"></b> collateral kin</span>
+  <span><b class="k-unproved"></b> placement unproved</span>
+</p>
+
+<style>
+  .tree {
+    position: relative;
+    margin: 1.5rem 0 1rem;
+  }
+  .tree-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .tree-rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.6rem;
+    position: relative;
+    z-index: 1;
+  }
+  .tree-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .tree-node {
+    display: block;
+    text-decoration: none;
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.45rem 0.6rem;
+    min-width: 7.5rem;
+    max-width: 11rem;
+    font-family: var(--font-ui);
+    line-height: 1.3;
+    transition: border-color 0.12s ease, transform 0.12s ease;
+  }
+  .tree-node:hover {
+    border-color: var(--seal);
+    transform: translateY(-1px);
+  }
+  .tn-name {
+    display: block;
+    font-size: var(--step--1);
+    font-weight: 600;
+  }
+  .tn-dates,
+  .tn-trade {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--ink-faint);
+  }
+  .tn-mark {
+    color: var(--seal);
+    font-size: 0.7rem;
+  }
+
+  .tree-node.is-descent {
+    border-color: var(--seal);
+    border-width: 1.5px;
+    background: var(--seal-tint);
+  }
+  .tree-node.is-collateral {
+    background: transparent;
+    border-style: solid;
+    opacity: 0.86;
+  }
+  .tree-node.is-unproved {
+    border-style: dashed;
+  }
+  .tree-node.is-living {
+    border-color: var(--accent-verified);
+  }
+
+  .tree-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+    margin: 0 0 2rem;
+  }
+  .tree-key b {
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 2px;
+    border: 1px solid var(--rule);
+    vertical-align: -1px;
+    margin-right: 0.3rem;
+  }
+  .tree-key .k-descent {
+    background: var(--seal-tint);
+    border-color: var(--seal);
+  }
+  .tree-key .k-spine {
+    background: var(--paper-raised);
+  }
+  .tree-key .k-collateral {
+    background: transparent;
+  }
+  .tree-key .k-unproved {
+    border-style: dashed;
+    border-color: var(--accent-unproved);
+  }
+
+  @media (max-width: 34rem) {
+    .tree-node {
+      min-width: 6.5rem;
+      max-width: 9rem;
+      padding: 0.35rem 0.5rem;
+    }
+  }
+</style>
+
+<script>
+  /**
+   * Draw the descent lines by measuring the laid-out DOM.
+   *
+   * A child is joined to whichever parent is present, so a person with both a father and a
+   * mother in the record gets two ticks meeting at the top of their node. That is the honest
+   * drawing: it shows which side of a marriage the record actually establishes.
+   */
+  const tree = document.getElementById('tree');
+  const svg = tree?.querySelector<SVGSVGElement>('.tree-lines');
+
+  if (tree && svg) {
+    const draw = () => {
+      const box = tree.getBoundingClientRect();
+      svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+      svg.innerHTML = '';
+
+      const centreOf = (el: Element, edge: 'top' | 'bottom') => {
+        const r = el.getBoundingClientRect();
+        return {
+          x: r.left - box.left + r.width / 2,
+          y: (edge === 'top' ? r.top : r.bottom) - box.top,
+        };
+      };
+
+      for (const node of tree.querySelectorAll<HTMLElement>('[data-node]')) {
+        for (const rel of ['father', 'mother'] as const) {
+          const parentId = node.dataset[rel];
+          if (!parentId) continue;
+          const parent = tree.querySelector<HTMLElement>(`[data-node="${parentId}"]`);
+          if (!parent) continue;
+
+          const a = centreOf(parent, 'bottom');
+          const b = centreOf(node, 'top');
+          const mid = a.y + (b.y - a.y) / 2;
+
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', `M${a.x} ${a.y} C ${a.x} ${mid}, ${b.x} ${mid}, ${b.x} ${b.y}`);
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', 'currentColor');
+          path.setAttribute('stroke-width', rel === 'father' ? '1.4' : '1');
+          path.setAttribute('stroke-opacity', rel === 'father' ? '0.45' : '0.24');
+          if (rel === 'mother') path.setAttribute('stroke-dasharray', '3 3');
+          svg.appendChild(path);
+        }
+      }
+    };
+
+    draw();
+    // Fonts landing after first paint move every node, so redraw once they have.
+    document.fonts?.ready.then(draw);
+    let t: number;
+    window.addEventListener('resize', () => {
+      clearTimeout(t);
+      t = window.setTimeout(draw, 120);
+    });
+  }
+</script>

@@ -1,0 +1,78 @@
+---
+/**
+ * The Statute of Westminster 1275, as a switch.
+ *
+ * The rule is genuinely binary and genuinely absurd, and stating it in prose makes it sound
+ * like a curiosity. Letting somebody toggle the cat and watch an entire cargo change owner
+ * makes it sound like law, which it was.
+ */
+---
+
+<div class="widget" data-widget="wreck">
+  <div class="widget-head">
+    <h2>Was she wreck?</h2>
+    <span class="widget-sub">Statute of Westminster, 1275</span>
+  </div>
+  <div class="widget-body">
+    <p class="muted">
+      If <strong>a man, a dog or a cat</strong> came out of the vessel alive, she was not wreck
+      and the owner could claim her cargo. If nothing did, the goods went to the Crown — or to
+      the lord of the manor.
+    </p>
+
+    <div class="row" style="margin:.9rem 0" role="group" aria-label="Who came out alive">
+      <button type="button" data-survivor="man" aria-pressed="false">A man</button>
+      <button type="button" data-survivor="dog" aria-pressed="false">A dog</button>
+      <button type="button" data-survivor="cat" aria-pressed="false">A cat</button>
+    </div>
+
+    <div class="stat" id="wreck-verdict" aria-live="polite">
+      <span class="k">Verdict</span>
+      <span class="big" id="wreck-status">Wreck of the sea</span>
+      <p class="muted" id="wreck-detail" style="margin:.35rem 0 0">
+        Nothing came out alive. The goods are <em>wreccum maris</em> and belong to the manor.
+      </p>
+    </div>
+
+    <p style="margin-top:.9rem">
+      On the night of 31 August 1833 every man on deck reached the beach. The rule was not the
+      question that morning — the question was who had the right to what the drowned were
+      wearing, and there was no statutory Receiver of Wreck to answer it until the 1840s.
+    </p>
+  </div>
+  <div class="widget-foot">
+    Statute of Westminster 1275, c. 4 · Act of 1753 making plunder of a wreck a capital felony.
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-widget="wreck"]');
+  if (root) {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-survivor]')];
+    const status = root.querySelector<HTMLElement>('#wreck-status')!;
+    const detail = root.querySelector<HTMLElement>('#wreck-detail')!;
+
+    const NAMES: Record<string, string> = { man: 'A man', dog: 'A dog', cat: 'A cat' };
+
+    const update = () => {
+      const alive = buttons.filter((b) => b.getAttribute('aria-pressed') === 'true');
+      if (alive.length === 0) {
+        status.textContent = 'Wreck of the sea';
+        detail.innerHTML =
+          'Nothing came out alive. The goods are <em>wreccum maris</em> and belong to the manor.';
+      } else {
+        const who = alive.map((b) => NAMES[b.dataset.survivor!].toLowerCase()).join(', ');
+        status.textContent = 'Not wreck';
+        detail.textContent = `${who.charAt(0).toUpperCase() + who.slice(1)} came out alive, so she is not wreck. The owner may claim the whole cargo.`;
+      }
+    };
+
+    for (const b of buttons) {
+      b.addEventListener('click', () => {
+        b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+        update();
+      });
+    }
+    update();
+  }
+</script>

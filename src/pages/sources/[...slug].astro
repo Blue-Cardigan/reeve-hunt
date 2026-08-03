@@ -1,0 +1,106 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const sources = await getCollection('sources');
+  return sources.map((s) => ({ params: { slug: s.id }, props: { source: s } }));
+}
+
+const { source } = Astro.props;
+const { Content } = await render(source);
+
+const KIND_LABEL: Record<string, string> = {
+  primary: 'Primary source',
+  newspaper: 'Contemporary press',
+  'family-papers': "The family's own papers",
+  published: 'Published work',
+  record: 'Public record',
+  web: 'Online reference',
+};
+
+const isImage = source.data.scan && /\.(jpe?g|png|webp)$/i.test(source.data.scan);
+---
+
+<Base title={`${source.data.title} — Sources`} description={source.data.short}>
+  <article>
+    <header class="masthead">
+      <span class="qualifier">{KIND_LABEL[source.data.kind] ?? source.data.kind}</span>
+      <h1 style="font-size:var(--step-2)">{source.data.title}</h1>
+      <p class="dates">
+        {source.data.date && <><b>{source.data.date}</b> · </>}
+        <span class={`chip chip--${source.data.checked ? 'verified' : 'reported'}`}>
+          {source.data.checked ? 'checked against the source' : 'not independently checked'}
+        </span>
+      </p>
+    </header>
+
+    <p style="font-size:var(--step-1);line-height:1.45;color:var(--ink-soft)">
+      {source.data.short}
+    </p>
+
+    <div class="prose"><Content /></div>
+
+    {source.data.scan && (
+      <figure class="wide">
+        {isImage ? (
+          <a href={source.data.scan}>
+            <img src={source.data.scan} alt={source.data.title} loading="lazy" />
+          </a>
+        ) : (
+          /*
+           * PDFs are embedded rather than linked. A source page whose whole job is to show
+           * you the document should show you the document; sending the reader to a download
+           * is the thing the two-tap citation was built to avoid.
+           *
+           * <object> rather than <iframe> so the fallback inside it renders natively on the
+           * browsers that decline to display PDFs inline — iOS Safari in particular, where
+           * an <iframe> to a PDF shows a blank box and no way out of it.
+           */
+          <object data={source.data.scan} type="application/pdf" class="scan-pdf">
+            <div class="scan-fallback">
+              <p>Your browser will not display this PDF inline.</p>
+              <p><a href={source.data.scan}>Open “{source.data.title}” (PDF) →</a></p>
+            </div>
+          </object>
+        )}
+        <figcaption>
+          Held in this archive. <a href={source.data.scan}>Open the original →</a>
+        </figcaption>
+      </figure>
+    )}
+
+    {source.data.url && (
+      <p><a href={source.data.url} rel="noopener">Read it at the source →</a></p>
+    )}
+
+    {source.data.kind === 'family-papers' && (
+      <aside class="note">
+        <p>
+          <strong>This is the family's own account of itself.</strong> Much of it has held up
+          where it has been checked, but it is not an independent record and nothing resting
+          solely on it should be stated as established fact.
+        </p>
+      </aside>
+    )}
+  </article>
+</Base>
+
+<style>
+  .scan-pdf {
+    display: block;
+    width: 100%;
+    /* Tall enough to read a page of a letter without scrolling the frame first, capped so
+       the page footer stays reachable on a laptop. */
+    height: min(85vh, 900px);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--paper-sunk);
+  }
+  .scan-fallback {
+    padding: 1.6rem;
+    text-align: center;
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+  }
+</style>

@@ -1,0 +1,171 @@
+---
+import { getCollection } from 'astro:content';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description } = Astro.props;
+
+/**
+ * Every source's tooltip text is inlined once per page as JSON. It is a few kilobytes for
+ * the whole register, which is cheaper than any request, and it means the citation UI works
+ * on a phone with one bar in a Norfolk village — which is a real requirement here, not a
+ * hypothetical one.
+ */
+const sources = await getCollection('sources');
+const tips = Object.fromEntries(
+  sources.map((s) => [
+    s.id,
+    {
+      t: s.data.title,
+      s: s.data.short,
+      k: s.data.kind,
+      c: s.data.checked,
+    },
+  ])
+);
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="site-head">
+      <div class="shell">
+        <nav>
+          <a class="brand" href="/">The Reeves</a>
+          <a href="/#pedigree">Tree</a>
+          <a href="/people">People</a>
+          <a href="/things">Things &amp; places</a>
+          <a href="/sources">Sources</a>
+          <a href="/about">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell">
+      <slot />
+    </main>
+
+    <footer class="site-foot">
+      <div class="shell">
+        <p>
+          A factual record of the Reeve family of Norfolk. Every claim is labelled
+          <em>verified</em>, <em>reported</em> or <em>unproved</em>; see
+          <a href="/about">how this record works</a>.
+        </p>
+      </div>
+    </footer>
+
+    <div id="cite-tip" role="tooltip" aria-live="polite"></div>
+
+    <script type="application/json" id="cite-data" set:html={JSON.stringify(tips)} />
+
+    <script>
+      /**
+       * Two-stage citations.
+       *
+       *   first tap  → open the tooltip, do not navigate
+       *   second tap → follow the link to the source page
+       *
+       * With JavaScript disabled the marker is an ordinary anchor and the first tap
+       * navigates. That is a degradation, not a failure, and it is why the marker is an <a>
+       * rather than a <button>.
+       */
+      const tip = document.getElementById('cite-tip')!;
+      const raw = document.getElementById('cite-data')?.textContent ?? '{}';
+      const DATA: Record<string, { t: string; s: string; k: string; c: boolean }> =
+        JSON.parse(raw);
+
+      const KIND_LABEL: Record<string, string> = {
+        primary: 'Primary source',
+        newspaper: 'Contemporary press',
+        'family-papers': "The family's own papers",
+        published: 'Published work',
+        record: 'Public record',
+        web: 'Online reference',
+      };
+
+      let open: HTMLAnchorElement | null = null;
+
+      function close() {
+        if (!open) return;
+        open.removeAttribute('aria-expanded');
+        open = null;
+        tip.removeAttribute('data-open');
+      }
+
+      function place(marker: HTMLAnchorElement) {
+        const r = marker.getBoundingClientRect();
+        // Measure after the content is in, so the width is real.
+        const tr = tip.getBoundingClientRect();
+        const margin = 12;
+        let left = r.left + r.width / 2 - tr.width / 2;
+        left = Math.max(margin, Math.min(left, window.innerWidth - tr.width - margin));
+
+        const above = r.top > tr.height + margin;
+        const top = above
+          ? r.top + window.scrollY - tr.height - 8
+          : r.bottom + window.scrollY + 8;
+
+        tip.style.left = `${left + window.scrollX}px`;
+        tip.style.top = `${top}px`;
+      }
+
+      function show(marker: HTMLAnchorElement) {
+        const slug = marker.dataset.cite!;
+        const d = DATA[slug];
+        if (!d) return;
+
+        const provenance = d.c
+          ? `${KIND_LABEL[d.k] ?? d.k} · checked against the source`
+          : `${KIND_LABEL[d.k] ?? d.k} · not independently checked`;
+
+        tip.innerHTML =
+          `<span class="tip-title"></span><span class="tip-short"></span>` +
+          `<span class="tip-meta"><span class="tip-prov"></span> — ` +
+          `<span class="tip-go">tap again to open</span></span>`;
+        tip.querySelector('.tip-title')!.textContent = d.t;
+        tip.querySelector('.tip-short')!.textContent = d.s;
+        tip.querySelector('.tip-prov')!.textContent = provenance;
+
+        tip.setAttribute('data-open', '');
+        marker.setAttribute('aria-expanded', 'true');
+        open = marker;
+        place(marker);
+      }
+
+      document.addEventListener('click', (e) => {
+        const marker = (e.target as HTMLElement).closest<HTMLAnchorElement>('a.cite');
+
+        if (!marker) {
+          close();
+          return;
+        }
+
+        // Modified clicks and middle-clicks are the user asking for a new tab. Let them.
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+
+        if (open === marker) return; // second tap: fall through to the anchor's navigation
+
+        e.preventDefault();
+        close();
+        show(marker);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') close();
+      });
+      window.addEventListener('resize', () => (open ? place(open) : void 0));
+      window.addEventListener('scroll', () => (open ? place(open) : void 0), { passive: true });
+    </script>
+  </body>
+</html>

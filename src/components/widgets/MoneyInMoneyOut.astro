@@ -1,0 +1,63 @@
+---
+/**
+ * Where the money went.
+ *
+ * Four inherited sums and one cottage with no running water. The bars are drawn to scale
+ * against the largest, so the collapse is visible rather than asserted — and the final row
+ * has no bar at all, which is the point.
+ *
+ * Every figure here is the FAMILY'S OWN conversion to present-day money, not a probate
+ * record, and the widget says so twice.
+ */
+const ROWS = [
+  { who: 'Mrs Focking', note: 'divided between Edmund and two Dodman uncles', m: 11 },
+  { who: 'Josephine', note: 'to her husband Edmund', m: 1.1 },
+  { who: 'Adolphus', note: 'to his wife Mary, who had money of her own', m: 1.4 },
+];
+const MAX = 11;
+---
+
+<div class="widget" data-widget="money">
+  <div class="widget-head">
+    <h2>Money in, money out</h2>
+    <span class="widget-sub">present-day equivalents</span>
+  </div>
+  <div class="widget-body">
+    <div style="display:grid;gap:.7rem">
+      {
+        ROWS.map((r) => (
+          <div>
+            <div class="row" style="justify-content:space-between">
+              <span><strong>{r.who}</strong> <span class="muted">— {r.note}</span></span>
+              <span class="readout">£{r.m}M</span>
+            </div>
+            <div style="height:8px;background:var(--paper-sunk);border-radius:4px;overflow:hidden;margin-top:.25rem">
+              <div style={`height:100%;width:${(r.m / MAX) * 100}%;background:var(--seal);opacity:.55`} />
+            </div>
+          </div>
+        ))
+      }
+      <div>
+        <div class="row" style="justify-content:space-between">
+          <span><strong>John and Peter</strong> <span class="muted">— what reached the next generation</span></span>
+          <span class="readout">a cottage</span>
+        </div>
+        <div style="height:8px;background:var(--paper-sunk);border-radius:4px;margin-top:.25rem">
+          <div style="height:100%;width:2px;background:var(--seal)"></div>
+        </div>
+        <p class="muted" style="margin:.35rem 0 0">
+          Two rooms in Brancaster, no running water, held on a life interest.
+        </p>
+      </div>
+    </div>
+
+    <p style="margin-top:1rem">
+      Family tradition says Adolphus and Mary gambled it away. That is tradition, not record.
+      What is not in doubt is the last row.
+    </p>
+  </div>
+  <div class="widget-foot">
+    All four figures are the family's own conversions from probate to present-day money, and
+    have not been checked against the probate calendar.
+  </div>
+</div>

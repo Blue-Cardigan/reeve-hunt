@@ -1,0 +1,90 @@
+---
+/**
+ * Marryat's Code of 1817: flags → number → book → word.
+ *
+ * The insight worth conveying is that the *book* is the secret, not the flags. Swapping the
+ * codebook while the hoist stays identical is the entire mechanism, and it is why a private
+ * coast cipher thirty years earlier is chronologically unremarkable.
+ */
+const FLAGS = [
+  { d: '1', fill: 'var(--seal)', bar: false },
+  { d: '2', fill: 'var(--paper)', bar: true },
+  { d: '3', fill: 'var(--ink)', bar: false },
+];
+---
+
+<div class="widget" data-widget="flags">
+  <div class="widget-head">
+    <h2>Change the book, change the language</h2>
+    <span class="widget-sub">A Code of Signals, 1817</span>
+  </div>
+  <div class="widget-body">
+    <div class="row" style="gap:.35rem;align-items:flex-end">
+      {
+        FLAGS.map((f, i) => (
+          <svg width="34" height="44" viewBox="0 0 34 44" aria-hidden="true">
+            <line x1="3" y1="2" x2="3" y2="42" stroke="currentColor" stroke-width="1.5" />
+            <rect
+              x="4"
+              y="6"
+              width="26"
+              height="18"
+              fill={f.fill}
+              stroke="currentColor"
+              stroke-width="1"
+            />
+            {f.bar && <rect x="4" y="12" width="26" height="6" fill="var(--seal)" />}
+            <text x="17" y="36" font-size="9" text-anchor="middle" fill="var(--ink-faint)">
+              {i + 1}
+            </text>
+          </svg>
+        ))
+      }
+      <span class="muted" style="padding-bottom:.5rem">→ hoist reads <strong>2 · 1 · 3</strong></span>
+    </div>
+
+    <div class="row" style="margin:.9rem 0" role="group" aria-label="Which codebook is aboard">
+      <span class="muted">Codebook aboard:</span>
+      <button type="button" data-book="marryat" class="is-on">Marryat, 1817</button>
+      <button type="button" data-book="private">A private coast book</button>
+    </div>
+
+    <div class="stat" aria-live="polite">
+      <span class="k">213 means</span>
+      <span class="big" id="flags-word">Require a pilot</span>
+    </div>
+
+    <p style="margin-top:.9rem">
+      The flags never change. The <em>book</em> does. That is the whole idea, and it is still
+      the grammar of the International Code of Signals today.
+    </p>
+    <p class="muted">
+      Which also means a private cipher on this coast in the 1780s needed no genius — only a
+      shared book. Marryat did not invent the trick; he standardised it, thirty-one years after
+      John Raven was shot.
+    </p>
+  </div>
+  <div class="widget-foot">
+    The Marryat meaning is illustrative of the lookup, not a transcription of the 1817 table.
+    The private book is invented, and labelled as such.
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-widget="flags"]');
+  if (root) {
+    const word = root.querySelector<HTMLElement>('#flags-word')!;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-book]')];
+    const MEANINGS: Record<string, string> = {
+      marryat: 'Require a pilot',
+      private: 'Hold back — the tide is watched',
+    };
+
+    for (const b of buttons) {
+      b.addEventListener('click', () => {
+        for (const other of buttons) other.classList.toggle('is-on', other === b);
+        word.textContent = MEANINGS[b.dataset.book!];
+      });
+    }
+  }
+</script>

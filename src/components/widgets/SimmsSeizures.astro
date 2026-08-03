@@ -1,0 +1,157 @@
+---
+/**
+ * The riding officer's books.
+ *
+ * The recorded fact about Law Simms is not that he was good at gauging — nothing says that.
+ * It is that he ran the Excise on a coast where the free trade was at its most confident,
+ * on a salary of tens of pounds a year topped up by a share of what he seized.
+ *
+ * The consequence is the thing worth showing: an officer who seizes little because there is
+ * little to seize, and an officer who seizes little because he has been paid not to, file
+ * the same return. The ledger cannot tell them apart. That is the whole of the ambiguity
+ * around a man who policed this coast and built a hall on it.
+ */
+---
+
+<div class="widget" data-widget="seizures">
+  <div class="widget-head">
+    <h2>The officer's books</h2>
+    <span class="widget-sub">north Norfolk, 1780s</span>
+  </div>
+  <div class="widget-body">
+    <p class="muted">
+      An officer was paid a small fixed salary and a share of every cargo he seized, once it
+      had been condemned and sold. So his income depended on the trade he was employed to stop.
+    </p>
+
+    <label for="sz-runs" class="muted">
+      Cargoes run ashore on his stretch this year:{' '}
+      <span class="readout" id="sz-runs-out">20</span>
+    </label>
+    <input id="sz-runs" type="range" min="4" max="40" value="20" step="1" />
+
+    <div class="row" style="margin:.9rem 0" role="group" aria-label="How he handles them">
+      <button type="button" data-mode="diligent" class="is-on">Seize what he can</button>
+      <button type="button" data-mode="paid">Take the money to look away</button>
+    </div>
+
+    <div class="ledger">
+      <div class="ledger-head">Entered in the return</div>
+      <dl>
+        <div><dt>Salary</dt><dd>£45</dd></div>
+        <div><dt>Share of seizures</dt><dd id="sz-share">£60</dd></div>
+        <div class="ledger-total"><dt>Declared income</dt><dd id="sz-declared">£105</dd></div>
+      </dl>
+      <div class="ledger-head ledger-head--off">Not entered anywhere</div>
+      <dl>
+        <div><dt id="sz-off-label">—</dt><dd id="sz-off">£0</dd></div>
+      </dl>
+    </div>
+
+    <p style="margin-top:.9rem" id="sz-verdict"></p>
+
+    <p class="muted">
+      The Excise examined its men on entry, audited them, and rotated them between districts
+      to stop them getting comfortable. Adam Smith thought it the best-run revenue service in
+      the country. It still could not solve this. Eleven officers were charged in this district
+      in twenty years, and four were convicted.
+    </p>
+  </div>
+  <div class="widget-foot">
+    The structure — small fixed salary plus a share of condemned seizures — is on the record.
+    The pounds are illustrative, not Law Simms's own accounts, which do not survive.
+  </div>
+</div>
+
+<style>
+  .ledger {
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--paper);
+  }
+  .ledger-head {
+    padding: 0.35rem 0.7rem;
+    background: var(--paper-sunk);
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.07em;
+    color: var(--ink-faint);
+    border-bottom: 1px solid var(--rule);
+  }
+  .ledger-head--off {
+    border-top: 1px dashed var(--rule);
+    color: var(--seal);
+  }
+  .ledger dl {
+    margin: 0;
+    padding: 0.4rem 0.7rem 0.6rem;
+  }
+  .ledger dl > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.18rem 0;
+  }
+  .ledger dt {
+    color: var(--ink-soft);
+  }
+  .ledger dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  .ledger-total {
+    border-top: 1px solid var(--rule);
+    margin-top: 0.3rem;
+    padding-top: 0.4rem !important;
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-widget="seizures"]');
+  if (root) {
+    const SALARY = 45;
+    const slider = root.querySelector<HTMLInputElement>('#sz-runs')!;
+    const runsOut = root.querySelector<HTMLElement>('#sz-runs-out')!;
+    const share = root.querySelector<HTMLElement>('#sz-share')!;
+    const declared = root.querySelector<HTMLElement>('#sz-declared')!;
+    const offLabel = root.querySelector<HTMLElement>('#sz-off-label')!;
+    const off = root.querySelector<HTMLElement>('#sz-off')!;
+    const verdict = root.querySelector<HTMLElement>('#sz-verdict')!;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-mode]')];
+
+    let mode: 'diligent' | 'paid' = 'diligent';
+
+    const update = () => {
+      const runs = Number(slider.value);
+      runsOut.textContent = String(runs);
+
+      // A diligent officer intercepts roughly a sixth of what lands; a bought one books the
+      // occasional seizure to keep the return looking normal.
+      const seized = mode === 'diligent' ? Math.round(runs / 6) : Math.max(0, Math.round(runs / 22));
+      const shareValue = seized * 18;
+      const hush = mode === 'paid' ? runs * 6 : 0;
+
+      share.textContent = `£${shareValue}`;
+      declared.textContent = `£${SALARY + shareValue}`;
+      offLabel.textContent = mode === 'paid' ? 'Paid by the gangs' : 'Nothing';
+      off.textContent = `£${hush}`;
+      off.style.color = hush ? 'var(--seal)' : '';
+
+      verdict.innerHTML =
+        mode === 'paid'
+          ? `He books <strong>${seized}</strong> seizure${seized === 1 ? '' : 's'} and earns <strong>£${SALARY + shareValue + hush}</strong>. His return shows <strong>£${SALARY + shareValue}</strong> — and looks exactly like a return from a quiet stretch of coast.`
+          : `He books <strong>${seized}</strong> seizure${seized === 1 ? '' : 's'} and earns <strong>£${SALARY + shareValue}</strong>, all of it declared. In a lean year that return is indistinguishable from a bought man's.`;
+    };
+
+    for (const b of buttons) {
+      b.addEventListener('click', () => {
+        mode = b.dataset.mode as 'diligent' | 'paid';
+        for (const o of buttons) o.classList.toggle('is-on', o === b);
+        update();
+      });
+    }
+    slider.addEventListener('input', update);
+    update();
+  }
+</script>

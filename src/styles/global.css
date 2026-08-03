@@ -1,0 +1,600 @@
+/*
+ * A record, not a brochure.
+ *
+ * The visual argument: this is paper. Warm ground, dark ink, one accent (an oxidised
+ * red-brown taken from wax seals) used only for things you can act on. Serif for reading
+ * because these are 350-word essays, not UI. A single grotesque for labels and dates so the
+ * apparatus never competes with the prose.
+ *
+ * Certainty is carried in the type, not only in the words: verified facts are plain, reported
+ * ones sit behind an attributed voice, and anything unproved is marked with a broken rule.
+ */
+
+@layer reset, base, layout, components, utilities;
+
+@layer base {
+  :root {
+    --paper: #f4efe6;
+    --paper-sunk: #ebe4d7;
+    --paper-raised: #faf7f1;
+    --ink: #23201c;
+    --ink-soft: #5c554b;
+    --ink-faint: #8c8377;
+    --rule: #d3c9b6;
+    --seal: #8c3a24;
+    --seal-soft: #a8583f;
+    --seal-tint: #f0dfd6;
+    --accent-verified: #4a6b52;
+    --accent-unproved: #8a7433;
+
+    --font-body: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia,
+      serif;
+    --font-ui: ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+
+    --measure: 34rem;
+    --step--1: clamp(0.82rem, 0.79rem + 0.14vw, 0.9rem);
+    --step-0: clamp(1.03rem, 0.99rem + 0.2vw, 1.15rem);
+    --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+    --step-2: clamp(1.55rem, 1.35rem + 1vw, 2.1rem);
+    --step-3: clamp(1.95rem, 1.6rem + 1.7vw, 3rem);
+
+    color-scheme: light dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #17161a;
+      --paper-sunk: #100f12;
+      --paper-raised: #201e23;
+      --ink: #e8e2d6;
+      --ink-soft: #b0a89a;
+      --ink-faint: #7d7568;
+      --rule: #38343a;
+      --seal: #e08a6c;
+      --seal-soft: #c9765a;
+      --seal-tint: #2c211e;
+      --accent-verified: #86ad8e;
+      --accent-unproved: #c2a860;
+    }
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: var(--step-0);
+    line-height: 1.62;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.15;
+    text-wrap: balance;
+    font-weight: 600;
+  }
+
+  h1 {
+    font-size: var(--step-3);
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  h2 {
+    font-size: var(--step-1);
+    margin-block: 2.4em 0.6em;
+  }
+  h3 {
+    font-size: var(--step-0);
+    margin-block: 1.8em 0.4em;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+  }
+
+  p {
+    margin-block: 0 1.1em;
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-color: var(--seal);
+    text-underline-offset: 0.16em;
+    text-decoration-thickness: 1px;
+  }
+
+  blockquote {
+    margin: 1.6em 0;
+    padding-left: 1.1em;
+    border-left: 3px solid var(--seal);
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    margin: 1.6em 0;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 0.5em 0.7em 0.5em 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  th {
+    font-weight: 600;
+    color: var(--ink-soft);
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.05em;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 2.5em 0;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--seal);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+@layer layout {
+  .shell {
+    max-width: var(--measure);
+    margin-inline: auto;
+    padding-inline: clamp(1.1rem, 5vw, 2rem);
+  }
+
+  /* Full-bleed children inside a measure-constrained column. */
+  .bleed {
+    width: 100%;
+    max-width: none;
+  }
+
+  .site-head {
+    border-bottom: 1px solid var(--rule);
+    padding-block: 0.9rem;
+    margin-bottom: 2.5rem;
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+  }
+  .site-head nav {
+    display: flex;
+    gap: 1.4rem;
+    align-items: baseline;
+    flex-wrap: wrap;
+  }
+  .site-head a {
+    text-decoration: none;
+    color: var(--ink-soft);
+  }
+  .site-head a:hover {
+    color: var(--ink);
+  }
+  .site-head .brand {
+    font-family: var(--font-body);
+    font-size: var(--step-0);
+    color: var(--ink);
+    margin-right: auto;
+  }
+
+  .site-foot {
+    margin-top: 5rem;
+    padding-block: 2rem 3rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    color: var(--ink-faint);
+  }
+}
+
+@layer components {
+  /* ---- Page masthead ------------------------------------------------ */
+  .masthead {
+    margin-bottom: 2rem;
+  }
+  .masthead .qualifier {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.09em;
+    color: var(--seal);
+    margin-bottom: 0.35rem;
+  }
+  .masthead .dates {
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    color: var(--ink-faint);
+    margin-top: 0.5rem;
+    letter-spacing: 0.03em;
+  }
+  .masthead .dates b {
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  /* ---- Cross-reference --------------------------------------------- */
+  .xref {
+    text-decoration: none;
+    background-image: linear-gradient(var(--rule), var(--rule));
+    background-size: 100% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 1.08em;
+    transition: background-color 0.12s ease;
+    border-radius: 2px;
+    padding-inline: 0.08em;
+  }
+  .xref:hover {
+    background-color: var(--seal-tint);
+    background-image: linear-gradient(var(--seal), var(--seal));
+  }
+  .xref--broken {
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--accent-unproved) 0 3px,
+      transparent 3px 6px
+    );
+    color: var(--ink-faint);
+    cursor: help;
+  }
+
+  /* ---- Citation marker --------------------------------------------- */
+  .cite {
+    font-family: var(--font-ui);
+    font-size: 0.68em;
+    font-weight: 600;
+    vertical-align: super;
+    line-height: 0;
+    text-decoration: none;
+    color: var(--seal);
+    background: var(--seal-tint);
+    border-radius: 3px;
+    padding: 0.25em 0.36em;
+    margin-inline: 0.12em;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .cite:hover,
+  .cite[aria-expanded='true'] {
+    background: var(--seal);
+    color: var(--paper);
+  }
+
+  #cite-tip {
+    position: absolute;
+    z-index: 40;
+    max-width: min(26rem, calc(100vw - 2rem));
+    background: var(--paper-raised);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--seal);
+    border-radius: 4px;
+    box-shadow: 0 6px 24px -8px rgb(0 0 0 / 0.35);
+    padding: 0.75rem 0.9rem;
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    line-height: 1.45;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(3px);
+    transition: opacity 0.13s ease, transform 0.13s ease, visibility 0.13s;
+  }
+  #cite-tip[data-open] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  #cite-tip .tip-title {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  #cite-tip .tip-meta {
+    display: block;
+    margin-top: 0.5rem;
+    color: var(--ink-faint);
+    font-size: 0.92em;
+  }
+  #cite-tip .tip-go {
+    color: var(--seal);
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #cite-tip {
+      transition: none;
+    }
+  }
+
+  /* ---- Certainty chips --------------------------------------------- */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.07em;
+    padding: 0.15em 0.55em;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+  }
+  .chip--verified {
+    color: var(--accent-verified);
+  }
+  .chip--reported {
+    color: var(--ink-faint);
+  }
+  .chip--unproved {
+    color: var(--accent-unproved);
+    border-style: dashed;
+  }
+
+  /* ---- Notes / callouts -------------------------------------------- */
+  .note {
+    background: var(--paper-sunk);
+    border-left: 3px solid var(--accent-unproved);
+    padding: 0.9rem 1.1rem;
+    margin: 1.8rem 0;
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    line-height: 1.5;
+    border-radius: 0 4px 4px 0;
+  }
+  .note strong {
+    color: var(--ink);
+  }
+  .note p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ---- Portrait ----------------------------------------------------- */
+  figure {
+    margin: 2rem 0;
+  }
+  figure img {
+    width: 100%;
+    border-radius: 3px;
+    background: var(--paper-sunk);
+  }
+  figcaption {
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    color: var(--ink-faint);
+    margin-top: 0.55rem;
+    line-height: 1.45;
+  }
+
+  /* ---- Source list -------------------------------------------------- */
+  .sources {
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    line-height: 1.5;
+  }
+  .sources h2 {
+    font-size: var(--step--1);
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.09em;
+    color: var(--ink-faint);
+    margin: 0 0 0.9rem;
+  }
+  .sources ol {
+    margin: 0;
+    padding-left: 1.4rem;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .sources li::marker {
+    color: var(--seal);
+    font-weight: 600;
+  }
+  .sources a {
+    text-decoration-color: var(--rule);
+  }
+
+  /* ---- Related / connections --------------------------------------- */
+  .connections {
+    margin-top: 3rem;
+    display: grid;
+    gap: 0.5rem;
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+  }
+  .connections h2 {
+    font-size: var(--step--1);
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.09em;
+    color: var(--ink-faint);
+    margin: 0 0 0.4rem;
+  }
+  .connection {
+    display: flex;
+    gap: 0.6rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .connection .rel {
+    color: var(--ink-faint);
+    flex: 0 0 7.5rem;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.05em;
+  }
+  .connection a {
+    text-decoration-color: var(--rule);
+  }
+  @media (max-width: 30rem) {
+    .connection {
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+    .connection .rel {
+      flex: none;
+    }
+  }
+}
+
+@layer components {
+  /* ---- Per-ancestor widgets ----------------------------------------
+   * One bespoke component per direct ancestor, placed between the hook and the context
+   * paragraph. The chrome is shared so that nine different mechanisms still read as one
+   * publication; only the inside of .widget-body is ever bespoke.
+   * See STYLE-GUIDE.md §10.
+   */
+  .widget {
+    margin: 2.2rem 0 2.6rem;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--paper-raised);
+    overflow: hidden;
+    font-family: var(--font-ui);
+  }
+  .widget-head {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper-sunk);
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    flex-wrap: wrap;
+  }
+  .widget-head h2 {
+    margin: 0;
+    font-size: var(--step--1);
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.09em;
+    color: var(--seal);
+    font-family: var(--font-ui);
+  }
+  .widget-head .widget-sub {
+    font-size: var(--step--1);
+    color: var(--ink-faint);
+    margin-left: auto;
+  }
+  .widget-body {
+    padding: 1.1rem 1rem 1.2rem;
+    font-size: var(--step--1);
+    line-height: 1.5;
+  }
+  .widget-body p {
+    margin-block: 0 0.8em;
+  }
+  .widget-body p:last-child {
+    margin-bottom: 0;
+  }
+  .widget-foot {
+    padding: 0.6rem 1rem 0.8rem;
+    border-top: 1px dashed var(--rule);
+    font-size: var(--step--1);
+    color: var(--ink-faint);
+  }
+
+  .widget input[type='range'] {
+    width: 100%;
+    accent-color: var(--seal);
+  }
+  .widget .readout {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .widget .big {
+    font-size: var(--step-1);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  .widget button,
+  .widget .toggle {
+    font: inherit;
+    font-size: var(--step--1);
+    padding: 0.4em 0.75em;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .widget button[aria-pressed='true'],
+  .widget button.is-on {
+    background: var(--seal);
+    border-color: var(--seal);
+    color: var(--paper);
+  }
+  .widget .row {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .widget .grid2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0.8rem;
+  }
+  .widget .stat {
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.6rem 0.7rem;
+    background: var(--paper);
+  }
+  .widget .stat .k {
+    display: block;
+    color: var(--ink-faint);
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.06em;
+  }
+  .widget svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .widget .muted {
+    color: var(--ink-faint);
+  }
+}
+
+@layer utilities {
+  /*
+   * Break out of the reading measure.
+   *
+   * Prose wants ~34rem; a nine-generation pedigree does not — constrained to the text
+   * column, a row of seven people wraps into three lines and stops reading as a generation.
+   */
+  .wide {
+    width: min(68rem, calc(100vw - 2rem));
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

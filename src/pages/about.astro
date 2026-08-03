@@ -1,0 +1,182 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const people = await getCollection('people');
+const sources = await getCollection('sources');
+const checked = sources.filter((s) => s.data.checked).length;
+const unproved = people.filter((p) => p.data.placement !== 'verified');
+---
+
+<Base
+  title="How this record works — The Reeves"
+  description="What is verified, what is reported, what is unproved, and what is still missing."
+>
+  <h1>How this record works</h1>
+
+  <p class="standfirst">
+    This is a factual record. Where the evidence is thin, it says so, and it does not fill the
+    gap with something plausible.
+  </p>
+
+  <h2>Three labels</h2>
+  <p>Every claim on this site sits in one of three categories, and the prose shows which.</p>
+  <table>
+    <thead>
+      <tr><th>Label</th><th>Means</th><th>How it reads</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="chip chip--verified">verified</span></td>
+        <td>Checked against the source text itself.</td>
+        <td>Stated plainly. <em>He was shot on 28 February 1786.</em></td>
+      </tr>
+      <tr>
+        <td><span class="chip chip--reported">reported</span></td>
+        <td>In a secondary source or the family's own papers; not independently confirmed.</td>
+        <td>Attributed in the sentence. <em>Family tradition holds that…</em></td>
+      </tr>
+      <tr>
+        <td><span class="chip chip--unproved">unproved</span></td>
+        <td>The record does not establish it.</td>
+        <td>Said outright, with what would settle it.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    The rule that matters most: <strong>a reported fact is never laundered into a verified one
+    by dropping its attribution.</strong> This family has carried two false stories about itself
+    for generations. The difference between what is known and what is repeated is the whole
+    subject.
+  </p>
+
+  <h2>Citations</h2>
+  <p>
+    A small numbered marker follows any claim that needs one. <strong>Tap it once</strong> and a
+    note tells you what the source is and whether anyone has checked it. <strong
+      >Tap it again</strong
+    > and you go to the source page, which holds the scan or a link to the original. Every date,
+    number and quotation carries one.
+  </p>
+  <p>
+    Of the <strong>{sources.length}</strong> sources in the register,
+    <strong>{checked}</strong> have been checked against the source text. The remainder are
+    carried on trust and are labelled as such everywhere they appear.
+    <a href="/sources">See the whole register →</a>
+  </p>
+
+  <h2>Cross-references</h2>
+  <p>
+    People, places and things are linked on first mention, with the relationship named, so you
+    can tell who somebody is without opening the link. The
+    <a href="/#tree">pedigree</a> is the backbone; everything else hangs off it.
+  </p>
+
+  <h2 id="living-people">Living people</h2>
+  <p>
+    Living members of the family appear on the tree as a name and a place in the descent, with
+    no biography, no dates and no photographs. Biographies stop at the last deceased generation.
+  </p>
+
+  <h2>What is deliberately not here</h2>
+  <p>
+    This record grew out of a puzzle hunt written for a sixtieth birthday, which mixed real
+    history with invented narrative. <strong>None of the invented material has been carried
+    over.</strong> The blue codebook, the sealed letters, the courtroom speeches, the smuggling
+    plot — all of it was fiction, and none of it appears here. What remains is what a source
+    says.
+  </p>
+
+  <h2>Placements that are not settled</h2>
+  <p>
+    {unproved.length} people sit in the pedigree on evidence that does not establish where they
+    belong. They are drawn with a dashed border and their entries say why.
+  </p>
+  <ul>
+    {
+      unproved.map((p) => (
+        <li>
+          <a href={`/people/${p.id}`}>{p.data.name}</a>
+          {p.data.qualifier && <>, {p.data.qualifier}</>} — {p.data.placement}
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2>What is still open</h2>
+  <p>Known gaps, in rough order of how much they would change:</p>
+  <ol>
+    <li>
+      <strong>Simms Reeve QC: 1905 or later?</strong> The family's letter is dated 29 November
+      1912 and signed by him as Edmund's <em>"affectionate uncle"</em>, which is seven years
+      after the year he is recorded as having died. Either the death year is wrong or the copy
+      was mis-dated. A death notice or probate entry would settle it, and it also decides
+      whether the Simms Reeve Institute was a memorial or a tribute in his lifetime.
+    </li>
+    <li>
+      <strong>Stephen Reeve died in 1794; Joseph was born in 1798.</strong> One date is wrong,
+      or a generation has been dropped.
+    </li>
+    <li>
+      <strong>Was Law Simms Lord of the Manor of Brancaster?</strong> Secondary accounts call
+      Joseph "the Lord of the Manor's son-in-law". The family's letter never claims it. The
+      manorial descent has not been checked.
+    </li>
+    <li>
+      <strong>Adolphus Reeve.</strong> No occupation, no marriage date, no probate entry — only
+      two dates off the back of a photograph. A birth registration, a marriage certificate and a
+      1911 or 1921 census return would close most of it.
+    </li>
+    <li>
+      <strong>John Reeve's dates.</strong> Career established (Reading, then King's College
+      London), birth and death not.
+    </li>
+    <li>
+      <strong>Peter Reeve's descendants.</strong> They belong on this tree and their names are
+      not in the papers this record was built from.
+    </li>
+    <li>
+      <strong>Ten drowned or eleven?</strong> The press reports an inquiry into ten women and
+      children; the family's account says eleven were sent below and all died.
+    </li>
+    <li>
+      <strong>Edmund Reeve's shrievalty.</strong> The letter dates it to 1796 and makes him
+      Stephen Reeve's elder brother, but that is one source. A printed civic list of Norwich
+      sheriffs would confirm both independently.
+    </li>
+    <li>
+      <strong>D'Arcy and Wentworth Reeve</strong>, grandsons of John Reeve the surgeon, are named
+      in the letter and nothing else about that branch has been traced.
+    </li>
+    <li>
+      <strong>The miniature of Stephen Reeve</strong>, in a gold locket, was in the family in
+      1912. Its whereabouts are unknown.
+    </li>
+    <li>
+      <strong>Where is the original signet?</strong> The ring worn today is a copy, so it has no
+      hallmark and cannot be dated.
+    </li>
+    <li>
+      <strong>Elizabeth Castell's baptism</strong>, in the Walloon register at Norwich, would
+      turn "very likely Walloon" into proven.
+    </li>
+  </ol>
+</Base>
+
+<style>
+  .standfirst {
+    font-size: var(--step-1);
+    line-height: 1.4;
+    color: var(--ink-soft);
+    margin-top: 1.2rem;
+  }
+  ol,
+  ul {
+    padding-left: 1.3rem;
+  }
+  ol li,
+  ul li {
+    margin-bottom: 0.7rem;
+  }
+</style>
