@@ -26,6 +26,6 @@ What it establishes, and it is more than the rest of this record put together ma
 - Died **14 January 2019**, in the Norfolk and Norwich hospital.
 
 A school obituary is a remembered account, written from the family's information and the
-school's own records. It is not a civil register, and apart from the marriage, which the GRO
-index confirms independently[^gro-marriage-1972], none of its dates has yet been checked
-against one.
+school's own records. It is not a civil register, but the registers are bearing it out: the
+GRO indexes independently confirm the marriage[^gro-marriage-1972] and the
+birth[^gro-birth-1931].

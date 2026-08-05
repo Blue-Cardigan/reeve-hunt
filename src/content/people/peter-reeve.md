@@ -22,7 +22,8 @@ He was a boy in a Brancaster cottage with no running water, two generations afte
 great-grandfather had been sending wedding presents from [[brancaster-hall|the Hall]]. He grew
 up to found a school of his own and run it for thirty years.
 
-**Peter Henry Reeve** was born on **1 September 1931** in Greenwich, the younger son of
+**Peter Henry Reeve** was born on **1 September 1931** in Greenwich[^peter-obituary]
+[^gro-birth-1931], the younger son of
 **[[adolphus-reeve|Adolphus Edmund Reeve]]**, then working as a barrister in the city, and
 **[[mary-durell-barnes|Mary Durell Barnes]]**[^peter-obituary]. The family lived at Blackheath
 until he was six, when he was sent to board at **St Andrew's**, the prep school where his elder
@@ -66,9 +67,11 @@ clearest case of the pattern that **family history gets harder as it gets closer
 murder of [[john-raven|John Raven]] is documented down to the pattern of nails in a footprint,
 and Peter was an undated studio portrait and a first name. Then the archive of his old prep
 school turned out to hold an obituary, and the whole life came back in a
-page[^peter-obituary]. A school obituary is a remembered account, not a civil register, and
-apart from the marriage, which the GRO index confirms[^gro-marriage-1972], its dates have not
-yet been checked against one.
+page[^peter-obituary]. A school obituary is a remembered account, not a civil register, but
+the registers are bearing it out: the GRO index confirms the marriage, King's Lynn district,
+third quarter of 1972[^gro-marriage-1972], and the birth, Greenwich district, December quarter
+of 1931, mother's maiden name Barnes[^gro-birth-1931] — the very search this page once listed
+as an open lead.
 
 ## Are we really Reeves?
 
@@ -110,8 +113,6 @@ Peter could have had the answer in an afternoon at any point in his life, and no
 
 **Open.** The death date unlocks what was blocked. The probate calendar is indexed by year of
 death, and can now be searched under **2019**; an entry would give his address and what he
-left, and to whom. A GRO birth index search for the September or December
-quarter of 1931, Greenwich, mother's maiden name **Barnes**, would turn the obituary's birth
-date into a civil record. And
-the marriage certificate, orderable with the index reference[^gro-marriage-1972], would give
-the exact date and place of the wedding.
+left, and to whom. The birth and marriage certificates, orderable with the index
+references[^gro-birth-1931] [^gro-marriage-1972], would give the exact dates, the addresses,
+and his father's occupation as registered rather than as remembered.
