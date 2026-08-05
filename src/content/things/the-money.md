@@ -43,7 +43,10 @@ well[^family-research].
 Here the record thins out precisely where you would most want it.
 
 **Family tradition holds that Adolphus and Mary gambled it away**[^family-research]. That is
-tradition. No document in this archive supports it, and none contradicts it.
+tradition. No document in this archive supports it, and none contradicts it. Peter's obituary,
+written from the family's own account, adds the texture of the bottom of the curve: by
+Adolphus's death in 1941 the savings were gone, the car had to be sold, and Mary could no
+longer afford to visit her sons' school in term time[^peter-obituary].
 
 What is not in doubt is the outcome. [[john-reeve|John]] and [[peter-reeve|Peter]] were brought up
 in a small Brancaster cottage with **no running water**, once Adolphus's, in which Mary held a

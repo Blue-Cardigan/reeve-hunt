@@ -59,7 +59,9 @@ in London, and went and fetched it.
 His birth and death dates are still not recorded in the family's papers, and have not been
 established from any public record. The 1954 photograph narrows the birth: a first degree taken
 that year puts it somewhere around the early 1930s, though that is inference from a gown and not
-a date from a register, and the photograph names no college.
+a date from a register, and the photograph names no college. His brother's obituary tightens
+one end of it: John was the elder of the two, already boarding at **St Andrew's** prep school
+when Peter was sent there at six, so he was born before September 1931[^peter-obituary].
 
 The registers that would settle it are not open. King's student files record date of birth, but
 they are closed for eighty years from the most recent document in the file, and the surviving

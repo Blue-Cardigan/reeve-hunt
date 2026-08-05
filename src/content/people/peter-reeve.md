@@ -1,40 +1,74 @@
 ---
-name: Peter Reeve
+name: Peter Henry Reeve
 shortName: Peter Reeve
-dates: dates unrecorded
+dates: 1931–2019
+born: 1931
+died: 2019
+trade: Schoolmaster
+place: Wroxham, Norfolk
 kinship: collateral
 generation: 1
 father: adolphus-reeve
 mother: mary-durell-barnes
+spouses: [roswitha-burkle]
 portrait: ../../assets/people/peter-reeve-portrait.jpg
 portraitCaption: Peter Reeve. Undated studio portrait.
 portraitSource: photo-captions
-summary: Grew up in the Brancaster cottage; doubted the name all his life
+summary: Founded a Steiner school; doubted the name all his life
 birthOrder: 2
 ---
 
 He was a boy in a Brancaster cottage with no running water, two generations after his
-great-grandfather had been sending wedding presents from [[brancaster-hall|the Hall]].
+great-grandfather had been sending wedding presents from [[brancaster-hall|the Hall]]. He grew
+up to found a school of his own and run it for thirty years.
 
-The younger son of **[[adolphus-reeve|Adolphus Edmund Reeve]]** and
-**[[mary-durell-barnes|Mary Durell Barnes]]**. Adolphus died in **1941**, so Peter and his
-brother **[[john-reeve|John]]** were brought up largely by their mother, in a cottage that had
-been their father's and in which Mary held a life interest[^family-research]. The money that
-should have been there had gone; family tradition says his parents gambled it
-away[^family-research]. Whatever the cause, the arithmetic of his childhood is not in dispute. See
-[[the-money|the money]].
+**Peter Henry Reeve** was born on **1 September 1931** in Greenwich, the younger son of
+**[[adolphus-reeve|Adolphus Edmund Reeve]]**, then working as a barrister in the city, and
+**[[mary-durell-barnes|Mary Durell Barnes]]**[^peter-obituary]. The family lived at Blackheath
+until he was six, when he was sent to board at **St Andrew's**, the prep school where his elder
+brother **[[john-reeve|John]]** already was[^peter-obituary]. During the war the family moved
+up to Norfolk, to the Brancaster cottage with no running water and no electricity, to be near
+relatives. Adolphus developed tuberculosis and died in **1941**, and with the savings gone the
+car was sold, so that Mary could not visit the school, evacuated to Chaddleworth, in term
+time[^peter-obituary]. The money that should have been there had gone; family tradition says
+his parents gambled it away[^family-research]. See [[the-money|the money]].
 
 Something was caught on the way down. **[[muriel-reeve|Muriel]]**, his grandfather's second wife
 and no blood relation to him at all, left something to Peter and John[^family-research].
 
-His children are **[[elizabeth-reeve|Elizabeth]]**, **[[jennifer-reeve|Jennifer]]** and
-**[[christopher-reeve|Christopher]]**.
+At school he shot well enough to captain the 1st VIII, rose to Head of Nomads, and won a
+scholarship to **Canford** in 1945[^peter-obituary]. After Canford came the Army, in the
+**REME**, and then a chance sighting of an advertisement took him to Kenya, where he worked a
+tea plantation for the Kenya Tea Company, rose within months to farm manager, and made his
+plantation the company's top producer[^peter-obituary]. After eleven years abroad he travelled
+round the world on his way home, read social sciences at the **LSE**, and practised briefly as
+a probation officer before jaundice, probably picked up on his travels, ended
+it[^peter-obituary].
 
-That is the whole of it: no birth year, no death year, no occupation, no address. He is the
-clearest case of a pattern that runs through the last part of this record, which is that
-**family history gets harder as it gets closer.** The 1786 murder of [[john-raven|John Raven]] is
-documented down to the pattern of nails in a footprint. Peter, who was alive within living memory
-and whose children are alive now, is an undated studio portrait and a first name.
+What followed set the course of the rest of his life. Helping out at a biodynamic farm at
+**Emerson College** in Sussex, he met **[[roswitha-burkle|Roswitha]]**, and the two of them
+enrolled together to train as Steiner teachers[^peter-obituary]. They married in **1972**, in
+the King's Lynn registration district[^gro-marriage-1972]. After a first teaching post in
+Ilkeston he missed Norfolk, so they came back, bought a smallholding, grew their own grain and
+vegetables and aimed at self-sufficiency[^peter-obituary].
+
+His children are **[[jennifer-reeve|Jennifer]]**, **[[angelica-reeve|Angelica]]**,
+**[[elizabeth-reeve|Elizabeth]]** and **[[christopher-reeve|Christopher]]**. When they reached
+school age, **Peter started his own school**. It grew, and moved into a Victorian former
+primary school building at **Wroxham**, set back on a hill over the river Bure, where it ran as
+a Steiner school for the next thirty years and where he spent the rest of his working
+life[^peter-obituary]. He retired to Sheringham, kept his remarkable memory for his own
+schooldays, and died in the Norfolk and Norwich hospital on **14 January
+2019**[^peter-obituary].
+
+For most of the time this record was being assembled, none of that was in it. He was the
+clearest case of the pattern that **family history gets harder as it gets closer**: the 1786
+murder of [[john-raven|John Raven]] is documented down to the pattern of nails in a footprint,
+and Peter was an undated studio portrait and a first name. Then the archive of his old prep
+school turned out to hold an obituary, and the whole life came back in a
+page[^peter-obituary]. A school obituary is a remembered account, not a civil register, and
+apart from the marriage, which the GRO index confirms[^gro-marriage-1972], its dates have not
+yet been checked against one.
 
 ## Are we really Reeves?
 
@@ -74,8 +108,10 @@ Peter could have had the answer in an afternoon at any point in his life, and no
 
 ---
 
-**Open.** No eulogy, obituary or death notice for him has been located, and the two candidates
-found online (a 1930–2009 grave at Merrow in Surrey, and an undated memorial page) have nothing
-tying them to the Reeves, and are **not** him on any evidence held here. A death year from the
-family would unlock the probate calendar, which is indexed by year of death and cannot be searched
-without one.
+**Open.** The death date unlocks what was blocked. The probate calendar is indexed by year of
+death, and can now be searched under **2019**; an entry would give his address and what he
+left, and to whom. A GRO birth index search for the September or December
+quarter of 1931, Greenwich, mother's maiden name **Barnes**, would turn the obituary's birth
+date into a civil record. And
+the marriage certificate, orderable with the index reference[^gro-marriage-1972], would give
+the exact date and place of the wedding.

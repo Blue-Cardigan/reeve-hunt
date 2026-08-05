@@ -20,7 +20,10 @@ it is not a record.
 
 What is not in doubt is where her sons ended up. **[[john-reeve|John]]** and
 **[[peter-reeve|Peter]]** were brought up in a small Brancaster cottage with no running water,
-once Adolphus's, in which Mary held a life interest[^family-research].
+once Adolphus's, in which Mary held a life interest[^family-research]. Peter's obituary
+remembers the shape of her widowhood: the savings gone and the car sold, she could not visit
+the boys' school in term time, and the holidays were spent exploring the Norfolk lanes by
+bicycle[^peter-obituary].
 
 She inherited what was left of the family's farm at **[[titchwell|Titchwell]]** and sold it to the
 **RSPB**[^family-research]. The society bought the tidal marsh in the parish in the early
