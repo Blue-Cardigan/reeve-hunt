@@ -23,8 +23,8 @@ summary: Proved Pick's theorem has no 3D version, then built one anyway
 birthOrder: 1
 ---
 
-He grew up in a Brancaster cottage with no running water, and published a result that carries his
-name in every textbook on lattice geometry.
+He grew up in a Brancaster cottage with no running water, and proved that Pick's theorem — one of
+the tidiest facts in plane geometry — has no three-dimensional version.
 
 His full name was **John Edmund Reeve**, which is why the papers are signed
 **J. E. Reeve**[^photo-captions]. He was born on **16 August 1928**[^reeve-headstone], the elder
