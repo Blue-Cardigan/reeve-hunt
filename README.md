@@ -41,6 +41,27 @@ He was shot on 28 February 1786[^raven-annals].                  ← citation
 The slug index is built once at plugin construction, so **adding a new person needs a dev-server
 restart**.
 
+## Biography structure
+
+Person pages with a real life to tell (not `kinship: living`) follow the same shape:
+
+1. **Opening hook** — one or two sentences, no heading, that earn the reader's attention before the
+   chronology starts.
+2. **Chronological narrative** — birth, upbringing, career, told in order. Break it into `##`
+   sections only when a person has distinct phases worth naming (e.g. `## The tetrahedra`,
+   `## King's College`); a short life stays as a single block.
+3. **Family** — marriage, children, and later life, usually its own `## Family` section so the
+   biographical narrative isn't interrupted by pedigree bookkeeping.
+4. **Closing line** — a short sentence connecting to a sibling or the next generation, where one
+   exists.
+5. **`---` then `**Open.**`** — one paragraph naming what remains unproven and, where possible,
+   what record would settle it. Every biography ends here, even a thin one.
+
+If a person's life connects to a bigger subject that already has its own `things/` or `places/`
+page (an invention, an institution, an event), summarize it in a paragraph or two and link out with
+a `[[wiki-link]]` rather than duplicating the deep-dive on the person page. The `things`/`places`
+page carries the full account; the person page carries what it means for *their* life.
+
 ## The three labels
 
 Every claim is `verified` (checked against the source text), `reported` (secondary, or the

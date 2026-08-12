@@ -5,6 +5,9 @@ dates: living
 kinship: living
 generation: 0
 father: john-reeve
+mother: rachel-harman-reeve
+spouses: []
+placement: verified
 summary: Third of four brothers; wears the signet
 birthOrder: 3
 ---
