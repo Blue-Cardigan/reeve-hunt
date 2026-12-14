@@ -1,0 +1,11 @@
+# Copy to .dev.vars for local development. Never commit .dev.vars.
+# In production set each with: npx wrangler secret put <NAME>
+#
+# Resend API key (resend.com → API Keys, "Sending access" is enough).
+RESEND_API_KEY=re_xxxxxxxxxxxx
+# Where access requests are emailed. Comma-separate for more than one address.
+ACCESS_REQUEST_TO=you@example.com
+# Sender. Must be on a domain verified in Resend, e.g. "The Reeves <requests@reevehunt.com>".
+# Until a domain is verified, "onboarding@resend.dev" works, but only for sending to the
+# address your Resend account was created with.
+ACCESS_REQUEST_FROM=The Reeves <onboarding@resend.dev>

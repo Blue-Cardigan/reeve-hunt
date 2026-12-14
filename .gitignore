@@ -33,3 +33,6 @@ pnpm-debug.log*
 tree.png
 scripts/.seed.sql
 worker-configuration.d.ts
+
+# local Worker secrets (see .dev.vars.example)
+.dev.vars

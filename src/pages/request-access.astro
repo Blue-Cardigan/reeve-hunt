@@ -1,0 +1,125 @@
+---
+import { DB } from '../lib/bindings';
+import Base from '../layouts/Base.astro';
+import {
+  LIMITS,
+  parseAccessRequest,
+  hashIp,
+  isRateLimited,
+  hasPendingRequest,
+  notifyKeeper,
+  type AccessRequestInput,
+} from '../lib/access';
+
+const db = DB;
+
+// Signed in already means you have an account; nothing to request.
+if (Astro.locals.user) return Astro.redirect('/drafts', 303);
+
+let sent = false;
+let error: string | undefined;
+let values: AccessRequestInput = { name: '', email: '', relation: '', message: '' };
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const parsed = parseAccessRequest(form);
+
+  if (parsed.kind === 'silent') {
+    sent = true; // a bot learns nothing from the response
+  } else if (parsed.kind === 'invalid') {
+    error = parsed.error;
+    values = parsed.value;
+  } else {
+    const ipHash = await hashIp(Astro.request.headers.get('cf-connecting-ip'));
+    if (await isRateLimited(db, ipHash)) {
+      error = 'Too many requests from here in the last hour. Please try again later.';
+      values = parsed.value;
+    } else if (await hasPendingRequest(db, parsed.value.email)) {
+      sent = true; // already on the keeper's list; no second email
+    } else {
+      const req = parsed.value;
+      const row = await db
+        .prepare(
+          'INSERT INTO access_requests (name, email, relation, message, ip_hash) VALUES (?, ?, ?, ?, ?) RETURNING id'
+        )
+        .bind(req.name, req.email, req.relation, req.message, ipHash)
+        .first<{ id: number }>();
+      const emailed = await notifyKeeper(req, new URL('/admin', Astro.url).href);
+      if (emailed && row) {
+        await db.prepare('UPDATE access_requests SET emailed = 1 WHERE id = ?').bind(row.id).run();
+      }
+      sent = true;
+    }
+  }
+}
+
+const renderedAt = Date.now();
+---
+
+<Base title="Request edit access — The Reeves">
+  <article class="app-auth">
+    <h1>Request edit access</h1>
+    {
+      sent ? (
+        <>
+          <p class="note" role="status">
+            Thank you. Your request has gone to the keeper of this record, who will be in touch
+            at the address you gave with a temporary password.
+          </p>
+          <p class="app-lede">
+            <a href="/">Back to the family record</a>
+          </p>
+        </>
+      ) : (
+        <>
+          <p class="app-lede">
+            If you are family and would like to add to or correct this record, ask for an
+            account here. The keeper reviews each request and will send you a temporary
+            password.
+          </p>
+
+          {error && <p class="app-error" role="alert">{error}</p>}
+
+          <form method="post" class="app-form">
+            <label>
+              Your name
+              <input type="text" name="name" required maxlength={LIMITS.name} autocomplete="name" value={values.name} />
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" required maxlength={LIMITS.email} autocomplete="email" value={values.email} />
+            </label>
+            <label>
+              How are you connected to the family?
+              <input
+                type="text"
+                name="relation"
+                required
+                maxlength={LIMITS.relation}
+                placeholder="e.g. my grandmother was a Reeve"
+                value={values.relation}
+              />
+            </label>
+            <label>
+              Anything you would like to add or correct? <span class="app-hint">(optional)</span>
+              <textarea name="message" rows="5" maxlength={LIMITS.message}>{values.message}</textarea>
+            </label>
+            {/* Honeypot: hidden from people and screen readers; bots tend to fill every field. */}
+            <div class="app-hp" aria-hidden="true">
+              <label>
+                Website
+                <input type="text" name="website" tabindex="-1" autocomplete="off" />
+              </label>
+            </div>
+            <input type="hidden" name="t" value={renderedAt} />
+            <button type="submit">Send request</button>
+          </form>
+
+          <p class="app-lede">
+            Already have an account? <a href="/login">Sign in</a>.
+          </p>
+        </>
+      )
+    }
+  </article>
+</Base>

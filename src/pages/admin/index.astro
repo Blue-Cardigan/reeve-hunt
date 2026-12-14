@@ -15,6 +15,16 @@ interface UserRow {
   created_at: string;
 }
 
+interface RequestRow {
+  id: number;
+  name: string;
+  email: string;
+  relation: string;
+  message: string;
+  emailed: number;
+  created_at: string;
+}
+
 let notice: string | undefined;
 let shownPassword: { email: string; password: string } | undefined;
 let error: string | undefined;
@@ -24,8 +34,9 @@ if (Astro.request.method === 'POST') {
   const action = String(form.get('_action') ?? '');
   const targetId = Number(form.get('user_id') ?? 0);
 
-  if (action === 'create') {
+  if (action === 'create' || action === 'approve') {
     const email = String(form.get('email') ?? '').trim();
+    const requestId = Number(form.get('request_id') ?? 0);
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
       error = 'That does not look like an email address.';
     } else {
@@ -41,6 +52,23 @@ if (Astro.request.method === 'POST') {
         shownPassword = { email, password };
       }
     }
+    // Approving a request closes it whether the account was just made or already existed.
+    if (action === 'approve' && requestId && !error?.startsWith('That does not')) {
+      await db
+        .prepare("UPDATE access_requests SET status = 'approved' WHERE id = ?")
+        .bind(requestId)
+        .run();
+      if (!shownPassword) {
+        error = undefined;
+        notice = `${email} already has an account; the request is marked approved.`;
+      }
+    }
+  } else if (action === 'dismiss') {
+    await db
+      .prepare("UPDATE access_requests SET status = 'dismissed' WHERE id = ?")
+      .bind(Number(form.get('request_id') ?? 0))
+      .run();
+    notice = 'Request dismissed.';
   } else if (action === 'reset') {
     const target = await db
       .prepare('SELECT email FROM users WHERE id = ?')
@@ -74,6 +102,12 @@ if (Astro.request.method === 'POST') {
 const { results: users } = await db
   .prepare('SELECT id, email, must_change_password, is_admin, is_active, created_at FROM users ORDER BY created_at')
   .all<UserRow>();
+
+const { results: requests } = await db
+  .prepare(
+    "SELECT id, name, email, relation, message, emailed, created_at FROM access_requests WHERE status = 'pending' ORDER BY created_at"
+  )
+  .all<RequestRow>();
 ---
 
 <Base title="Accounts — The Reeves">
@@ -94,6 +128,51 @@ const { results: users } = await db
           <code>{shownPassword.password}</code>
           <p>Copy it now — it is not stored and will not be shown again.</p>
         </div>
+      )
+    }
+
+    {
+      requests.length > 0 && (
+        <>
+          <h2>Access requests</h2>
+          <p class="app-lede">
+            Sent from the request-access form. Approving creates the account and shows its
+            temporary password here, to pass on to them.
+          </p>
+          <table class="app-table">
+            <thead>
+              <tr><th>Who</th><th>Connection</th><th>Asked</th><th></th></tr>
+            </thead>
+            <tbody>
+              {requests.map((r) => (
+                <tr>
+                  <td>
+                    {r.name}
+                    <br />
+                    <a href={`mailto:${r.email}`}>{r.email}</a>
+                  </td>
+                  <td>
+                    {r.relation}
+                    {r.message && <p class="app-hint">{r.message}</p>}
+                  </td>
+                  <td>
+                    {r.created_at.slice(0, 10)}
+                    {!r.emailed && <p class="app-hint">not emailed</p>}
+                  </td>
+                  <td class="app-actions">
+                    <form method="post">
+                      <input type="hidden" name="request_id" value={r.id} />
+                      <input type="hidden" name="email" value={r.email} />
+                      <button name="_action" value="approve" type="submit">Approve</button>
+                      <button name="_action" value="dismiss" type="submit">Dismiss</button>
+                    </form>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <h2>Accounts</h2>
+        </>
       )
     }
 

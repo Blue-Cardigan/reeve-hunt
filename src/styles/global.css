@@ -680,6 +680,7 @@
     color: var(--ink-soft);
   }
   .app-form input,
+  .app-form textarea,
   .editor-fields input:not([type='checkbox']),
   .editor-fields select,
   .editor-slugrow input,
@@ -696,6 +697,7 @@
     border-radius: 4px;
   }
   .app-form input:focus-visible,
+  .app-form textarea:focus-visible,
   .editor-fields input:focus-visible,
   .editor-fields select:focus-visible,
   .editor-slugrow input:focus-visible {
@@ -737,6 +739,18 @@
 
   .app-auth {
     max-width: 26rem;
+  }
+  .app-form textarea {
+    resize: vertical;
+    line-height: 1.4;
+  }
+  /* Access-request honeypot: off-screen rather than display:none, which some bots skip. */
+  .app-hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
   }
 
   .app-table {
