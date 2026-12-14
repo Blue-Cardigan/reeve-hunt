@@ -76,7 +76,11 @@ measles or whooping cough on this coast has been found[^norfolk-newspapers-influ
 The cause cannot yet be settled between these. The pattern of burials points to measles, or a
 similar disease of childhood, which may have run alongside the influenza or been made worse by it.
 The newspapers place influenza in the district that May, but not at Thornham, and not among
-children.
+children. Nor is their word decisive: "influenza" had become a loose, popular name for any
+feverish cold, and the 1833 epidemic made it more so[^creighton-epidemics]. Measles begins with
+several days of fever, cough and running nose before the rash, and whooping cough looks like a cold
+for a week or more before the whoop, so a report of influenza "in the surrounding villages" could
+have taken in a children's sickness in its early stage.
 
 Two other explanations can be set aside with more confidence. Asiatic cholera had reached Norwich
 and a few Norfolk villages in 1832 and was over by that November[^norfolk-annals]; it killed

@@ -16,6 +16,9 @@ Read on Project Gutenberg in December 2026 for what it says about epidemics in E
   richer classes"; at Birmingham 122 of 643 infirmary cases were children under ten, and 12 of
   the 643 died. Contemporaries saw it reach "the inmates of houses all together", not one after
   another.
+- **The word.** From the start of the century the name influenza became "at once popular and
+  vague", and the epidemics of 1833 and 1847 tied it so closely to catarrh that an "influenza
+  cold" came to mean any feverish cold.
 - **Scarlet fever.** A malignant form returned in the early 1830s at Plymouth (1829),
   Bridlington and Staffordshire (1831), Beaconsfield (1832) and Edinburgh (1832–33), killing
   several children in a family. London deaths from it rose from 94 in 1830 to 523 in 1834.
