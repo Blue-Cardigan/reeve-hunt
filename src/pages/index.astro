@@ -1,14 +1,13 @@
 ---
-import { getCollection } from 'astro:content';
+import { DB } from '../lib/bindings';
+import { getAll, getSourceTips } from '../lib/content';
 import Base from '../layouts/Base.astro';
 import FamilyTree from '../components/FamilyTree.astro';
 
-const people = await getCollection('people');
-const withWidgets = people.filter((p) => p.data.widget);
+const db = DB;
 
-const peopleCount = people.length;
-const thingsCount = (await getCollection('things')).length + (await getCollection('places')).length;
-const sourceCount = (await getCollection('sources')).length;
+const people = await getAll(db, 'people');
+const withWidgets = people.filter((p) => p.data.widget);
 
 /**
  * The questions the family actually asks. Each goes to the entry that answers it, not to a
@@ -28,7 +27,7 @@ const QUESTIONS = [
   },
   {
     q: 'How wealthy were the Reeves, and where did the money go?',
-    a: 'About £11M came in by marriage. Two generations later: a cottage with no running water.',
+    a: 'About £11M came in by marriage. Two generations later there was a cottage with no running water.',
     href: '/things/the-money',
   },
 ];
@@ -36,25 +35,44 @@ const QUESTIONS = [
 
 <Base
   title="The Reeves of Norfolk"
-  description="A sourced family record: nine generations on the north Norfolk coast, and what the paperwork actually says."
+  description="A sourced family record: nine generations on the north Norfolk coast, and what the paperwork says."
+  tips={await getSourceTips(db)}
 >
   <section class="lede">
     <h1>The Reeves</h1>
     <p class="standfirst">
-      A sourced record of the Reeve family of north Norfolk, from the 1780s to the present:{' '}
-      {peopleCount} people, {thingsCount} places and objects, and the {sourceCount} sources they
-      rest on.
-    </p>
-    <p class="muted">
-      Every claim is labelled verified, reported or unproved. Tap a citation once to see where it
-      comes from, and again to go and read it. <a href="/about">How this record works →</a>
+      A record of the Reeve family of north Norfolk, from the 1780s to present
     </p>
   </section>
 
-  {/*
-    The three questions the family actually asks, each going straight to the entry that
-    answers it. They lead because a pedigree is not what anybody arrives wanting. These are.
-  */}
+  {/* NB: the anchor is `pedigree`, not `tree`, FamilyTree's own container owns `id="tree"`,
+      and duplicating it made getElementById return this heading instead, which silently
+      stopped the descent lines from ever being drawn. */}
+  <span id="pedigree" class="anchor" aria-hidden="true"></span>
+  <div class="wide">
+    <FamilyTree people={people} />
+  </div>
+
+  <h2>Illustrated panels</h2>
+  <p class="muted" style="margin-bottom:1rem">
+    Each direct ancestor has one thing worth understanding, a rule or a piece of arithmetic,
+    and a panel that shows it.
+  </p>
+  <ul class="panel-list">
+    {
+      withWidgets.map((p) => (
+        <li>
+          <a href={`/people/${p.slug}`}>
+            <strong>{p.data.name}</strong>
+            {p.data.qualifier && <span class="muted">, {p.data.qualifier}</span>}
+            <span class="panel-sum">{p.data.summary}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  {/* The questions the family actually asks, each going straight to the entry that answers it. */}
   <ul class="questions">
     {
       QUESTIONS.map((q) => (
@@ -62,33 +80,6 @@ const QUESTIONS = [
           <a href={q.href}>
             <span class="q">{q.q}</span>
             <span class="a">{q.a}</span>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
-
-  {/* NB: the anchor is `pedigree`, not `tree`, FamilyTree's own container owns `id="tree"`,
-      and duplicating it made getElementById return this heading instead, which silently
-      stopped the descent lines from ever being drawn. */}
-  <h2 id="pedigree">The pedigree</h2>
-  <div class="wide">
-    <FamilyTree />
-  </div>
-
-  <h2>Illustrated panels</h2>
-  <p class="muted" style="margin-bottom:1rem">
-    Each direct ancestor has one thing worth understanding: a rule, or a piece of arithmetic.
-    These are those.
-  </p>
-  <ul class="panel-list">
-    {
-      withWidgets.map((p) => (
-        <li>
-          <a href={`/people/${p.id}`}>
-            <strong>{p.data.name}</strong>
-            {p.data.qualifier && <span class="muted">, {p.data.qualifier}</span>}
-            <span class="panel-sum">{p.data.summary}</span>
           </a>
         </li>
       ))
@@ -105,6 +96,10 @@ const QUESTIONS = [
     line-height: 1.4;
     color: var(--ink-soft);
     margin-top: 1.2rem;
+  }
+  .anchor {
+    display: block;
+    scroll-margin-top: 1rem;
   }
   .muted {
     color: var(--ink-faint);
@@ -134,7 +129,7 @@ const QUESTIONS = [
 
   .questions {
     list-style: none;
-    margin: 0 0 3.5rem;
+    margin: 3rem 0 0;
     padding: 0;
     display: grid;
     gap: 0.6rem;

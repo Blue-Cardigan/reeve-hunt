@@ -1,5 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
+import type { ContentRow } from '../lib/content';
+
+interface Props {
+  people: ContentRow[];
+}
+const { people } = Astro.props;
 
 /**
  * THE PEDIGREE.
@@ -13,8 +18,7 @@ import { getCollection } from 'astro:content';
  * lies about the genealogy. Without JavaScript the rows still read as a pedigree — they just
  * lose the joining lines, which is a degradation rather than a failure.
  */
-const people = await getCollection('people');
-const byId = new Map(people.map((p) => [p.id, p]));
+const byId = new Map(people.map((p) => [p.slug, p]));
 
 // Generations present in the data, oldest first. Sparse numbering is fine and expected —
 // Elizabeth Castell sits far upstream with nothing between her and Stephen Reeve.
@@ -36,8 +40,8 @@ const descent = new Set<string>();
 for (const start of ['john-reeve', 'peter-reeve']) {
   let cursor = byId.get(start);
   while (cursor) {
-    descent.add(cursor.id);
-    cursor = cursor.data.father ? byId.get(cursor.data.father.id) : undefined;
+    descent.add(cursor.slug);
+    cursor = cursor.data.father ? byId.get(cursor.data.father) : undefined;
   }
 }
 
@@ -57,14 +61,14 @@ const rows = gens.map((g) => {
   const inGen = people.filter((p) => p.data.generation === g);
 
   const band = (p: (typeof people)[number]) =>
-    p.data.kinship === 'living' ? 2 : descent.has(p.id) ? 0 : p.data.kinship === 'spine' ? 1 : 2;
+    p.data.kinship === 'living' ? 2 : descent.has(p.slug) ? 0 : p.data.kinship === 'spine' ? 1 : 2;
 
   // Where this person's parent sits in the row above. Parentless nodes sort as if leftmost,
   // which leaves the upper generations — where almost nobody has a recorded parent — in the
   // band order they already had.
   const parentPos = (p: (typeof people)[number]) => {
-    const f = p.data.father ? order.get(p.data.father.id) : undefined;
-    const m = p.data.mother ? order.get(p.data.mother.id) : undefined;
+    const f = p.data.father ? order.get(p.data.father) : undefined;
+    const m = p.data.mother ? order.get(p.data.mother) : undefined;
     return f ?? m ?? -1;
   };
 
@@ -74,7 +78,7 @@ const rows = gens.map((g) => {
       parentPos(a) - parentPos(b) ||
       a.data.birthOrder - b.data.birthOrder
   );
-  sorted.forEach((p, i) => order.set(p.id, i));
+  sorted.forEach((p, i) => order.set(p.slug, i));
 
   return { generation: g, people: sorted };
 });
@@ -94,14 +98,14 @@ const label = (p: (typeof people)[number]) => p.data.shortName ?? p.data.name;
               class:list={[
                 'tree-node',
                 `is-${p.data.kinship}`,
-                descent.has(p.id) && 'is-descent',
+                descent.has(p.slug) && 'is-descent',
                 p.data.placement !== 'verified' && 'is-unproved',
               ]}
-              href={p.data.kinship === 'living' ? `/people/${p.id}` : `/people/${p.id}`}
-              id={`node-${p.id}`}
-              data-node={p.id}
-              data-father={p.data.father?.id}
-              data-mother={p.data.mother?.id}
+              href={p.data.kinship === 'living' ? `/people/${p.slug}` : `/people/${p.slug}`}
+              id={`node-${p.slug}`}
+              data-node={p.slug}
+              data-father={p.data.father}
+              data-mother={p.data.mother}
             >
               <span class="tn-name">{label(p)}</span>
               <span class="tn-dates">{p.data.dates}</span>

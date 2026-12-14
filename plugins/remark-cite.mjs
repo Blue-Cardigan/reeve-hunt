@@ -1,5 +1,3 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { visit } from 'unist-util-visit';
 
 /**
@@ -14,17 +12,16 @@ import { visit } from 'unist-util-visit';
  * Numbering is per-document and stable: the same source cited twice keeps one number.
  */
 
-function knownSources(dir) {
-  if (!fs.existsSync(dir)) return new Set();
-  return new Set(
-    fs.readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => f.replace(/\.md$/, ''))
-  );
-}
-
 const CITE = /\[\^([a-z0-9-]+)\]/gi;
 
-export function remarkCite({ sourcesDir = 'src/content/sources' } = {}) {
-  const known = knownSources(sourcesDir);
+/**
+ * The plugin is pure: the set of known source slugs is injected by the caller — from the
+ * filesystem at build time (plugins/fs-index.mjs) or from D1 at request time.
+ *
+ * @param {{ known: Set<string> }} options source slugs, REQUIRED
+ */
+export function remarkCite({ known } = {}) {
+  if (!(known instanceof Set)) throw new Error('[remark-cite] a { known } Set is required');
 
   return (tree, file) => {
     /** @type {Map<string, number>} slug → footnote number within this document */

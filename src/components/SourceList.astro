@@ -1,13 +1,16 @@
 ---
-import { getEntry } from 'astro:content';
+import { DB } from '../lib/bindings';
+import { getEntry } from '../lib/content';
 
 interface Props {
   slugs: string[];
 }
 const { slugs = [] } = Astro.props;
 
+const db = DB;
+
 const entries = (
-  await Promise.all(slugs.map(async (s) => ({ slug: s, entry: await getEntry('sources', s) })))
+  await Promise.all(slugs.map(async (s) => ({ slug: s, entry: await getEntry(db, 'sources', s) })))
 ).filter((e): e is { slug: string; entry: NonNullable<typeof e.entry> } => Boolean(e.entry));
 ---
 

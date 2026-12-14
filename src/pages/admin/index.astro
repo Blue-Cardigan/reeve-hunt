@@ -1,0 +1,148 @@
+---
+import { DB } from '../../lib/bindings';
+import Base from '../../layouts/Base.astro';
+import { hashPassword, generateTempPassword, destroyUserSessions } from '../../lib/auth';
+
+const db = DB;
+const admin = Astro.locals.user!; // middleware guarantees is_admin on /admin
+
+interface UserRow {
+  id: number;
+  email: string;
+  must_change_password: number;
+  is_admin: number;
+  is_active: number;
+  created_at: string;
+}
+
+let notice: string | undefined;
+let shownPassword: { email: string; password: string } | undefined;
+let error: string | undefined;
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const action = String(form.get('_action') ?? '');
+  const targetId = Number(form.get('user_id') ?? 0);
+
+  if (action === 'create') {
+    const email = String(form.get('email') ?? '').trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      error = 'That does not look like an email address.';
+    } else {
+      const exists = await db.prepare('SELECT id FROM users WHERE email = ?').bind(email).first();
+      if (exists) {
+        error = 'An account with that email already exists.';
+      } else {
+        const password = generateTempPassword();
+        await db
+          .prepare('INSERT INTO users (email, password_hash, must_change_password) VALUES (?, ?, 1)')
+          .bind(email, await hashPassword(password))
+          .run();
+        shownPassword = { email, password };
+      }
+    }
+  } else if (action === 'reset') {
+    const target = await db
+      .prepare('SELECT email FROM users WHERE id = ?')
+      .bind(targetId)
+      .first<{ email: string }>();
+    if (target) {
+      const password = generateTempPassword();
+      await db
+        .prepare(
+          "UPDATE users SET password_hash = ?, must_change_password = 1, updated_at = datetime('now') WHERE id = ?"
+        )
+        .bind(await hashPassword(password), targetId)
+        .run();
+      await destroyUserSessions(db, targetId);
+      shownPassword = { email: target.email, password };
+    }
+  } else if (action === 'deactivate') {
+    if (targetId === admin.id) {
+      error = 'You cannot deactivate your own account.';
+    } else {
+      await db.prepare('UPDATE users SET is_active = 0 WHERE id = ?').bind(targetId).run();
+      await destroyUserSessions(db, targetId);
+      notice = 'Account deactivated. Their drafts remain.';
+    }
+  } else if (action === 'reactivate') {
+    await db.prepare('UPDATE users SET is_active = 1 WHERE id = ?').bind(targetId).run();
+    notice = 'Account reactivated.';
+  }
+}
+
+const { results: users } = await db
+  .prepare('SELECT id, email, must_change_password, is_admin, is_active, created_at FROM users ORDER BY created_at')
+  .all<UserRow>();
+---
+
+<Base title="Accounts — The Reeves">
+  <article class="app-admin">
+    <h1>Accounts</h1>
+    <p class="app-lede">
+      Accounts are provisioned here and the temporary password handed over in person or by
+      message — there is no email in this machinery. A reset issues a fresh temporary
+      password and signs the holder out everywhere.
+    </p>
+
+    {error && <p class="app-error" role="alert">{error}</p>}
+    {notice && <p class="note">{notice}</p>}
+    {
+      shownPassword && (
+        <div class="note app-once">
+          <strong>Temporary password for {shownPassword.email}:</strong>
+          <code>{shownPassword.password}</code>
+          <p>Copy it now — it is not stored and will not be shown again.</p>
+        </div>
+      )
+    }
+
+    <table class="app-table">
+      <thead>
+        <tr><th>Email</th><th>Status</th><th>Created</th><th></th></tr>
+      </thead>
+      <tbody>
+        {
+          users.map((u) => (
+            <tr class={u.is_active ? '' : 'app-inactive'}>
+              <td>
+                {u.email}
+                {u.is_admin ? <span class="chip">admin</span> : null}
+              </td>
+              <td>
+                {!u.is_active
+                  ? 'deactivated'
+                  : u.must_change_password
+                    ? 'temporary password'
+                    : 'active'}
+              </td>
+              <td>{u.created_at.slice(0, 10)}</td>
+              <td class="app-actions">
+                <form method="post">
+                  <input type="hidden" name="user_id" value={u.id} />
+                  <button name="_action" value="reset" type="submit">Reset password</button>
+                  {u.is_active ? (
+                    u.id !== admin.id && (
+                      <button name="_action" value="deactivate" type="submit">Deactivate</button>
+                    )
+                  ) : (
+                    <button name="_action" value="reactivate" type="submit">Reactivate</button>
+                  )}
+                </form>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+
+    <h2>New account</h2>
+    <form method="post" class="app-form">
+      <label>
+        Email
+        <input type="email" name="email" required />
+      </label>
+      <button name="_action" value="create" type="submit">Create account</button>
+    </form>
+  </article>
+</Base>

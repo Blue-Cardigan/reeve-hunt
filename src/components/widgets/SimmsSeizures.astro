@@ -1,10 +1,10 @@
 ---
 /**
- * The riding officer's books.
+ * The excise officer's books.
  *
  * The recorded fact about Law Simms is not that he was good at gauging — nothing says that.
  * It is that he ran the Excise on a coast where the free trade was at its most confident,
- * on a salary of tens of pounds a year topped up by a share of what he seized.
+ * on a salary of about £50 a year topped up by a share of what he seized.
  *
  * The consequence is the thing worth showing: an officer who seizes little because there is
  * little to seize, and an officer who seizes little because he has been paid not to, file
@@ -38,9 +38,9 @@
     <div class="ledger">
       <div class="ledger-head">Entered in the return</div>
       <dl>
-        <div><dt>Salary</dt><dd>£45</dd></div>
+        <div><dt>Salary</dt><dd>£50</dd></div>
         <div><dt>Share of seizures</dt><dd id="sz-share">£54</dd></div>
-        <div class="ledger-total"><dt>Declared income</dt><dd id="sz-declared">£99</dd></div>
+        <div class="ledger-total"><dt>Declared income</dt><dd id="sz-declared">£104</dd></div>
       </dl>
       <div class="ledger-head ledger-head--off">Not entered anywhere</div>
       <dl>
@@ -51,15 +51,15 @@
     <p style="margin-top:.9rem" id="sz-verdict"></p>
 
     <p class="muted">
-      The Excise examined its men on entry, audited them, and rotated them between districts
-      to stop them getting comfortable. Adam Smith thought it the best-run revenue service in
-      the country. It still could not solve this. Eleven officers were charged in this district
-      in twenty years, and four were convicted.
+      Supervisors spot-checked their officers' books, but a check of the books could not tell
+      these two men apart. Captain Marryat made the same complaint about the revenue cruisers in
+      1822: paid only for what they seized, they had a reason to let cargoes come close to shore.
     </p>
   </div>
   <div class="widget-foot">
-    The structure, a small fixed salary plus a share of condemned seizures, is on the record.
-    The pounds are illustrative, not Law Simms's own accounts, which do not survive.
+    The structure, a fixed salary plus a share of condemned seizures, is on the record; an
+    Excise officer's salary in 1789 was £50 a year. The other pounds are illustrative, not Law
+    Simms's own accounts, which have not been found.
   </div>
 </div>
 
@@ -110,7 +110,7 @@
 <script>
   const root = document.querySelector<HTMLElement>('[data-widget="seizures"]');
   if (root) {
-    const SALARY = 45;
+    const SALARY = 50;
     const slider = root.querySelector<HTMLInputElement>('#sz-runs')!;
     const runsOut = root.querySelector<HTMLElement>('#sz-runs-out')!;
     const share = root.querySelector<HTMLElement>('#sz-share')!;

@@ -3,8 +3,8 @@
  * Marryat's Code of 1817: flags → number → book → word.
  *
  * The insight worth conveying is that the *book* is the secret, not the flags. Swapping the
- * codebook while the hoist stays identical is the entire mechanism, and it is why a private
- * coast cipher thirty years earlier is chronologically unremarkable.
+ * codebook while the hoist stays identical is the entire mechanism. Both meanings shown are
+ * illustrative; no smugglers' codebook from this coast is known to survive.
  */
 const FLAGS = [
   { d: '1', fill: 'var(--seal)', bar: false },
@@ -46,7 +46,7 @@ const FLAGS = [
     <div class="row" style="margin:.9rem 0" role="group" aria-label="Which codebook is aboard">
       <span class="muted">Codebook aboard:</span>
       <button type="button" data-book="marryat" class="is-on">Marryat, 1817</button>
-      <button type="button" data-book="private">A private coast book</button>
+      <button type="button" data-book="private">A different book</button>
     </div>
 
     <div class="stat" aria-live="polite">
@@ -55,18 +55,12 @@ const FLAGS = [
     </div>
 
     <p style="margin-top:.9rem">
-      The flags never change. The <em>book</em> does. That is the whole idea, and it is still
-      the grammar of the International Code of Signals today.
-    </p>
-    <p class="muted">
-      Which also means a private cipher on this coast in the 1780s needed no genius, only a
-      shared book. Marryat did not invent the trick; he standardised it, thirty-one years after
-      John Raven was shot.
+      The flags stay the same and the <em>book</em> changes, which is still how the
+      International Code of Signals works today.
     </p>
   </div>
   <div class="widget-foot">
-    The Marryat meaning is illustrative of the lookup, not a transcription of the 1817 table.
-    The private book is invented, and labelled as such.
+    Both meanings are illustrative of the lookup, not transcriptions of any real table.
   </div>
 </div>
 
@@ -77,7 +71,7 @@ const FLAGS = [
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-book]')];
     const MEANINGS: Record<string, string> = {
       marryat: 'Require a pilot',
-      private: 'Hold back, the tide is watched',
+      private: 'Proceed to the anchorage',
     };
 
     for (const b of buttons) {

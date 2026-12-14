@@ -1,0 +1,54 @@
+---
+import { DB } from '../../../lib/bindings';
+import Base from '../../../layouts/Base.astro';
+import EditorShell from '../../../components/edit/EditorShell.astro';
+import { getEntry, getSlugLabels } from '../../../lib/content';
+import { findLiveDraft, createDraft } from '../../../lib/drafts';
+import { formToFrontmatter } from '../../../lib/forms';
+import { COLLECTIONS, type CollectionName } from '../../../lib/schemas';
+import { notFound } from '../../../lib/http';
+
+const collection = Astro.params.collection as CollectionName;
+const slug = Astro.params.slug ?? '';
+if (!COLLECTIONS.includes(collection)) return notFound(Astro);
+
+const entry = await getEntry(DB, collection, slug).catch(() => null);
+if (!entry) return notFound(Astro);
+
+const user = Astro.locals.user!;
+
+// One live draft per person per entry: editing resumes rather than forking.
+const existing = await findLiveDraft(DB, collection, slug, user.id);
+if (existing) return Astro.redirect(`/drafts/${existing.id}/edit`, 303);
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const id = await createDraft(DB, {
+    collection,
+    slug,
+    frontmatter: formToFrontmatter(collection, form),
+    body: String(form.get('body') ?? ''),
+    authorId: user.id,
+    isNew: false,
+    baseUpdatedAt: String(form.get('base_updated_at') ?? '') || null,
+  });
+  return Astro.redirect(`/drafts/${id}/edit?saved=1`, 303);
+}
+---
+
+<Base title={`Edit ${slug} — The Reeves`}>
+  <EditorShell
+    collection={collection}
+    slug={slug}
+    values={entry.data}
+    body={entry.body}
+    lists={await getSlugLabels(DB)}
+    isNew={false}
+    slugEditable={false}
+    warnings={[]}
+    errors={{}}
+    saved={false}
+    stale={false}
+    baseUpdatedAt={entry.updatedAt}
+  />
+</Base>

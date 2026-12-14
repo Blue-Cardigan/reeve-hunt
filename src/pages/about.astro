@@ -1,4 +1,5 @@
 ---
+export const prerender = true;
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
@@ -45,10 +46,9 @@ const unproved = people.filter((p) => p.data.placement !== 'verified');
   </table>
 
   <p>
-    The rule that matters most: <strong>a reported fact is never laundered into a verified one
-    by dropping its attribution.</strong> Our family has carried two false stories about itself
-    for generations. The difference between what is known and what is repeated is the whole
-    subject.
+    One rule matters more than the rest: <strong>a reported fact never becomes a verified one
+    by dropping its attribution.</strong> A reader should always be able to tell what is known
+    from what is repeated.
   </p>
 
   <h2>Citations</h2>
@@ -69,8 +69,8 @@ const unproved = people.filter((p) => p.data.placement !== 'verified');
   <h2>Cross-references</h2>
   <p>
     People, places and things are linked on first mention, with the relationship named, so you
-    can tell who somebody is without opening the link. The{' '}
-    <a href="/#pedigree">pedigree</a> is the backbone; everything else hangs off it.
+    can tell who somebody is without opening the link. Everything else hangs off the{' '}
+    <a href="/#pedigree">pedigree</a>.
   </p>
 
   <h2 id="living-people">Living people</h2>
@@ -83,9 +83,8 @@ const unproved = people.filter((p) => p.data.placement !== 'verified');
   <p>
     This record grew out of a puzzle hunt written for a sixtieth birthday, which mixed real
     history with invented narrative. <strong>None of the invented material has been carried
-    over.</strong> The blue codebook, the sealed letters, the courtroom speeches, the smuggling
-    plot: all of it was fiction, and none of it appears here. What remains is what a source
-    says.
+    over.</strong> The blue codebook, the sealed letters, the courtroom speeches and the
+    smuggling plot were all fiction, and they have been left out.
   </p>
 
   <h2>Placements that are not settled</h2>
@@ -108,57 +107,49 @@ const unproved = people.filter((p) => p.data.placement !== 'verified');
   <p>Known gaps, in rough order of how much they would change:</p>
   <ol>
     <li>
-      <strong>Simms Reeve QC: 1905 or later?</strong> The family's letter is dated 29 November
-      1912 and signed by him as Edmund's <em>"affectionate uncle"</em>, which is seven years
-      after the year he is recorded as having died. Either the death year is wrong or the copy
-      was mis-dated. A death notice or probate entry would settle it, and it also decides
-      whether the Simms Reeve Institute was a memorial or a tribute in his lifetime.
+      <strong>Stephen Reeve's own baptism.</strong> Joseph was baptised at Halesworth in 1783,
+      and Stephen made his will in 1794. Stephen's baptism, which should be at Norwich about
+      1740, would prove that he was the son of Edmund Reeve and Elizabeth Castell, and show
+      whether he or the Sheriff was the elder.
     </li>
     <li>
-      <strong>Stephen Reeve died in 1794; Joseph was born in 1798.</strong> One date is wrong,
-      or a generation has been dropped.
+      <strong>Built or bought?</strong> The 1912 letter says Law Simms built Brancaster Hall;
+      Jennifer understands that he bought the Hall and the manor in 1793, and a country-house
+      guide gives 1792. The family were at Brancaster by October 1792 and he was lord of the
+      manor by 1833. A deed or the manor court rolls would settle the purchase.
     </li>
     <li>
-      <strong>Was Law Simms Lord of the Manor of Brancaster?</strong> Secondary accounts call
-      Joseph "the Lord of the Manor's son-in-law". The family's letter never claims it. The
-      manorial descent has not been checked.
+      <strong>Adolphus Reeve's war and marriage.</strong> The wound at Elouges is in the
+      regimental history, but the capture, the camps and the escape attempts rest on the family.
+      His War Office file (WO 339/9041) and the 1926 divorce file (J 77/2322/2689) are at Kew
+      and unread. His marriage to Mary has not been found in England. The child the family say
+      he had with Laura Marshall, a servant at The Grange, is unproved.
     </li>
     <li>
-      <strong>Adolphus Reeve.</strong> His son Peter's obituary now reports an occupation,
-      barrister, and a cause of death, tuberculosis, but both are remembered accounts. No
-      marriage date, no probate entry, and only two dates off the back of a photograph. A birth
-      registration, a marriage certificate and a 1911 or 1921 census return would close most of
-      it.
+      <strong>Rachel Reeve's wedding.</strong> Her maiden name, Reid, is confirmed by a son's
+      birth entry, but neither her birth nor her marriage to John is in the England and Wales
+      index. Scotland is the likeliest place to look.
     </li>
     <li>
-      <strong>John Reeve's birth.</strong> The 1954 graduation portrait fixes a first date but
-      not a birth year, and the college is not established either: the Mathematics Genealogy
-      Project places him at King's College London under Bernard Scott without a year or a
-      degree, and he was at Reading by 1957. King's student files do record date of birth, but
-      they are closed for 80 years from the most recent document, so a 1954 file would open
-      around 2034, and the surviving files are a sample of years that does not include 1954.
-      The open route is the <strong>GRO birth index</strong>, which from 1911 carries the
-      mother's maiden name: Reeve, forenames John Edmund, mother's maiden name Barnes, over a
-      range of years. That needs no birth year to search, which is what makes it worth trying
-      first, and Peter's obituary narrows it further: John was the elder brother, so born
-      before September 1931. The route is proven: Peter's own entry, mother's maiden name
-      Barnes, Greenwich, December quarter of 1931, has now been found exactly this way.
+      <strong>Which Martin Dodman?</strong> Ann, Sarah and Alfred Dodman were born between about
+      1819 and 1832. The Martin Dodman of Titchwell who died in 1887 was born about 1822, so he was
+      more likely their brother than their father. Their Titchwell baptisms would name the
+      parents.
     </li>
     <li>
-      <strong>A death year for John Reeve.</strong> Peter's is settled: his school's obituary
-      gives 14 January 2019, so his probate entry can now be looked for. John's is still the
-      block. The probate calendar and the GRO death index are both free to search but both are
-      indexed <em>by year of death</em>, so neither can be queried until someone in the family
-      supplies one. With a year, probate would give the date, the address and who benefited.
+      <strong>Kate Sewell's death.</strong> The index gives late 1883, aged 44. The family's
+      account, tossed by a cow outside a Reepham pub, should be in an inquest report in the
+      Norfolk papers.
     </li>
     <li>
-      <strong>Ten drowned or eleven?</strong> The press reports an inquiry into ten women and
-      children; the family's account says eleven were sent below and all died.
+      <strong>Edmund Reeve the Sheriff's will.</strong> The 1837 civic list confirms him as
+      sheriff in 1796. His will of 1834 (PROB 11/1837/362) is at Kew and has not been read; it
+      should name his heirs and his kin.
     </li>
     <li>
-      <strong>Edmund Reeve's shrievalty.</strong> The letter dates it to 1796 and makes him
-      Stephen Reeve's elder brother, but that is one source. A printed civic list of Norwich
-      sheriffs would confirm both independently.
+      <strong>The Cutfinger article.</strong> Jennifer's father had a newspaper cutting headed
+      "Cutfinger", now lost. Finding the original would date the nickname and show what it
+      printed.
     </li>
     <li>
       <strong>D'Arcy and Wentworth Reeve</strong>, grandsons of John Reeve the surgeon, are named
@@ -170,7 +161,8 @@ const unproved = people.filter((p) => p.data.placement !== 'verified');
     </li>
     <li>
       <strong>Where is the original signet?</strong> The ring worn today is a copy, so it has no
-      hallmark and cannot be dated.
+      hallmark and cannot be dated. The 1912 letter describes two seals; who first had the ring
+      made is the open question.
     </li>
     <li>
       <strong>Elizabeth Castell's baptism</strong>, in the Walloon register at Norwich, would

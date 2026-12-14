@@ -1,8 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
+import { DB } from '../../lib/bindings';
+import { getAll, getSourceTips } from '../../lib/content';
 import Base from '../../layouts/Base.astro';
 
-const people = (await getCollection('people')).sort(
+const db = DB;
+
+const people = (await getAll(db, 'people')).sort(
   (a, b) => a.data.generation - b.data.generation || a.data.birthOrder - b.data.birthOrder
 );
 
@@ -13,7 +16,7 @@ const BAND: Record<string, string> = {
 };
 ---
 
-<Base title="Everyone · The Reeves" description="Every person in the record, nearest generation first.">
+<Base title="Everyone · The Reeves" description="Every person in the record, nearest generation first." tips={await getSourceTips(db)}>
   <h1>Everyone</h1>
   <p class="muted" style="margin-top:1rem">
     {people.length} people, nearest generation first. ◆ marks an illustrated panel.
@@ -22,7 +25,7 @@ const BAND: Record<string, string> = {
   <ul class="index-list">
     {people.map((p) => (
       <li>
-        <a href={`/people/${p.id}`}>
+        <a href={`/people/${p.slug}`}>
           <span class="il-name">
             {p.data.name}{p.data.qualifier && <span class="muted">, {p.data.qualifier}</span>}
             {p.data.widget && <span class="mark"> ◆</span>}

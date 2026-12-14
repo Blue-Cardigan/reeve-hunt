@@ -1,0 +1,61 @@
+---
+import { DB } from '../../lib/bindings';
+import Base from '../../layouts/Base.astro';
+import EditorShell from '../../components/edit/EditorShell.astro';
+import { getEntry, getSlugLabels } from '../../lib/content';
+import { createDraft } from '../../lib/drafts';
+import { formToFrontmatter, SLUG_RE } from '../../lib/forms';
+import { COLLECTIONS, type CollectionName } from '../../lib/schemas';
+import { notFound } from '../../lib/http';
+
+const collection = Astro.params.collection as CollectionName;
+if (!COLLECTIONS.includes(collection)) return notFound(Astro);
+
+const user = Astro.locals.user!;
+const errors: Record<string, string> = {};
+let values: Record<string, any> = {};
+let body = '';
+let slug = '';
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  slug = String(form.get('slug') ?? '').trim();
+  values = formToFrontmatter(collection, form);
+  body = String(form.get('body') ?? '');
+
+  if (!SLUG_RE.test(slug)) {
+    errors.slug = 'Slugs are lowercase words joined by hyphens: mary-reeve, the-signet.';
+  } else if (await getEntry(DB, collection, slug).catch(() => null)) {
+    errors.slug = `There is already a public entry at ${collection}/${slug}.`;
+  }
+
+  if (!errors.slug) {
+    const id = await createDraft(DB, {
+      collection,
+      slug,
+      frontmatter: values,
+      body,
+      authorId: user.id,
+      isNew: true,
+      baseUpdatedAt: null,
+    });
+    return Astro.redirect(`/drafts/${id}/edit?saved=1`, 303);
+  }
+}
+---
+
+<Base title={`New ${collection.replace(/s$/, '')} — The Reeves`}>
+  <EditorShell
+    collection={collection}
+    slug={slug}
+    values={values}
+    body={body}
+    lists={await getSlugLabels(DB)}
+    isNew={true}
+    slugEditable={true}
+    warnings={[]}
+    errors={errors}
+    saved={false}
+    stale={false}
+  />
+</Base>

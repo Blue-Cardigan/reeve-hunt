@@ -1,0 +1,33 @@
+---
+import { SOURCE_KINDS } from '../../../lib/schemas';
+
+interface Props {
+  values: Record<string, any>;
+  lists: Record<string, any>;
+  errors: Record<string, string>;
+}
+const { values: v, errors } = Astro.props;
+---
+
+<label>Title <span class="app-hint">(the full citation, as a footnote would carry it)</span>
+  <input type="text" name="fm_title" value={v.title ?? ''} required /></label>
+{errors.title && <p class="field-error">{errors.title}</p>}
+<label>Short <span class="app-hint">(what the tooltip shows; one line)</span>
+  <input type="text" name="fm_short" value={v.short ?? ''} maxlength="120" required /></label>
+{errors.short && <p class="field-error">{errors.short}</p>}
+<label>Kind
+  <select name="fm_kind" required>
+    <option value="" disabled selected={!v.kind}>—</option>
+    {SOURCE_KINDS.map((k) => <option value={k} selected={v.kind === k}>{k}</option>)}
+  </select></label>
+{errors.kind && <p class="field-error">{errors.kind}</p>}
+<label>Date <input type="text" name="fm_date" value={v.date ?? ''} /></label>
+<label>URL <span class="app-hint">(where the source lives online)</span>
+  <input type="url" name="fm_url" value={v.url ?? ''} /></label>
+{errors.url && <p class="field-error">{errors.url}</p>}
+<label>Scan path <span class="app-hint">(under /sources/, for scans held in this repo)</span>
+  <input type="text" name="fm_scan" value={v.scan ?? ''} /></label>
+<label class="editor-check">
+  <input type="checkbox" name="fm_checked" checked={!!v.checked} />
+  Checked against the original text
+</label>

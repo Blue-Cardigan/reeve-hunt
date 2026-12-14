@@ -1,0 +1,125 @@
+---
+import type { CollectionName } from '../../lib/schemas';
+import type { SlugLabel } from '../../lib/content';
+import PeopleFields from './fields/People.astro';
+import ThingsFields from './fields/Things.astro';
+import PlacesFields from './fields/Places.astro';
+import SourcesFields from './fields/Sources.astro';
+
+interface Props {
+  collection: CollectionName;
+  slug: string;
+  values: Record<string, any>;
+  body: string;
+  lists: Record<CollectionName, SlugLabel[]>;
+  isNew: boolean;
+  slugEditable: boolean;
+  warnings: string[];
+  errors: Record<string, string>;
+  saved: boolean;
+  stale: boolean;
+  draftId?: string;
+  baseUpdatedAt?: string | null;
+}
+
+const {
+  collection, slug, values, body, lists, isNew, slugEditable,
+  warnings, errors, saved, stale, draftId, baseUpdatedAt,
+} = Astro.props;
+
+const Fields = { people: PeopleFields, things: ThingsFields, places: PlacesFields, sources: SourcesFields }[collection];
+const title = values.name ?? values.title ?? (isNew ? `New ${collection.replace(/s$/, '')}` : slug);
+---
+
+<article class="editor">
+  <header class="masthead">
+    <h1>Editing: {title}</h1>
+    <p class="app-lede">
+      <code>{collection}/{slug || '…'}</code>
+      {draftId && <a href={`/drafts/${draftId}`}>view draft page</a>}
+      {stale && <span class="chip app-status-stale">live page has moved on</span>}
+    </p>
+  </header>
+
+  {saved && <p class="note app-saved">Draft saved.</p>}
+  {
+    warnings.length > 0 && (
+      <div class="note app-issues">
+        <strong>Saved, but not yet fit to promote:</strong>
+        <ul>{warnings.map((w) => <li>{w}</li>)}</ul>
+      </div>
+    )
+  }
+
+  <form method="post" class="editor-form" id="editor-form">
+    {baseUpdatedAt !== undefined && (
+      <input type="hidden" name="base_updated_at" value={baseUpdatedAt ?? ''} />
+    )}
+
+    {
+      slugEditable ? (
+        <div class="editor-slugrow">
+          <label>
+            Slug <span class="app-hint">(the address: /{collection}/…; lowercase and hyphens; fixed after first save)</span>
+            <input type="text" name="slug" id="slug-input" value={slug} required pattern="[a-z0-9]+(-[a-z0-9]+)*" />
+          </label>
+          {errors.slug && <p class="field-error">{errors.slug}</p>}
+        </div>
+      ) : (
+        <input type="hidden" name="slug" value={slug} />
+      )
+    }
+
+    <details class="editor-frontmatter" open>
+      <summary>Details</summary>
+      <div class="editor-fields">
+        <Fields values={values} lists={lists} errors={errors} />
+      </div>
+    </details>
+
+    <div class="editor-split">
+      <section class="editor-body">
+        <div class="editor-toolbar" role="toolbar" aria-label="Formatting" hidden>
+          <button type="button" data-cmd="bold" title="Bold"><strong>B</strong></button>
+          <button type="button" data-cmd="italic" title="Italic"><em>I</em></button>
+          <button type="button" data-cmd="heading" title="Heading">H</button>
+          <button type="button" data-cmd="link" title="Link">🔗</button>
+          <button type="button" data-cmd="wiki" title="Cross-reference an entry">[[·]]</button>
+          <button type="button" data-cmd="cite" title="Cite a source">[^·]</button>
+        </div>
+        <!-- The no-JS fallback IS the textarea; editor.ts hides it and mounts CodeMirror. -->
+        <textarea name="body" id="body-source" rows="24">{body}</textarea>
+        <div id="cm-mount"></div>
+      </section>
+
+      <aside class="editor-preview">
+        <h2 class="app-hint">Preview</h2>
+        <div class="prose" id="preview-pane" set:html="<p class='app-hint'>The preview appears as you type.</p>" />
+        <ul id="preview-issues" class="app-previewissues"></ul>
+      </aside>
+    </div>
+
+    <div class="app-draftbar">
+      <button type="submit">Save draft</button>
+      {draftId && <a class="app-button" href={`/drafts/${draftId}`}>Preview page &amp; promote</a>}
+    </div>
+  </form>
+
+  <dialog id="picker" class="editor-picker">
+    <form method="dialog">
+      <label>
+        <span id="picker-title">Pick an entry</span>
+        <input type="search" id="picker-filter" placeholder="type to filter…" autocomplete="off" />
+      </label>
+      <ul id="picker-list"></ul>
+      <button value="">Cancel</button>
+    </form>
+  </dialog>
+
+  <script
+    type="application/json"
+    id="editor-config"
+    set:html={JSON.stringify({ collection, slug })}
+  />
+  <script src="../../scripts/editor.ts"></script>
+</article>

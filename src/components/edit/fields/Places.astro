@@ -1,0 +1,20 @@
+---
+interface Props {
+  values: Record<string, any>;
+  lists: Record<string, any>;
+  errors: Record<string, string>;
+}
+const { values: v, errors } = Astro.props;
+---
+
+<label>Name <input type="text" name="fm_name" value={v.name ?? ''} required /></label>
+{errors.name && <p class="field-error">{errors.name}</p>}
+<label>County <input type="text" name="fm_county" value={v.county ?? 'Norfolk'} /></label>
+<label>Summary <input type="text" name="fm_summary" value={v.summary ?? ''} required /></label>
+{errors.summary && <p class="field-error">{errors.summary}</p>}
+<div class="editor-row2">
+  <label>Latitude <input type="number" step="any" name="fm_lat" value={v.lat ?? ''} /></label>
+  <label>Longitude <input type="number" step="any" name="fm_lon" value={v.lon ?? ''} /></label>
+</div>
+<label>Image path <input type="text" name="fm_image" value={v.image ?? ''} /></label>
+<label>Image caption <input type="text" name="fm_imageCaption" value={v.imageCaption ?? ''} /></label>

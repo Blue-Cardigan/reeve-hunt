@@ -1,0 +1,52 @@
+---
+import { DB } from '../../../lib/bindings';
+import Base from '../../../layouts/Base.astro';
+import EditorShell from '../../../components/edit/EditorShell.astro';
+import { getDraft, updateDraft, draftIssues, isStale } from '../../../lib/drafts';
+import { getEntry, getSlugLabels } from '../../../lib/content';
+import { formToFrontmatter } from '../../../lib/forms';
+import { runtimeSchemas } from '../../../lib/schemas';
+import { notFound } from '../../../lib/http';
+
+let draft = await getDraft(DB, Astro.params.id ?? '');
+if (!draft) return notFound(Astro);
+if (draft.status !== 'draft') return Astro.redirect(`/drafts/${draft.id}`, 303);
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  await updateDraft(DB, draft.id, formToFrontmatter(draft.collection, form), String(form.get('body') ?? ''));
+  return Astro.redirect(`/drafts/${draft.id}/edit?saved=1`, 303);
+}
+
+const saved = Astro.url.searchParams.get('saved') === '1';
+const warnings = draftIssues(draft);
+
+// Inline errors keyed by top-level field, for the form partials.
+const parsed = runtimeSchemas[draft.collection].safeParse(draft.frontmatter);
+const errors: Record<string, string> = {};
+if (!parsed.success) {
+  for (const i of parsed.error.issues) {
+    const key = String(i.path[0] ?? '');
+    if (key && !errors[key]) errors[key] = i.message;
+  }
+}
+
+const current = await getEntry(DB, draft.collection, draft.slug).catch(() => null);
+---
+
+<Base title={`Edit draft — The Reeves`}>
+  <EditorShell
+    collection={draft.collection}
+    slug={draft.slug}
+    values={draft.frontmatter}
+    body={draft.body}
+    lists={await getSlugLabels(DB)}
+    isNew={draft.isNew}
+    slugEditable={false}
+    warnings={warnings}
+    errors={errors}
+    saved={saved}
+    stale={isStale(draft, current?.updatedAt)}
+    draftId={draft.id}
+  />
+</Base>

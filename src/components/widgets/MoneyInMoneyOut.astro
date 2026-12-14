@@ -6,13 +6,13 @@
  * against the largest, so the collapse is visible rather than asserted — and the final row
  * has no bar at all, which is the point.
  *
- * Every figure here is the FAMILY'S OWN conversion to present-day money, not a probate
- * record, and the widget says so twice.
+ * Each row is a probate-calendar value (see the probate-calendar source) with the family's
+ * conversion to present-day money, which the recorded values bear out.
  */
 const ROWS = [
-  { who: 'Mrs Focking', note: 'divided between Edmund and two Dodman uncles', m: 11 },
-  { who: 'Josephine', note: 'to her husband Edmund', m: 1.1 },
-  { who: 'Adolphus', note: 'to his wife Mary, who had money of her own', m: 1.4 },
+  { who: 'Mrs Focking', note: '£71,584 in 1907; Edmund and two Dodmans among the executors', m: 11 },
+  { who: 'Josephine', note: '£20,294 in 1923, to her husband Edmund', m: 1.1 },
+  { who: 'Adolphus', note: '£21,248 in 1942, to his wife Mary, who had money of her own', m: 1.4 },
 ];
 const MAX = 11;
 ---
@@ -52,12 +52,12 @@ const MAX = 11;
     </div>
 
     <p style="margin-top:1rem">
-      Family tradition says Adolphus and Mary gambled it away. That is tradition, not record.
-      What is not in doubt is the last row.
+      Family tradition says Adolphus and Mary gambled it away. The last row is not in doubt.
     </p>
   </div>
   <div class="widget-foot">
-    All four figures are the family's own conversions from probate to present-day money, and
-    have not been checked against the probate calendar.
+    All three figures are in the probate calendar: £71,584 in 1907, £20,294 in 1923 and £21,248 in
+    1942. The present-day equivalents are the family's own conversions, and the recorded values
+    bear them out.
   </div>
 </div>

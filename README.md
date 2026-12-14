@@ -17,7 +17,8 @@ npm install && npm run dev
 | `src/content/sources/` | The citation register. Every `[^slug]` in prose resolves to one of these. |
 | `src/components/widgets/` | One bespoke panel per direct ancestor. Registered in `Widget.astro`. |
 | `public/sources/` | Scans and PDFs, served as citation targets and embedded inline. |
-| `reference/` | The upstream D60 puzzle-hunt record this was built from, kept for provenance. |
+| `reference/` | The upstream D60 puzzle-hunt record this was built from, kept for provenance; `reference/replicas/` holds modern replicas of the scanned documents and `reference/transcripts/` the December 2026 research notes. The scans themselves are in `public/sources/`. |
+| `docs/history-digest.md` | Dense, labelled digest of the whole history for passing to other models. Update it when content changes. |
 
 Prose follows the `deslop` skill (`~/.claude/skills/deslop`). No em dashes, no tricolons on
 autopilot, no dramatic fragments, no rhetorical questions answered on the spot. Say the fact and
@@ -68,6 +69,10 @@ Every claim is `verified` (checked against the source text), `reported` (seconda
 family's own papers) or `unproved` (the record does not establish it). The distinction is carried
 in the prose itself, not only in the citation, and a reported fact must never lose its
 attribution.
+
+Original documents outrank recollection. Where a record in hand and a family account disagree
+(including Jennifer Reeve's emails, which are often from memory of documents), the record leads and
+the account is given as a variant.
 
 People also carry a `placement` field: the certainty of their **position in the pedigree**,
 which is a different question from how well documented their life is. Anything other than

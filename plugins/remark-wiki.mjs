@@ -1,5 +1,3 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { visit } from 'unist-util-visit';
 
 /**
@@ -7,35 +5,19 @@ import { visit } from 'unist-util-visit';
  *
  * The wiki syntax exists so that a biography can be written as prose and cross-linked
  * afterwards without the author having to remember which collection anybody lives in. The
- * slug→collection map is built once, from the filesystem, at plugin construction.
+ * plugin is pure: the slug→url index is injected by the caller — from the filesystem at
+ * build time (plugins/fs-index.mjs) or from D1 at request time (src/lib/content.ts).
  *
  * An unresolved link is NOT silently dropped. It renders as a visible broken reference and
  * logs a warning, because a family record whose links quietly stop working is worse than one
  * that admits it.
  */
 
-const COLLECTIONS = ['people', 'things', 'places'];
-
-function buildIndex(contentDir) {
-  /** @type {Map<string, string>} slug → url */
-  const index = new Map();
-  for (const collection of COLLECTIONS) {
-    const dir = path.join(contentDir, collection);
-    if (!fs.existsSync(dir)) continue;
-    for (const file of fs.readdirSync(dir)) {
-      if (!file.endsWith('.md')) continue;
-      index.set(file.replace(/\.md$/, ''), `/${collection}/${file.replace(/\.md$/, '')}`);
-    }
-  }
-  return index;
-}
-
 const WIKI = /\[\[([^\]|]+?)(?:\|([^\]]+?))?\]\]/g;
 
-export function remarkWiki({ contentDir = 'src/content' } = {}) {
-  // Built once per dev-server start. Adding a new person needs a restart, which is the
-  // right trade for not stat-ing the disk on every paragraph of every rebuild.
-  const index = buildIndex(contentDir);
+/** @param {{ index: Map<string, string> }} options slug → url, REQUIRED */
+export function remarkWiki({ index } = {}) {
+  if (!(index instanceof Map)) throw new Error('[remark-wiki] an { index } Map is required');
 
   return (tree, file) => {
     visit(tree, 'text', (node, i, parent) => {

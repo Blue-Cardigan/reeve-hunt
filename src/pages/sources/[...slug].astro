@@ -1,14 +1,21 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { DB } from '../../lib/bindings';
+import { getEntry, getSourceTips } from '../../lib/content';
+import { renderEntry } from '../../lib/render';
+import { notFound } from '../../lib/http';
 import Base from '../../layouts/Base.astro';
 
-export async function getStaticPaths() {
-  const sources = await getCollection('sources');
-  return sources.map((s) => ({ params: { slug: s.id }, props: { source: s } }));
-}
+const db = DB;
 
-const { source } = Astro.props;
-const { Content } = await render(source);
+const slug = Astro.params.slug;
+if (!slug) return notFound(Astro);
+const source = await getEntry(db, 'sources', slug);
+if (!source) return notFound(Astro);
+
+const { html } = await renderEntry(db, 'sources', slug, {
+  frontmatter: source.data,
+  body: source.body,
+});
 
 const KIND_LABEL: Record<string, string> = {
   primary: 'Primary source',
@@ -22,9 +29,12 @@ const KIND_LABEL: Record<string, string> = {
 const isImage = source.data.scan && /\.(jpe?g|png|webp)$/i.test(source.data.scan);
 ---
 
-<Base title={`${source.data.title} · Sources`} description={source.data.short}>
+<Base title={`${source.data.title} · Sources`} description={source.data.short} tips={await getSourceTips(db)}>
   <article>
     <header class="masthead">
+      {Astro.locals.user && (
+        <a class="app-editlink" href={`/edit/sources/${slug}`}>Edit this page</a>
+      )}
       <span class="qualifier">{KIND_LABEL[source.data.kind] ?? source.data.kind}</span>
       <h1 style="font-size:var(--step-2)">{source.data.title}</h1>
       <p class="dates">
@@ -39,7 +49,7 @@ const isImage = source.data.scan && /\.(jpe?g|png|webp)$/i.test(source.data.scan
       {source.data.short}
     </p>
 
-    <div class="prose"><Content /></div>
+    <div class="prose" set:html={html} />
 
     {source.data.scan && (
       <figure class="wide">

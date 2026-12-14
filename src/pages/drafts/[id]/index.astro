@@ -1,0 +1,103 @@
+---
+import { DB } from '../../../lib/bindings';
+import Base from '../../../layouts/Base.astro';
+import { getDraft, draftIssues, isStale } from '../../../lib/drafts';
+import { getEntry, getSourceTips } from '../../../lib/content';
+import { renderEntry } from '../../../lib/render';
+import { validateFrontmatter } from '../../../lib/schemas';
+import { notFound } from '../../../lib/http';
+
+const draft = await getDraft(DB, Astro.params.id ?? '');
+if (!draft) return notFound(Astro);
+
+const current = await getEntry(DB, draft.collection, draft.slug).catch(() => null);
+const stale = isStale(draft, current?.updatedAt);
+const issues = draftIssues(draft);
+const promoteError = Astro.url.searchParams.get('error');
+
+// Render with validated (default-filled) data when it validates, raw WIP when it does not.
+let data: Record<string, any>;
+try {
+  data = validateFrontmatter(draft.collection, draft.frontmatter) as Record<string, any>;
+} catch {
+  data = draft.frontmatter;
+}
+const { html } = await renderEntry(
+  DB,
+  draft.collection,
+  draft.slug,
+  { frontmatter: data, body: draft.body },
+  { validate: false }
+);
+
+const displayName = data.name ?? data.title ?? draft.slug;
+const open = draft.status === 'draft';
+---
+
+<Base title={`Draft: ${displayName} — The Reeves`} tips={await getSourceTips(DB)}>
+  <div class="draft-banner" data-status={draft.status}>
+    <strong>
+      {draft.status === 'draft' && 'Draft'}
+      {draft.status === 'promoted' && 'Promoted draft'}
+      {draft.status === 'discarded' && 'Discarded draft'}
+    </strong>
+    — {draft.isNew ? 'new entry' : 'edit'} of <code>{draft.collection}/{draft.slug}</code> by{' '}
+    {draft.authorEmail}, updated {draft.updatedAt.slice(0, 16).replace('T', ' ')}.
+    {!open && ' This draft is closed and shown for the record.'}
+  </div>
+
+  {
+    stale && open && (
+      <div class="note app-stale">
+        <strong>The public page has changed since this draft was started.</strong>
+        <p>
+          Someone promoted another change to <a href={`/${draft.collection}/${draft.slug}`}>the live page</a>{' '}
+          after this draft was seeded from it. Promoting this draft will overwrite that change —
+          tick the box below only if that is what you mean to do.
+        </p>
+      </div>
+    )
+  }
+
+  {
+    issues.length > 0 && (
+      <div class="note app-issues">
+        <strong>Not yet fit to promote:</strong>
+        <ul>{issues.map((i) => <li>{i}</li>)}</ul>
+      </div>
+    )
+  }
+  {promoteError === 'validation' && issues.length === 0 && (
+    <p class="app-error" role="alert">Promotion failed validation — edit and try again.</p>
+  )}
+  {promoteError === 'stale' && (
+    <p class="app-error" role="alert">The live page changed. Review the warning above, then confirm the overwrite.</p>
+  )}
+
+  <article>
+    <header class="masthead">
+      <h1>{displayName}</h1>
+      {data.summary && <p class="app-lede">{data.summary}</p>}
+    </header>
+    <div class="prose" set:html={html} />
+  </article>
+
+  {
+    open && (
+      <div class="app-draftbar">
+        <a class="app-button" href={`/drafts/${draft.id}/edit`}>Edit</a>
+        <form method="post" action={`/drafts/${draft.id}/promote`}>
+          {stale && (
+            <label class="app-confirm">
+              <input type="checkbox" name="confirm_overwrite" value="1" /> overwrite the newer public version
+            </label>
+          )}
+          <button type="submit" disabled={issues.length > 0}>Promote to the public record</button>
+        </form>
+        <form method="post" action={`/drafts/${draft.id}/discard`}>
+          <button type="submit" class="app-danger">Discard</button>
+        </form>
+      </div>
+    )
+  }
+</Base>

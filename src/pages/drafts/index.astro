@@ -1,0 +1,56 @@
+---
+import { DB } from '../../lib/bindings';
+import Base from '../../layouts/Base.astro';
+import { listDrafts } from '../../lib/drafts';
+
+const showAll = Astro.url.searchParams.get('all') === '1';
+const drafts = await listDrafts(DB, showAll ? undefined : 'draft');
+
+const displayName = (d: (typeof drafts)[number]) =>
+  d.frontmatter?.name ?? d.frontmatter?.title ?? d.slug;
+---
+
+<Base title="Drafts — The Reeves">
+  <article class="app-drafts">
+    <h1>Drafts</h1>
+    <p class="app-lede">
+      Proposed changes to the record, visible to everyone who can sign in. Any signed-in
+      member of the family may promote a draft to the public record — publication is a
+      shared responsibility, not the author's alone.
+    </p>
+
+    <p class="app-toolrow">
+      <a class="app-button" href="/new">Propose a new entry</a>
+      {
+        showAll ? (
+          <a href="/drafts">Show open drafts only</a>
+        ) : (
+          <a href="/drafts?all=1">Show promoted and discarded too</a>
+        )
+      }
+    </p>
+
+    {drafts.length === 0 && <p class="note">Nothing in progress. Every page has an “edit” link when you are signed in.</p>}
+
+    {
+      drafts.length > 0 && (
+        <table class="app-table">
+          <thead>
+            <tr><th>Entry</th><th>Collection</th><th>Author</th><th>Status</th><th>Updated</th></tr>
+          </thead>
+          <tbody>
+            {drafts.map((d) => (
+              <tr>
+                <td><a href={`/drafts/${d.id}`}>{displayName(d)}</a>{d.isNew ? <span class="chip">new entry</span> : null}</td>
+                <td>{d.collection}</td>
+                <td>{d.authorEmail}</td>
+                <td><span class={`chip app-status-${d.status}`}>{d.status}</span></td>
+                <td>{d.updatedAt.slice(0, 16).replace('T', ' ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )
+    }
+  </article>
+</Base>

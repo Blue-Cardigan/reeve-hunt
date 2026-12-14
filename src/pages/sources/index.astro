@@ -1,8 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
+import { DB } from '../../lib/bindings';
+import { getAll, getSourceTips } from '../../lib/content';
 import Base from '../../layouts/Base.astro';
 
-const sources = await getCollection('sources');
+const db = DB;
+
+const sources = await getAll(db, 'sources');
 
 const ORDER = ['primary', 'newspaper', 'family-papers', 'record', 'published', 'web'] as const;
 const LABEL: Record<string, string> = {
@@ -24,7 +27,7 @@ const groups = ORDER.map((kind) => ({
 const checked = sources.filter((s) => s.data.checked).length;
 ---
 
-<Base title="Sources · The Reeves" description="Everything this record rests on, and how far each item has been checked.">
+<Base title="Sources · The Reeves" description="Everything this record rests on, and how far each item has been checked." tips={await getSourceTips(db)}>
   <h1>Sources</h1>
   <p class="muted" style="margin-top:1rem">
     {sources.length} sources, of which <strong>{checked}</strong> have been checked against the
@@ -38,7 +41,7 @@ const checked = sources.filter((s) => s.data.checked).length;
       <ul class="index-list">
         {g.items.map((s) => (
           <li>
-            <a href={`/sources/${s.id}`}>
+            <a href={`/sources/${s.slug}`}>
               <span class="il-name">{s.data.title}</span>
               <span class="il-meta">
                 {s.data.date && <>{s.data.date} · </>}

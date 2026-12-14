@@ -1,27 +1,39 @@
 ---
-import { getCollection, render } from 'astro:content';
-import { Image } from 'astro:assets';
+import { DB } from '../../lib/bindings';
+import { getEntry, getAll, getSourceTips } from '../../lib/content';
+import { renderEntry } from '../../lib/render';
+import { resolveAsset } from '../../lib/assets';
+import { notFound } from '../../lib/http';
 import Base from '../../layouts/Base.astro';
 import SourceList from '../../components/SourceList.astro';
 
-export async function getStaticPaths() {
-  const entries = await getCollection('places');
-  return entries.map((e) => ({ params: { slug: e.id }, props: { entry: e } }));
-}
+const db = DB;
 
-const { entry } = Astro.props;
-const { Content, remarkPluginFrontmatter } = await render(entry);
-const cited: string[] = remarkPluginFrontmatter?.citedSources ?? [];
+const slug = Astro.params.slug;
+if (!slug) return notFound(Astro);
+const entry = await getEntry(db, 'places', slug);
+if (!entry) return notFound(Astro);
 
-const people = await getCollection('people');
+const { html, citedSources } = await renderEntry(db, 'places', slug, {
+  frontmatter: entry.data,
+  body: entry.body,
+});
+const cited: string[] = citedSources ?? [];
+
+const people = await getAll(db, 'people');
 const related = people.filter((p) =>
-  (entry.data as { people?: { id: string }[] }).people?.some((r) => r.id === p.id)
+  (entry.data as { people?: string[] }).people?.some((r) => r === p.slug)
 );
+
+const image = resolveAsset(entry.data.image);
 ---
 
-<Base title={`${entry.data.name} · The Reeves`} description={entry.data.summary}>
+<Base title={`${entry.data.name} · The Reeves`} description={entry.data.summary} tips={await getSourceTips(db)}>
   <article>
     <header class="masthead">
+      {Astro.locals.user && (
+        <a class="app-editlink" href={`/edit/places/${slug}`}>Edit this page</a>
+      )}
       <span class="qualifier">
         {'kind' in entry.data ? entry.data.kind : entry.data.county}
       </span>
@@ -32,19 +44,19 @@ const related = people.filter((p) =>
       </p>
     </header>
 
-    {entry.data.image && (
+    {image && (
       <figure>
-        <Image
-          src={entry.data.image}
+        <img
+          src={image.src}
+          width={image.width}
+          height={image.height}
           alt={entry.data.imageCaption ?? entry.data.name}
-          widths={[400, 800, 1200]}
-          sizes="(min-width: 40rem) 34rem, 100vw"
         />
         {entry.data.imageCaption && <figcaption>{entry.data.imageCaption}</figcaption>}
       </figure>
     )}
 
-    <div class="prose"><Content /></div>
+    <div class="prose" set:html={html} />
 
     <SourceList slugs={cited} />
 
@@ -54,7 +66,7 @@ const related = people.filter((p) =>
         {related.map((p) => (
           <div class="connection">
             <span class="rel">{p.data.qualifier ?? 'In the family'}</span>
-            <span><a href={`/people/${p.id}`}>{p.data.name}</a> · {p.data.summary.toLowerCase()}</span>
+            <span><a href={`/people/${p.slug}`}>{p.data.name}</a> · {p.data.summary.toLowerCase()}</span>
           </div>
         ))}
       </section>

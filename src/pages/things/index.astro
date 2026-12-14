@@ -1,12 +1,15 @@
 ---
-import { getCollection } from 'astro:content';
+import { DB } from '../../lib/bindings';
+import { getAll, getSourceTips } from '../../lib/content';
 import Base from '../../layouts/Base.astro';
 
-const things = (await getCollection('things')).sort((a, b) => a.data.name.localeCompare(b.data.name));
-const places = (await getCollection('places')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const db = DB;
+
+const things = (await getAll(db, 'things')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const places = (await getAll(db, 'places')).sort((a, b) => a.data.name.localeCompare(b.data.name));
 ---
 
-<Base title="Things and places · The Reeves" description="The objects, institutions and locations our family's story turns on.">
+<Base title="Things and places · The Reeves" description="The objects, institutions and locations our family's story turns on." tips={await getSourceTips(db)}>
   <h1>Things &amp; places</h1>
   <p class="muted" style="margin-top:1rem">
     Objects, institutions, events and locations get entries on the same terms as people: what
@@ -17,7 +20,7 @@ const places = (await getCollection('places')).sort((a, b) => a.data.name.locale
   <ul class="index-list">
     {things.map((t) => (
       <li>
-        <a href={`/things/${t.id}`}>
+        <a href={`/things/${t.slug}`}>
           <span class="il-name">{t.data.name}</span>
           <span class="il-meta">{t.data.kind}{t.data.dates && <> · {t.data.dates}</>}</span>
           <span class="il-sum">{t.data.summary}</span>
@@ -30,7 +33,7 @@ const places = (await getCollection('places')).sort((a, b) => a.data.name.locale
   <ul class="index-list">
     {places.map((p) => (
       <li>
-        <a href={`/places/${p.id}`}>
+        <a href={`/places/${p.slug}`}>
           <span class="il-name">{p.data.name}</span>
           <span class="il-meta">{p.data.county}</span>
           <span class="il-sum">{p.data.summary}</span>

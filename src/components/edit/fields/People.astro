@@ -1,0 +1,86 @@
+---
+import type { SlugLabel } from '../../../lib/content';
+import { CERTAINTY_VALUES, KINSHIP_VALUES } from '../../../lib/schemas';
+
+interface Props {
+  values: Record<string, any>;
+  lists: Record<string, SlugLabel[]>;
+  errors: Record<string, string>;
+}
+const { values: v, lists, errors } = Astro.props;
+---
+
+<label>Name <input type="text" name="fm_name" value={v.name ?? ''} required /></label>
+{errors.name && <p class="field-error">{errors.name}</p>}
+<label>Qualifier <span class="app-hint">(disambiguates the four Edmunds)</span>
+  <input type="text" name="fm_qualifier" value={v.qualifier ?? ''} /></label>
+<label>Short name <span class="app-hint">(as it reads in a tree node)</span>
+  <input type="text" name="fm_shortName" value={v.shortName ?? ''} /></label>
+<label>Dates <span class="app-hint">(human-readable, e.g. “1798–1871”)</span>
+  <input type="text" name="fm_dates" value={v.dates ?? ''} required /></label>
+{errors.dates && <p class="field-error">{errors.dates}</p>}
+<div class="editor-row2">
+  <label>Born <input type="number" name="fm_born" value={v.born ?? ''} /></label>
+  <label>Died <input type="number" name="fm_died" value={v.died ?? ''} /></label>
+</div>
+<label>Trade <input type="text" name="fm_trade" value={v.trade ?? ''} /></label>
+<label>Place <input type="text" name="fm_place" value={v.place ?? ''} /></label>
+
+<label>Kinship
+  <select name="fm_kinship" required>
+    <option value="" disabled selected={!v.kinship}>—</option>
+    {KINSHIP_VALUES.map((k) => <option value={k} selected={v.kinship === k}>{k}</option>)}
+  </select></label>
+{errors.kinship && <p class="field-error">{errors.kinship}</p>}
+<label>Generation <span class="app-hint">(0 = Duncan, 1 = his father…)</span>
+  <input type="number" name="fm_generation" value={v.generation ?? ''} required /></label>
+{errors.generation && <p class="field-error">{errors.generation}</p>}
+<label>Birth order <span class="app-hint">(among siblings, eldest first)</span>
+  <input type="number" name="fm_birthOrder" value={v.birthOrder ?? ''} /></label>
+
+<label>Father
+  <select name="fm_father">
+    <option value="">—</option>
+    {lists.people.map((p) => <option value={p.slug} selected={v.father === p.slug}>{p.label}</option>)}
+  </select></label>
+<label>Mother
+  <select name="fm_mother">
+    <option value="">—</option>
+    {lists.people.map((p) => <option value={p.slug} selected={v.mother === p.slug}>{p.label}</option>)}
+  </select></label>
+
+<fieldset class="editor-checkset">
+  <legend>Spouses</legend>
+  {
+    lists.people.map((p) => (
+      <label class="editor-check">
+        <input type="checkbox" name="fm_spouses" value={p.slug} checked={(v.spouses ?? []).includes(p.slug)} />
+        {p.label}
+      </label>
+    ))
+  }
+</fieldset>
+
+<label>Placement <span class="app-hint">(certainty of the pedigree link, not the biography)</span>
+  <select name="fm_placement">
+    {CERTAINTY_VALUES.map((c) => <option value={c} selected={(v.placement ?? 'verified') === c}>{c}</option>)}
+  </select></label>
+<label>Placement note <span class="app-hint">(required unless placement is verified)</span>
+  <input type="text" name="fm_placementNote" value={v.placementNote ?? ''} /></label>
+{errors.placementNote && <p class="field-error">{errors.placementNote}</p>}
+
+<label>Portrait path <span class="app-hint">(relative asset path; adding image files stays a repo job)</span>
+  <input type="text" name="fm_portrait" value={v.portrait ?? ''} /></label>
+{errors.portrait && <p class="field-error">{errors.portrait}</p>}
+<label>Portrait caption <input type="text" name="fm_portraitCaption" value={v.portraitCaption ?? ''} /></label>
+<label>Portrait source
+  <select name="fm_portraitSource">
+    <option value="">—</option>
+    {lists.sources.map((s) => <option value={s.slug} selected={v.portraitSource === s.slug}>{s.label}</option>)}
+  </select></label>
+
+<label>Widget <span class="app-hint">(slug of a bespoke component; leave empty unless one exists)</span>
+  <input type="text" name="fm_widget" value={v.widget ?? ''} /></label>
+<label>Summary <span class="app-hint">(one line, under ~50 characters)</span>
+  <input type="text" name="fm_summary" value={v.summary ?? ''} maxlength="80" required /></label>
+{errors.summary && <p class="field-error">{errors.summary}</p>}

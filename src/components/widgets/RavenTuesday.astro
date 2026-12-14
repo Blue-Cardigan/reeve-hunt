@@ -2,7 +2,7 @@
 /**
  * The evidence that hanged John Shilling.
  *
- * Three physical objects convicted a man in 1786 without a single witness to the act. Laying
+ * A dying man's word, an ostler's evidence and three physical objects convicted a man in 1786. Laying
  * them out as things you turn over — and then showing that they still do not answer *why* —
  * is the honest shape of this story: the identity was settled, the motive never was.
  */
@@ -11,7 +11,7 @@ const EVIDENCE = [
     id: 'horn',
     label: 'A powder horn',
     where: 'Behind the hedge, with a coat',
-    proves: 'Somebody had waited there with a loaded gun. This was not a chance encounter.',
+    proves: 'Somebody had been waiting there with a loaded gun.',
   },
   {
     id: 'prints',
@@ -36,7 +36,8 @@ const EVIDENCE = [
   </div>
   <div class="widget-body">
     <p class="muted">
-      No one saw the shots fired. Three objects convicted the man who fired them.
+      Raven named the man before he died, and an ostler put Shilling at the inn that morning.
+      Three objects backed them up.
     </p>
 
     <div class="row" style="margin:.9rem 0" role="tablist" aria-label="Evidence">
@@ -64,7 +65,7 @@ const EVIDENCE = [
       <li>Shot at the top of the hill on the Creake road, and hit in the thigh.</li>
       <li>Drove himself on to North Creake for help.</li>
       <li>Carried back to Burnham; died early on 1 March, aged 59, having named his killer.</li>
-      <li>Tried at Thetford for seven hours. Hanged on Castle Hill, 25 March, denying it.</li>
+      <li>Tried at Thetford Assizes for seven hours. Hanged at Norwich, 25 March, denying it.</li>
     </ol>
 
     <p style="margin-top:.9rem">
@@ -73,7 +74,7 @@ const EVIDENCE = [
     </p>
   </div>
   <div class="widget-foot">
-    Bernard Phillips, <em>The Death of John Raven</em>, Annals of Crime.
+    Bernard Phillips, <em>John Raven's Death</em>, Annals of Crime (c.1986).
   </div>
 </div>
 
@@ -83,7 +84,7 @@ const EVIDENCE = [
     const DATA: Record<string, { where: string; proves: string }> = {
       horn: {
         where: 'Behind the hedge, with a coat',
-        proves: 'Somebody had waited there with a loaded gun. This was not a chance encounter.',
+        proves: 'Somebody had been waiting there with a loaded gun.',
       },
       prints: {
         where: 'From the hedge to the Hare Inn at Docking',
