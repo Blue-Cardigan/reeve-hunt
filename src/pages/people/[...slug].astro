@@ -61,6 +61,14 @@ const portraitSource = person.data.portraitSource
 
 const portrait = resolveAsset(person.data.portrait);
 
+/** Plain-English lead for a placement that is not verified; the note follows it. */
+const PLACEMENT_LEAD: Record<string, string> = {
+  reported:
+    "This person's place in the tree comes from the family's papers or a secondary source, and has not yet been checked against an original record.",
+  unproved: "This person's place in the tree is not proved by the records found so far.",
+};
+const placementLead = PLACEMENT_LEAD[person.data.placement];
+
 const label = (p: ContentRow) =>
   p.data.qualifier ? `${p.data.name}, ${p.data.qualifier}` : p.data.name;
 
@@ -83,7 +91,6 @@ const relations: Array<[string, ContentRow[]]> = [
       {Astro.locals.user && (
         <a class="app-editlink" href={`/edit/people/${slug}`}>Edit this page</a>
       )}
-      {person.data.qualifier && <span class="qualifier">{person.data.qualifier}</span>}
       <h1>{person.data.name}</h1>
       <p class="dates">
         <b>{person.data.dates}</b>
@@ -91,19 +98,6 @@ const relations: Array<[string, ContentRow[]]> = [
         {person.data.place && <> · {person.data.place}</>}
       </p>
     </header>
-
-    {
-      person.data.placement !== 'verified' && (
-        <aside class="note">
-          <p>
-            <span class={`chip chip--${person.data.placement}`}>
-              placement {person.data.placement}
-            </span>
-          </p>
-          <p>{person.data.placementNote}</p>
-        </aside>
-      )
-    }
 
     {
       portrait && (
@@ -133,6 +127,20 @@ const relations: Array<[string, ContentRow[]]> = [
 
     <section class="connections">
       <h2>In the pedigree</h2>
+      {
+        /*
+         * Placement doubt belongs with the pedigree links it qualifies, not above the
+         * biography, where a reader meets it before knowing who the person is.
+         */
+        placementLead && (
+          <aside class="note placement-note">
+            <p class="placement-note__head">How sure is this link?</p>
+            <p>
+              {placementLead} {person.data.placementNote}
+            </p>
+          </aside>
+        )
+      }
       {
         relations.map(([rel, people]) =>
           people.map((p) => (
