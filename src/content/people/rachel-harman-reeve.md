@@ -27,6 +27,15 @@ Duncan, the third, was still a child when she died. **[[john-reeve|John]]** did 
 late in life, to **Sue**[^reeve-headstone][^edp-john-reeve-2017], so for the forty years between
 her death and his own the boys' mother is the one named on the stone.
 
+![The headstone of Rachel and John Reeve[^reeve-headstone]](/sources/reeve-headstone-rachel-john.jpg)
+
+> IN LOVING MEMORY OF RACHEL HARMAN REEVE
+> BORN 24th FEBRUARY 1929 DIED 23rd SEPTEMBER 1977
+> beloved wife of JOHN EDMUND and mother of DOMINIC, DAVID, DUNCAN and DOUGLAS
+> AND JOHN EDMUND REEVE
+> BORN 16th AUGUST 1928 DIED 16th FEBRUARY 2017
+> Also later in life dearest husband of SUE and much loved by her family
+
 **Open.** Her death at 48 has no recorded cause; a death certificate would give it. The marriage
 is not in the England and Wales index for 1946–70, so ScotlandsPeople is the next place to look
 for both the wedding and her birth.

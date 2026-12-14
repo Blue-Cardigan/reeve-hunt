@@ -24,6 +24,17 @@ character"*[^raven-annals]. Bank tradition in Fakenham later turned him into a b
 carrying gold, shot by a highwayman who was himself shot by a guard. Phillips found nothing in the
 1786 papers to support any of that[^raven-annals].
 
+![The opening of Bernard Phillips's "John Raven's Death", with the inscription on Raven's tomb at Burnham Westgate[^raven-annals]](/sources/crops/john-raven-annals-epitaph.jpg)
+
+> IN MEMORY OF JOHN RAVEN
+> Who departed this life 1 March 1786, aged 59 years.
+> Careful and Industrious, in his dealings just,
+> True to his friends and faithful to his trust,
+> He fell a victim to a man of wicked mind
+> Who shot him and his life he quick resigned.
+> He was a tender Father, to his children dear.
+> One of the best of husbands now alas lies here.
+
 ## The shooting
 
 On **28 February 1786** there was snow on the ground. A mile or so out of Burnham, at the top of the

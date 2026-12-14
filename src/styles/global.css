@@ -398,6 +398,14 @@
   .note p:last-child {
     margin-bottom: 0;
   }
+  .placement-note {
+    margin: 0 0 1.4rem;
+  }
+  .placement-note__head {
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.3em;
+  }
 
   /* ---- Portrait ----------------------------------------------------- */
   figure {

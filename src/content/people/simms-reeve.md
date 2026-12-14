@@ -56,6 +56,10 @@ born in Norwich about 1856[^census-1911-simms-reeve]. A second daughter, Annie L
 Esk Hall, near Whitby, in 1885, and died in 1897[^kellys-handbook-1903]. A son, [[william-simms-reeve|William Hawkins
 Simms Reeve]], is recorded in earlier research for this site.
 
+![Kelly's Directory of Norfolk on the Reading Room and Institute[^kellys-norfolk-brancaster]](/sources/crops/kellys-brancaster-institute.jpg)
+
+> A Reading Room and Institute was built in 1905 for the benefit of the parish and neighbourhood by Mr. and Mrs. Simms Reeve.
+
 ## The letter
 
 In 1911 he was living in Norwich, aged 85[^census-1911-simms-reeve], and on **29 November 1912** he
@@ -75,6 +79,13 @@ initials J.N.R.[^sr-letter] On the antiquary **Walter Rye** he was dry: *"we are
 claim a distinguished pedigree. We fall back upon Adam and Eve."*[^sr-letter] In 1905 Fairbairn's
 *Crests* listed "Reeve, Simms, of Brancaster" under the wrong family's crest, which shows he was
 known to be using one; see [[the-crest|the crest]][^fairbairn-1905].
+
+![The opening of the 1912 letter, in the typed copy that survives[^sr-letter]](/sources/crops/sr-letter-rye.jpg)
+
+> Copy of Letter from Simms Reeve of Brancaster Hall to his nephew Edmund.
+> Brancaster Hall, Kings Lynn, Norfolk. 29th Nov. 1912.
+> My dear Edmund,
+> Re Walter Rye, we are too well known to claim a distinguished pedigree. We fall back upon Adam and Eve. The Reeves, our people for many years, certainly Queen Elizabeth's time, held property in St. Augustine's Norwich, which Edmund Reeve, Sheriff of Norwich in 1796 left to my father, J. N. Reeve, who by his will left it to your father and aunts, who sold it. …
 
 His sister Anne died at Cobham House, Burnham Market, in 1913 and is buried at Burnham
 Westgate, near her great-grandfather [[john-raven|John Raven]][^brancaster-judge]. His younger

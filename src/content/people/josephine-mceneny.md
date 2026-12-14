@@ -35,6 +35,12 @@ late Patrick McEneny Esq., of Dublin, and niece of Mrs Focking"*[^norfolk-news-1
 given away by another uncle, Alfred Dodman of King's Lynn. **The report does not mention her
 mother.**
 
+![The wedding report in the *Norfolk News*, 19 October 1889[^norfolk-news-1889]](/sources/crops/norfolk-news-1889-wedding.jpg)
+
+> FASHIONABLE MARRIAGES. On Wednesday, the 9th inst., at Christ Church, Lancaster Gate, W., was celebrated the marriage of Mr. Edmund Reeve, solicitor, Norwich, eldest son of Mr. Edmund Reeve, Reepham, with Miss Josephine McEnany, only surviving child of the late Patrick McEnany, Esq., of Dublin, and niece of Mrs. Focking, 15, Bayswater Terrace, W. …
+>
+> The bride entered the church at two o'clock, accompanied by her uncle, Mr. Alfred Dodman of King's Lynn, who gave her away. She wore a dress of rich white corded silk with train, trimmed with old Irish lace and orange blossom, and a long veil fastened with a spray of orange blossom, and carried a bouquet of choice exotics, the bridegroom's gift. … Mrs. Focking, aunt of the bride, afterwards held a reception at her residence. In the course of the afternoon the newly wedded pair left for Folkestone, *en route* to Paris. … Upon their return Mr. and Mrs. Edmund Reeve will reside at 25, Surrey Street, Norwich.
+
 Mrs Focking gave the trousseau, the house linen, a pearl necklace and twelve apostle
 spoons[^norfolk-news-1889].
 

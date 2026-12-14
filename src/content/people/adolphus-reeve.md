@@ -34,6 +34,24 @@ five maids and a footman, aged 20, a **law student**, and he signed the form *"A
 Reeve"*[^census-1911-old-catton]. *Adolf* was the name he went by all his life, and the one his
 wife used[^adolphus-life-story].
 
+![His baptism in the St Stephen's register, Norwich, 1890, no. 740[^ae-reeve-baptism-1890]](/sources/crops/ae-reeve-baptism-1890.jpg)
+
+> 1890. August 2[6?]th, born 3rd July 1890. Adolphus Edmund. Parents: Edmund and Josephine Maria Reeve. Abode: Surrey Street, St Stephen's. Father's profession: Solicitor. By James Wilson, Vicar. No. 740.
+
+![The 1911 census form for The Grange, Old Catton, filled in and signed by him[^census-1911-old-catton]](/sources/census-1911-old-catton.jpg)
+
+> | Name | Relationship | Age | Condition | Occupation | Birthplace |
+> |---|---|---|---|---|---|
+> | Adolf Edmund Reeve | Son | 20 | Single | Law Student | Norfolk, Norwich |
+> | Jane Kelfsdon | Servant | 57 | Widow | | Norfolk |
+> | Harriet Crisp | Servant | 38 | Single | | Norfolk, Horstead |
+> | Maud Vincent | Servant | 27 | Single | | Norfolk, Welbourne |
+> | Ethel Basham | Servant | 27 | Single | | Norfolk, East Bilney |
+> | Mabel Noble | Servant | 20 | Single | | Norfolk, Thorpe St Andrew |
+> | Henry Noble | Footman | 23 | Single | | Norfolk, Thorpe St Andrew |
+>
+> Rooms: 21. Signature: Adolf E. Reeve. Postal address: The Grange, Old Catton, Norwich.
+
 He was at **Haileybury** from 1904 to 1909, entered in the register as *Adolf
 Edmund*[^haileybury-register], and read law at **Clare College, Cambridge**, taking the BA and
 LLB[^inner-temple-ae-reeve]. In May 1913, as a former cadet corporal in the school's Officers
@@ -41,6 +59,10 @@ Training Corps, he was commissioned a second lieutenant in the **3rd (Special Re
 of the Norfolk Regiment**, the part-time reserve that fed officers to the regular battalions in
 war[^london-gazette-ae-reeve]. In civilian life he did what his father had done and was articled
 to a Norwich solicitor, F. A. Bainbridge of 69 London Street[^law-society-register-ae-reeve].
+
+![The Law Society's register of candidates, entry 220[^law-society-register-ae-reeve]](/sources/crops/law-society-register-ae-reeve.jpg)
+
+> 220. Reeve, Adolphus Edmund, BA LLB Cantab. Address: 69 London St, Norwich. Articled to: F A Bainbridge, same address.
 
 ## Mons, and four years a prisoner
 
@@ -72,6 +94,12 @@ and each was reviewed[^pow-capture-reports]. His medal card is annotated **"Exon
 List"**: his account was accepted and he was cleared of blame[^ae-reeve-medal-card]. His War
 Office file, which should contain that statement, survives at Kew[^tna-wo339-ae-reeve].
 
+![His First World War medal index card, with "Exonerated Officers List" written across it[^ae-reeve-medal-card]](/sources/crops/ae-reeve-medal-card.jpg)
+
+> Campaign: B.E.F. 1914. Name: Reeve, A. E. (Adolphus Edmund). Corps: 1st Bn Norfolk R. Rank: 2/Lieut.
+> Exonerated Officers List. 1914 Star; B.W. & V.M. [British War and Victory Medals].
+> Disembarkation returns: 16.8.14.
+
 From 1916 sick prisoners, tuberculosis cases first, could be exchanged into internment in
 Switzerland, where Leysin was set aside for consumptives[^pow-capture-reports]. Whether he was
 one of them is not known, but it is one way a prisoner of 1914 could come home with TB and a
@@ -86,6 +114,15 @@ Michaelmas[^bar-exam-ae-reeve], and was **called to the Bar on 8 June 1921**[^in
 The census taken eleven days later finds him in rooms at 112 Ebury Street, single, a
 **barrister-at-law** with chambers at 4 Brick Court, Temple[^census-1921-ebury-street]. His
 address was still given as Ebury Street and 1 Temple Gardens in 1925–28[^adolphus-life-story].
+
+![The Bar examination results, Michaelmas, Constitutional Law, third class[^bar-exam-ae-reeve]](/sources/crops/bar-exam-ae-reeve.jpg)
+
+> Michaelmas Examination, 19[20?]. Subject: Constitutional Law &c. Class 3 (continued).
+> Reeve, Adolphus Edmund. Inn of Court: I [Inner Temple]. Terms kept: 2. Part I: 37. Part II: 40. Total: 77.
+
+![The 1921 census at 112 Ebury Street: his line, with the form's column headings above it[^census-1921-ebury-street]](/sources/crops/census-1921-ebury-street.jpg)
+
+> 3. Adolphus Edmund Reeve. Boarder. 30 years 11 months. M. Single. Born Norfolk, Norwich. Barrister-at-law. Employer (ie part employer of clerk). Place of work: 4 Brick Court, Temple.
 
 According to the family he could not get briefs, and in the end he opened a **motor repair
 garage in Blackheath**[^adolphus-life-story].
@@ -104,8 +141,9 @@ in England; they may have married abroad.
 They had two sons. **[[john-reeve|John]]** was born in 1928, registered in Hampstead[^freebmd-index], and
 **[[peter-reeve|Peter]]** in 1931 at Blackheath[^adolphus-life-story][^peter-obituary]. The
 electoral registers have the couple at **95 Westcombe Park Road**, Greenwich, in the early
-1930s[^electoral-westcombe-park], and from 1935 at 17 Kidbrooke Gardens, a house owned by one of
-Mary's uncles[^adolphus-life-story].
+1930s[^electoral-westcombe-park], and from 1935 to 1939 at 17 Kidbrooke Grove, Greenwich[^mary-barnes-records],
+a house owned by one of Mary's uncles; the family remember the address as Kidbrooke
+Gardens[^adolphus-life-story].
 
 The family remember the two of them living well beyond their means: trips to Switzerland,
 gambling, quarrels about money, and the boys left to a German nanny and then sent to board at
@@ -129,6 +167,12 @@ be rector of Brancaster in 1924[^herbert-reeve-wiki]. At the outbreak of the Sec
 he moved the family there for good. It had no electricity and no running water, and by then
 the savings were gone[^adolphus-life-story][^peter-obituary].
 
+![Kelly's Directory of Norfolk, Brancaster, private residents: his uncle the rector, and Adolphus at Maremma[^kellys-norfolk-brancaster]](/sources/crops/kellys-brancaster-reeves.jpg)
+
+> BRANCASTER. Private residents.
+> Reeve Rev. Herbert M.A. (rector), Rectory
+> Reeve Adolphus Edmund, Maremma
+
 He died of tuberculosis on **28 October 1941**, aged 51, at **The Pebbles Nursing Home, 42
 Northgate, Hunstanton**[^probate-1942-ae-reeve][^gro-death-1941], and was buried at
 [[titchwell|Titchwell]] beside his mother[^adolphus-life-story].
@@ -139,6 +183,10 @@ That is something over £1 million today, close to the family's figure of about
 £1.4M[^family-research]. He died rich on paper, yet his widow could not afford to visit
 her sons' school. Some of the gap is the war and the cost of a long illness. The family's
 explanation is that he and Mary gambled the rest[^family-research]. See [[the-money|the money]].
+
+![The probate calendar for 1942[^probate-1942-ae-reeve]](/sources/crops/probate-1942-ae-reeve.jpg)
+
+> REEVE Adolphus Edmund of 6 St. Johns Park-road Blackheath Kent died 28 October 1941 at The Pebbles Nursing Home 42 Northgate Hunstanton Norfolk Probate Llandudno 20 March to Mary Durell Reeve widow and Peter Anthony Bainbridge solicitor. Effects £21248 3s. 2d.
 
 ---
 

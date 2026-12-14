@@ -9,7 +9,8 @@ generation: 8
 spouses: []
 placement: reported
 placementNote: A Chancery suit of 1741 names Edmund Reeve, grocer of Norwich, as his son. His
-  place at the head of this line depends on Edmund's, which is reported.
+  place at the head of this line depends on Edmund's link to the next generation, which comes
+  from the family's research and has not yet been proved from a record.
 summary: Of the small Suffolk estate the family held for generations
 birthOrder: 1
 ---
