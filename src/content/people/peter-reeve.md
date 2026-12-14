@@ -36,6 +36,8 @@ car was sold, so that Mary could not visit the school, evacuated to Chaddleworth
 time[^peter-obituary]. The money that should have been there had gone; family tradition says
 his parents gambled it away[^family-research]. See [[the-money|the money]].
 
+![John and Peter Reeve as small children, in an undated studio print of about 1933. Which boy is which is read from their ages, John being three years the elder: John sits on the right, Peter on the left](/portraits/john-and-peter-reeve-c1933.jpg)
+
 **[[muriel-reeve|Muriel]]**, his grandfather's second wife
 and no blood relation to him at all, left something to Peter and John[^family-research].
 

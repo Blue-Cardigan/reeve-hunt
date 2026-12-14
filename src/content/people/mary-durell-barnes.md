@@ -92,6 +92,8 @@ after the RSPB bought the Titchwell marsh. She left £4,787[^probate-calendar].
 
 Two photographs of her survive, one of them a passport portrait.
 
+![Mary Barnes holding a terrier pup. A small square print, undated; it is the second of the two surviving photographs of her](/portraits/mary-durell-barnes-with-dog.jpg)
+
 [[titchwell|Titchwell]] recurs in this record. The Dodman farm that came into the family through
 [[josephine-mceneny|Josephine]]'s grandfather was there; the wife of [[simms-reeve|Simms Reeve]],
 who took [[brancaster-hall|the Hall]], was [[anne-browne|of Titchwell]]; and Titchwell church is

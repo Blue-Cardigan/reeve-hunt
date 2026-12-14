@@ -17,6 +17,7 @@ npm install && npm run dev
 | `src/content/sources/` | The citation register. Every `[^slug]` in prose resolves to one of these. |
 | `src/components/widgets/` | One bespoke panel per direct ancestor. Registered in `Widget.astro`. |
 | `public/sources/` | Scans and PDFs, served as citation targets and embedded inline. |
+| `public/portraits/` | Family photographs and portraits set into a biography's prose, beyond the one `portrait` a person page carries in its masthead. Note the licence in the caption for anything not from the family's own prints. |
 | `reference/` | The upstream D60 puzzle-hunt record this was built from, kept for provenance; `reference/replicas/` holds modern replicas of the scanned documents and `reference/transcripts/` the December 2026 research notes. The scans themselves are in `public/sources/`. |
 | `docs/history-digest.md` | Dense, labelled digest of the whole history for passing to other models. Update it when content changes. |
 

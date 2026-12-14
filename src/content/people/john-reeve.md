@@ -35,6 +35,8 @@ two sons. He was already boarding at **St Andrew's** prep school when his brothe
 tuberculosis in 1941 and the family moved to the Brancaster cottage, without running water or
 electricity, that both brothers grew up in[^peter-obituary].
 
+![John and Peter Reeve as small children, in an undated studio print of about 1933. Which boy is which is read from their ages, John being three years the elder: John sits on the right, Peter on the left](/portraits/john-and-peter-reeve-c1933.jpg)
+
 A portrait of him in gown and hood is signed *"John"* and dated **19 March
 1954**[^photo-captions]. Peter, who kept the print, said it was taken when John completed his
 doctorate at King's College London, aged 25[^adolphus-life-story]. He was at the **University of Reading** when
