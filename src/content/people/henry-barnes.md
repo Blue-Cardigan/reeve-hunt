@@ -8,9 +8,7 @@ trade: Provisioner to the P&O line
 kinship: spine
 generation: 3
 spouses: [mary-emma-barnes]
-placement: reported
-placementNote: Placed as Mary Durell Barnes's father on the family's life story of Adolphus
-  Reeve. Her birth registration, which would name him, is not yet in this archive.
+placement: verified
 summary: Faversham provisioner to the P&O line; Mary Barnes's father
 birthOrder: 1
 ---

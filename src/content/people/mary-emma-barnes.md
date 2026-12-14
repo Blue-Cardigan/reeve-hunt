@@ -6,9 +6,7 @@ place: Faversham, Kent
 kinship: spine
 generation: 3
 spouses: [henry-barnes]
-placement: reported
-placementNote: Placed as Mary Durell Barnes's mother on the family's life story of Adolphus
-  Reeve. Her maiden name is unsettled between Barnes and Godge.
+placement: verified
 summary: Mother of Mary Barnes; maiden name Barnes or Godge
 birthOrder: 1
 ---

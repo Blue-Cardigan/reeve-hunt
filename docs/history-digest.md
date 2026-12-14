@@ -155,7 +155,7 @@ Christopher (living).
   1996 letter to *The Times*, which wrongly says 2nd Bn]. Promoted Lt (1915) and Capt (1916) while a prisoner [V]. Medal
   card annotated "Exonerated Officers List": his post-war statement on capture accepted [V]. WO 339/9041 file, 1913–24,
   unread.
-- **1917** Mary Durell Barnes (b. 25 Nov 1892, dau. of Henry Barnes of Faversham, a P&O provisioner) m. Louis Henri Goris,
+- **1917** Mary Durell Barnes (b. 25 Nov 1892, dau. of Henry Durell Barnes of Faversham, a P&O provisioner [R], farmer at Berkeley, Dunkirk, in 1901 [V census]; mother Mary Emma, widow by 1911 [V census]) m. Louis Henri Goris,
   a Belgian, at Faversham; daughter Audrey b. 1920 [V index]. Family say she nursed in Belgium [R].
 - **1920–21** Adolphus admitted Inner Temple 5 May 1920; Bar exams Michaelmas 1920; **called 8 Jun 1921**; 1921 census:
   barrister, 112 Ebury St, chambers 4 Brick Court [V].
