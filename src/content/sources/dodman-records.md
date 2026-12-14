@@ -6,8 +6,8 @@ date: 1785–1854
 checked: true
 ---
 
-Images of the original registers, census pages and will, collected by Jennifer Reeve and sent in
-December 2026. Read from the images; a query mark marks an uncertain reading.
+Read from images of the original registers, census pages and will; a query mark marks an
+uncertain reading.
 
 - **2 Oct 1785**, Grimston: baptism of Martin, son of Martin and Elizabeth Dodman (register and
   bishop's transcript).
@@ -43,6 +43,3 @@ December 2026. Read from the images; a query mark marks an uncertain reading.
   granaries and nine cottages at Brancaster Staithe bought from the trustees of Samuel Sharpe.
   To Eliza: the lease of a farm of about 350 acres at Thornham owned by William Hogge, and the
   household goods at Titchwell.
-
-A full transcription of the will pages and of each entry is in the project's correspondence
-folder for December 2026.
