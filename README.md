@@ -91,6 +91,27 @@ This grew out of a puzzle hunt that mixed real history with invented narrative. 
 invented material was carried over.** Living people appear on the tree as names, with no
 biography, dates or photographs.
 
+## Requesting edit access
+
+Family members sent the link can ask for an account at `/request-access` (linked from the
+sign-in page). Each request is stored in D1 and listed at the top of `/admin`, where
+**Approve** creates the account and shows its temporary password, and the keeper is emailed
+through [Resend](https://resend.com). Spam is kept out with a hidden honeypot field, a
+minimum fill time, a per-IP hourly limit and one pending request per address.
+
+The email needs three Worker secrets, kept out of this repository:
+
+| Secret | Value |
+| :--- | :--- |
+| `RESEND_API_KEY` | A Resend API key with sending access |
+| `ACCESS_REQUEST_TO` | The keeper's address (comma-separate for several) |
+| `ACCESS_REQUEST_FROM` | A sender on a domain verified in Resend, e.g. `The Reeves <requests@reevehunt.com>` |
+
+Set them with `npx wrangler secret put <NAME>`; for local development copy
+`.dev.vars.example` to `.dev.vars`. Without them, requests are still stored and shown in
+`/admin`, just not emailed. Apply `migrations/0003_access_requests.sql` with
+`npm run db:migrate:remote` before deploying.
+
 ## Commands
 
 | Command | Action |
