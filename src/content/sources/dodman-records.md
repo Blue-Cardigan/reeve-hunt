@@ -22,6 +22,9 @@ December 2026. Read from the images; a query mark marks an uncertain reading.
   and a second Alfred (born 14 Sept 1833, baptised 26 Oct 1833, the father now a merchant).
 - **13 and 28 May 1833**, Thornham: burials of Alfred Dodman, aged 5, and of Abraham, aged 3, and
   Harriot, aged 2. Three other small children of the village were buried that April.
+- **17 Nov 1833**, Thornham, on the same register page as the second Alfred: baptism of Sophia,
+  daughter of Martin and Sophia Dodman, the father a merchant's clerk. A second Martin Dodman, to
+  be kept apart from ours.
 - **13 Nov 1834**, Thornham, by licence: marriage of Martin Dodman, widower, and Eliza Hull,
   spinster, both of the parish.
 - **1841 census**, Titchwell (HO 107/782/18): Martin Dodman, 50, merchant, with Eliza, John

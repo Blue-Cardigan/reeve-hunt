@@ -36,8 +36,9 @@ time has no column for cause of death, and none is transcribed.
 | 272 | 15 Nov 1833 | Ann Mary Edwards | 4 | Brancaster Staith |
 | 273 | 17 Dec 1833 | Thomas Allen | infant | Brancaster Staith |
 
-Also at Thornham: entry 275, 16 Jan 1834, Sophia Dodman, infant. Her parents are not given in the
-transcript; she cannot be a child of Martin and Sarah, as Sarah had been buried in October.
+Also at Thornham: entry 275, 16 Jan 1834, Sophia Dodman, infant. She is not a child of Martin and
+Sarah. The register images show a Sophia, daughter of another Martin Dodman, a merchant's clerk,
+and his wife Sophia, baptised at Thornham on 17 November 1833[^dodman-records].
 
 The forename searches found no Thornham burials between July 1832 and April 1833. FreeREG counts
 133 burials at Thornham in the whole decade 1830–39, about thirteen a year, against at least
@@ -68,6 +69,7 @@ found no burials there between January and June 1833.
 
 FreeREG gives Abraham Dodman's burial as 22 May, entered with William Springall's, and Harriot's
 alone on 28 May. The reading of the register images in [[martin-dodman|Martin Dodman]]'s
-records has Abraham and Harriot buried together on 28 May. FreeREG's entry numbers (258 Springall
-and 259 Abraham, both 22 May; 260 Harriot, 28 May) are consistent with its date, but the image
-should settle it.
+records reads Abraham's entry as "May 28th" and Harriot's as "May 28", the second with a query
+mark. FreeREG's entry numbers (258 Springall and 259 Abraham, both 22 May; 260 Harriot, 28 May)
+are consistent with its date. One of the two readings has mistaken a 2 for an 8, or the reverse;
+another look at the image of entries 258 to 260 should settle it.
