@@ -6,8 +6,8 @@ date: 1785–1854
 checked: true
 ---
 
-Images of the original registers, census pages and will, collected by Jennifer Reeve and sent in
-December 2026. Read from the images; a query mark marks an uncertain reading.
+Read from images of the original registers, census pages and will; a query mark marks an
+uncertain reading.
 
 - **2 Oct 1785**, Grimston: baptism of Martin, son of Martin and Elizabeth Dodman (register and
   bishop's transcript).
@@ -22,6 +22,9 @@ December 2026. Read from the images; a query mark marks an uncertain reading.
   and a second Alfred (born 14 Sept 1833, baptised 26 Oct 1833, the father now a merchant).
 - **13 and 28 May 1833**, Thornham: burials of Alfred Dodman, aged 5, and of Abraham, aged 3, and
   Harriot, aged 2. Three other small children of the village were buried that April.
+- **17 Nov 1833**, Thornham, on the same register page as the second Alfred: baptism of Sophia,
+  daughter of Martin and Sophia Dodman, the father a merchant's clerk. A second Martin Dodman, to
+  be kept apart from ours.
 - **13 Nov 1834**, Thornham, by licence: marriage of Martin Dodman, widower, and Eliza Hull,
   spinster, both of the parish.
 - **1841 census**, Titchwell (HO 107/782/18): Martin Dodman, 50, merchant, with Eliza, John
@@ -40,6 +43,3 @@ December 2026. Read from the images; a query mark marks an uncertain reading.
   granaries and nine cottages at Brancaster Staithe bought from the trustees of Samuel Sharpe.
   To Eliza: the lease of a farm of about 350 acres at Thornham owned by William Hogge, and the
   household goods at Titchwell.
-
-A full transcription of the will pages and of each entry is in the project's correspondence
-folder for December 2026.

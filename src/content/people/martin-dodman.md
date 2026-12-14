@@ -24,7 +24,7 @@ another, born near King's Lynn and also married to a Sarah, by their marriage re
 couple could not write, and ours signed their names. A third Martin Dodman family, at Aylsham,
 gave its children different names[^jennifer-correspondence-2026].
 
-## Ringstead, Thornham, Titchwell
+## Ringstead and Thornham
 
 He married **Sarah Wilson** at Brancaster by licence on 15 January 1813, when he was living at
 Ringstead. A Catharine Dodman was a witness[^dodman-records]. Their first two children were
@@ -38,13 +38,63 @@ he owned a coal warehouse by Thornham harbour and a house, two maltings, granari
 cottages at Brancaster Staithe, and he leased a farm of about 350 acres at Thornham[^dodman-records].
 
 In the spring of 1833 three of his children died within a fortnight: **Alfred**, aged five,
-buried on 13 May, and **Abraham**, three, and **Harriet**, two, buried together on 28 May.
-Three other small children of the village had been buried that April[^dodman-records], which
-looks like one of the childhood epidemics of the time. Civil registration, and with it a cause
-of death, did not begin until 1837. Sarah had one more son that September, also named
-**Alfred**, and died soon after[^jennifer-correspondence-2026]. Martin married **Eliza Hull** at
-Thornham in November 1834[^dodman-records], and had six more children with her. By 1841 they were
-at Titchwell. In 1851 he was farming 300 acres there and employing 35 labourers[^dodman-records].
+buried on 13 May, and **Abraham**, three, and **Harriet**, two, buried together on 28
+May[^dodman-records][^freereg-thornham-1833].
+Sarah had one more son that September, also named **Alfred**. She was buried at Thornham on 26
+October 1833, aged 42, the day he was baptised[^freereg-thornham-1833][^dodman-records].
+
+## The deaths of 1833
+
+The register gives no cause of death; civil registration, which recorded one, did not begin until
+1837. What the register does show is an epidemic among the village's small children. Thornham
+buried about thirteen people a year in the 1830s. In the nine months from April 1833 it buried
+twenty-one, and fifteen of the twenty who can be identified were children of seven or under. They
+died in two waves. The first, in April and May, took three babies of other families (John Delph,
+aged one, and two infants) and then the three Dodmans, a fortnight apart; only two adults
+were buried that spring. The second, from August to November, took two children each from the
+Dix, Steed, Walker and Edwards families[^freereg-thornham-1833]. Brancaster, beyond Titchwell to
+the east, had the same spring sickness a few weeks earlier: between 18 March and 30 May it buried
+six children, five of them under two, and no adults[^freereg-thornham-1833].
+
+The spring wave fell in the weeks of the great influenza of April and May 1833, which swept
+England and nearly doubled the burials in London for a month[^creighton-epidemics]. It reached
+this corner of Norfolk at the same moment as the Dodman deaths. On 9 May the *Norwich Mercury*'s
+Lynn correspondent reported influenza prevalent at Lynn "and the surrounding villages", and by
+22 May it had "visited Clay in a very severe form"[^norfolk-newspapers-influenza-1833]. It is
+therefore the one disease known to have been in the district then.
+
+It does not fit the burials well, though. That influenza killed mainly adults and was seen to
+strike a household all at once. At Thornham the dead were almost all small children, and the three
+Dodmans did not die together: Alfred was buried first and his two younger siblings a
+fortnight after him, which is how an infection with an incubation of a week or two passes
+through a nursery. Brancaster's children had begun dying in mid-March, before any report of
+influenza in Norfolk. The ages fit measles best. In London in 1845, more than nine in ten measles deaths
+were of children under five, against about two in three for scarlet fever and smallpox. Measles
+killed mostly through the pneumonia that followed it, and its epidemics raised the deaths of the
+spring months[^creighton-epidemics]. Whooping cough is the other candidate. No newspaper report of
+measles or whooping cough on this coast has been found[^norfolk-newspapers-influenza-1833].
+
+The cause cannot yet be settled between these. The pattern of burials points to measles, or a
+similar disease of childhood, which may have run alongside the influenza or been made worse by it.
+The newspapers place influenza in the district that May, but not at Thornham, and not among
+children. Nor is their word decisive: "influenza" had become a loose, popular name for any
+feverish cold, and the 1833 epidemic made it more so[^creighton-epidemics]. Measles begins with
+several days of fever, cough and running nose before the rash, and whooping cough looks like a cold
+for a week or more before the whoop, so a report of influenza "in the surrounding villages" could
+have taken in a children's sickness in its early stage.
+
+Two other explanations can be set aside with more confidence. Asiatic cholera had reached Norwich
+and a few Norfolk villages in 1832 and was over by that November[^norfolk-annals]; it killed
+adults as readily as children, and nothing records it on this coast in 1833. Smallpox also killed
+older children and adults, and Creighton's history has no epidemic of it in Norfolk in
+1833[^creighton-epidemics]. The second wave, with more children over five among the dead, looks
+more like scarlet fever, which was returning in a malignant form in several parts of Britain at
+the time[^creighton-epidemics]; it did not touch the Dodmans.
+
+## Titchwell
+
+Martin married **Eliza Hull** at Thornham in November 1834[^dodman-records], and had six more
+children with her. By 1841 they were at Titchwell. In 1851 he was farming 300 acres there and employing 35 labourers[^dodman-records].
 
 He was buried at Titchwell on **7 April 1854**, aged 70 by the register[^dodman-records]. Many of
 the family lie in the churchyard, and there is stained glass in the church connected to
@@ -116,4 +166,8 @@ policing for the Excise.
 ---
 
 **Open.** The rest of the will (its date, the residue, the grant of probate) is on the next folio
-of PROB 11/2192. Sarah Wilson's burial, and Sarah and Harriet's baptisms, are not yet in hand.
+of PROB 11/2192. The baptisms of the daughters Sarah and Harriet are not yet in hand, and Sarah
+Wilson's burial is known only from the FreeREG transcript, not the image. The 11 May 1833 *Norwich Mercury*
+report needs reading on the scan rather than the OCR, and the May death columns of the Norwich
+papers have not yet been read page by page. The cause may also be in a doctor's or overseer's
+accounts for the parish at the Norfolk Record Office.

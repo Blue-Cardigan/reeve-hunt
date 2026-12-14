@@ -106,9 +106,14 @@ Christopher (living).
   Street officer, Ruthven, found several hundred pounds in gold at the Hall (said to be presents to the children). Judge
   stopped the case; **not guilty** "without the slightest stain". July 1834: steward, cook and the farmer Oakes also
   acquitted. The cash and jewels never accounted for [V verdict/judge pages, Mackie].
-- **1833** Alfred (5), Abraham (3) and Harriet (2) Dodman buried at Thornham, 13 and 28 May, after three other village
-  infants in April: probably an epidemic [V burials; cause unrecorded]. Second Alfred b. 14 Sep; Sarah (Wilson) dies soon
-  after [R]. **1834** Martin m. Eliza Hull at Thornham, 13 Nov [V]; at Titchwell by 1841 [V census].
+- **1833** Alfred (5), Abraham (3) and Harriet (2) Dodman buried at Thornham, 13 and 28 May (FreeREG's 22 May for Abraham
+  is a copying slip; the image reads 28th), after three other village infants in April [V burials; cause unrecorded]. Thornham buried 21 Apr–Dec 1833 against
+  ~13 a year, 15 of 20 identified aged 7 or under, in two waves (Apr–May; Aug–Nov, four pairs of siblings); Brancaster
+  six children under 8, 18 Mar–30 May [V `freereg-thornham-1833`]. Cause unsettled: influenza reported "at Lynn and
+  the surrounding villages" 9 May 1833 and severe at Cley by 22 May [V-OCR `norfolk-newspapers-influenza-1833`], but
+  it killed mainly adults; burial pattern (ages, serial deaths, Brancaster from mid-March) points to measles or
+  whooping cough [U inference, `creighton-epidemics`]; cholera and smallpox unlikely [`norfolk-annals`]. Second Alfred b. 14 Sep; Sarah (Wilson) bur.
+  Thornham 26 Oct 1833 aged 42, the day of his baptism [V FreeREG transcript]. **1834** Martin m. Eliza Hull at Thornham, 13 Nov [V]; at Titchwell by 1841 [V census].
 - **1835** Law Simms dies [R letter].
 - **1851** Martin Dodman farming 300 acres at Titchwell, 35 labourers [V census]. **1854** Martin buried at Titchwell,
   7 Apr, aged 70; will PROB 11/2192 [V].
@@ -198,7 +203,8 @@ Reeve, Henry Adolphus Focking, Louis Henri Goris and Mary Simms Reeve.
   Catherine Eliza. 13 children by Sarah: John 1817, Jane 1818 (Ringstead); Ann 11 Jul 1820, Martin 1822, Maria 1823,
   Sarah c.1824, Caroline 1825, Emily 1826, Frederic 1827, Alfred 1828, Abraham 1830, Harriet c.1831, Alfred 14 Sep
   1833 (Thornham) [V bapts, except Sarah and Harriet]. Alfred, Abraham, Harriet bur. Thornham 13 and 28 May 1833,
-  aged 5, 3, 2, after three other village infants that April [V]; Sarah Wilson d. soon after Alfred's birth [R].
+  aged 5, 3, 2, after three other village infants that April [V]; Sarah Wilson bur. Thornham 26 Oct 1833, aged 42 [V
+  FreeREG].
   6 by Eliza: Abraham (midshipman, d. at sea aged 19), Catherine Eliza (unm., d. Necton), Montague (farmer, Thornham,
   m. Ellen Curtis), Arthur (uncertain), Augustus (King's Lynn, then Grimsby; m. Sarah Ann Daniel; son Augustus a
   dentist), Henry (ale, corn and coal merchant, Hunstanton) [R]. Fates of the first family [R]: John d. in the Bethel
