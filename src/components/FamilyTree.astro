@@ -1,5 +1,6 @@
 ---
 import type { ContentRow } from '../lib/content';
+import { layoutPedigree } from '../lib/pedigree-layout';
 
 interface Props {
   people: ContentRow[];
@@ -9,8 +10,11 @@ const { people } = Astro.props;
 /**
  * THE PEDIGREE.
  *
- * Rows are generations, oldest at the top, Duncan at the foot. Within a row, people are
- * ordered so that a couple sits together and collateral kin sit to the outside.
+ * Rows are generations, oldest at the top, Duncan at the foot. Across the page, each family
+ * line that married into the Reeves has its own shaded, labelled lane (Simms and Raven,
+ * Sewell, McEneny and Dodman, Barnes), with the Reeve patriline down the middle. Horizontal
+ * positions are computed server-side by layoutPedigree(), so the tree holds its shape
+ * without JavaScript.
  *
  * The descent lines are drawn CLIENT-SIDE, after layout, by measuring where the nodes
  * actually landed. That is deliberate: the alternative is hard-coding coordinates, which
@@ -46,55 +50,54 @@ for (const start of ['john-reeve', 'peter-reeve']) {
 }
 
 /**
- * Order within a row: band, then which parent you hang from, then birth order.
- *
- * The middle term matters. Without it, siblings from two different families interleave —
- * John's four sons and Peter's three children sorted together by birth order alone, so the
- * row read Dominic, Elizabeth, David, Jennifer… Grouping by the parent's own position in the
- * row above keeps each family together and stops the descent lines crossing.
- *
- * The living generation is excluded from the descent band, so all seven cousins sort and
- * render alike, in birth order within their own family.
+ * Where everyone goes: generations as rows, family lines as lanes. See pedigree-layout.ts for
+ * the reasoning; in short, each family that married in gets its own shaded lane beside the
+ * Reeve spine, and the lanes are arranged so that their joins don't cross each other.
  */
-const order = new Map<string, number>();
-const rows = gens.map((g) => {
-  const inGen = people.filter((p) => p.data.generation === g);
-
-  const band = (p: (typeof people)[number]) =>
-    p.data.kinship === 'living' ? 2 : descent.has(p.slug) ? 0 : p.data.kinship === 'spine' ? 1 : 2;
-
-  // Where this person's parent sits in the row above. Parentless nodes sort as if leftmost,
-  // which leaves the upper generations — where almost nobody has a recorded parent — in the
-  // band order they already had.
-  const parentPos = (p: (typeof people)[number]) => {
-    const f = p.data.father ? order.get(p.data.father) : undefined;
-    const m = p.data.mother ? order.get(p.data.mother) : undefined;
-    return f ?? m ?? -1;
-  };
-
-  const sorted = inGen.sort(
-    (a, b) =>
-      band(a) - band(b) ||
-      parentPos(a) - parentPos(b) ||
-      a.data.birthOrder - b.data.birthOrder
-  );
-  sorted.forEach((p, i) => order.set(p.slug, i));
-
-  return { generation: g, people: sorted };
-});
+const layout = layoutPedigree(
+  people.map((p) => ({
+    slug: p.slug,
+    name: p.data.name,
+    generation: p.data.generation,
+    father: p.data.father,
+    mother: p.data.mother,
+    spouses: p.data.spouses ?? [],
+    birthOrder: p.data.birthOrder ?? 0,
+  })),
+  {
+    tip: 'john-reeve',
+    heavy: descent,
+    // Marryat's only tie to the record is as kin of Mary Davie; no parent link to draw.
+    anchors: { 'frederick-marryat': 'mary-davie' },
+  }
+);
+const rows = layout.rows.map((r) => ({
+  generation: r.generation,
+  people: r.slugs.map((s) => byId.get(s)!),
+}));
+const laneIds = layout.lanes.map((l) => l.id);
+const laneLabel = Object.fromEntries(layout.lanes.map((l) => [l.id, l.label]));
 
 const label = (p: (typeof people)[number]) => p.data.shortName ?? p.data.name;
 ---
 
-<div class="tree" id="tree">
+<div class="tree-scroll" style={`--cols-outer:${layout.width.toFixed(3)}`}>
+<div
+  class="tree"
+  id="tree"
+  style={`--cols:${layout.width.toFixed(3)}`}
+  data-lanes={JSON.stringify(laneIds.filter((id) => id !== 'line-reeve').map((id) => ({ id, label: laneLabel[id] })))}
+>
   <svg class="tree-lines" aria-hidden="true" focusable="false"></svg>
 
   <ol class="tree-rows">
     {
-      rows.map((row) => (
-        <li class="tree-row">
+      rows.map((row, ri) => (
+        <li class="tree-row" data-row={ri}>
           {row.people.map((p) => (
             <a
+              style={`--x:${layout.x.get(p.slug)}`}
+              data-lane={layout.laneOf.get(p.slug)}
               class:list={[
                 'tree-node',
                 `is-${p.data.kinship}`,
@@ -118,18 +121,39 @@ const label = (p: (typeof people)[number]) => p.data.shortName ?? p.data.name;
     }
   </ol>
 </div>
+</div>
 
 <p class="tree-key">
   <span><b class="k-descent"></b> the line of descent</span>
   <span><b class="k-spine"></b> other direct ancestor</span>
   <span><b class="k-collateral"></b> collateral kin</span>
   <span><b class="k-unproved"></b> placement unproved</span>
+  <span><b class="k-lane"></b> a family that married in, joining the Reeves at the foot of its lane</span>
 </p>
 
 <style>
+  /*
+   * Horizontal scale. One --unit is one node plus its gutter; the tree is --cols units wide.
+   * The unit shrinks with the window down to a floor where names still fit, and below that
+   * the tree scrolls sideways rather than squashing into illegibility.
+   */
+  .tree-scroll {
+    --unit: clamp(6.9rem, calc((100vw - 2.4rem) / var(--cols-outer, 11.6)), 9.6rem);
+    width: min(calc(var(--cols-outer, 11.6) * 9.6rem + 1.2rem), calc(100vw - 1rem));
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin: 1.5rem 0 1rem;
+  }
   .tree {
     position: relative;
-    margin: 1.5rem 0 1rem;
+    /* Content-box width plus side padding, so the lane bands round the outermost nodes
+       instead of being clipped by the scroller. */
+    width: calc(var(--cols) * var(--unit));
+    margin: 0 auto;
+    padding: 1.4rem 0.6rem 0.6rem;
   }
   .tree-lines {
     position: absolute;
@@ -144,28 +168,32 @@ const label = (p: (typeof people)[number]) => p.data.shortName ?? p.data.name;
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 1.6rem;
+    gap: 2.1rem;
     position: relative;
     z-index: 1;
   }
+  /* Every node in a row shares one grid cell and is pushed across by its computed x, so the
+     row is as tall as its tallest node and nobody wraps. */
   .tree-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5rem;
+    display: grid;
+    align-items: start;
+  }
+  .tree-row > .tree-node {
+    grid-area: 1 / 1;
+    margin-left: calc(var(--x) * var(--unit));
+    width: calc(var(--unit) - 0.55rem);
   }
 
   .tree-node {
     display: block;
+    box-sizing: border-box;
     text-decoration: none;
     background: var(--paper-raised);
     border: 1px solid var(--rule);
     border-radius: 4px;
-    padding: 0.45rem 0.6rem;
-    min-width: 7.5rem;
-    max-width: 11rem;
+    padding: 0.4rem 0.5rem;
     font-family: var(--font-ui);
-    line-height: 1.3;
+    line-height: 1.25;
     transition: border-color 0.12s ease, transform 0.12s ease;
   }
   .tree-node:hover {
@@ -180,7 +208,7 @@ const label = (p: (typeof people)[number]) => p.data.shortName ?? p.data.name;
   .tn-dates,
   .tn-trade {
     display: block;
-    font-size: 0.76rem;
+    font-size: 0.72rem;
     color: var(--ink-faint);
   }
   .tn-mark {
@@ -208,6 +236,24 @@ const label = (p: (typeof people)[number]) => p.data.shortName ?? p.data.name;
   .tree-node.is-living {
     border-color: var(--accent-verified);
   }
+
+  /* Built by script after render, so Astro's scoping can't reach them. */
+  .tree :global(.lane-band) {
+    fill: var(--lane);
+    fill-opacity: 0.09;
+  }
+  .tree :global(.lane-label) {
+    fill: var(--lane);
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .tree :global(.lane-0) { --lane: #3f7fa8; }
+  .tree :global(.lane-1) { --lane: #8a6bb0; }
+  .tree :global(.lane-2) { --lane: #4f8a5a; }
+  .tree :global(.lane-3) { --lane: #b07a2a; }
 
   .tree-key {
     display: flex;
@@ -237,18 +283,15 @@ const label = (p: (typeof people)[number]) => p.data.shortName ?? p.data.name;
   .tree-key .k-collateral {
     background: transparent;
   }
+  .tree-key .k-lane {
+    background: color-mix(in srgb, var(--seal) 12%, transparent);
+    border-color: transparent;
+  }
   .tree-key .k-unproved {
     border-style: dashed;
     border-color: var(--accent-unproved);
   }
 
-  @media (max-width: 34rem) {
-    .tree-node {
-      min-width: 6.5rem;
-      max-width: 9rem;
-      padding: 0.35rem 0.5rem;
-    }
-  }
 </style>
 
 <script>
@@ -276,6 +319,59 @@ const label = (p: (typeof people)[number]) => p.data.shortName ?? p.data.name;
         };
       };
 
+      // ---- Lane bands, behind everything. One path per lane, made of a rounded box per
+      // row that the lane occupies; boxes in consecutive rows are stretched to meet, so a
+      // line reads as one shaded column, stepping where it narrows or widens.
+      const NS = 'http://www.w3.org/2000/svg';
+      const lanes: { id: string; label: string }[] = JSON.parse(tree.dataset.lanes || '[]');
+      const PAD = 7;
+      const PAD_TOP = 20;
+      const rowsEl = [...tree.querySelectorAll<HTMLElement>('.tree-row')];
+      lanes.forEach((lane, li) => {
+        const boxes: { row: number; l: number; r: number; t: number; b: number }[] = [];
+        rowsEl.forEach((rowEl, ri) => {
+          const nodes = rowEl.querySelectorAll<HTMLElement>(`[data-lane="${lane.id}"]`);
+          if (!nodes.length) return;
+          let l = Infinity, r = -Infinity, t = Infinity, b = -Infinity;
+          for (const n of nodes) {
+            const q = n.getBoundingClientRect();
+            l = Math.min(l, q.left - box.left);
+            r = Math.max(r, q.right - box.left);
+            t = Math.min(t, q.top - box.top);
+            b = Math.max(b, q.bottom - box.top);
+          }
+          const rowBox = rowEl.getBoundingClientRect();
+          boxes.push({ row: ri, l: l - PAD, r: r + PAD, t: t - PAD, b: rowBox.bottom - box.top + PAD });
+        });
+        if (!boxes.length) return;
+        boxes[0].t -= PAD_TOP - PAD;
+        for (let i = 0; i + 1 < boxes.length; i++) {
+          if (boxes[i + 1].row === boxes[i].row + 1) {
+            const meet = (boxes[i].b + boxes[i + 1].t) / 2;
+            boxes[i].b = meet + 6;
+            boxes[i + 1].t = Math.min(boxes[i + 1].t, meet - 6);
+          }
+        }
+        const rr = 8;
+        const d = boxes
+          .map(({ l, r, t, b }) =>
+            `M${l + rr} ${t}H${r - rr}Q${r} ${t} ${r} ${t + rr}V${b - rr}Q${r} ${b} ${r - rr} ${b}` +
+            `H${l + rr}Q${l} ${b} ${l} ${b - rr}V${t + rr}Q${l} ${t} ${l + rr} ${t}Z`
+          )
+          .join('');
+        const band = document.createElementNS(NS, 'path');
+        band.setAttribute('d', d);
+        band.setAttribute('class', `lane-band lane-${li % 4}`);
+        svg.appendChild(band);
+
+        const text = document.createElementNS(NS, 'text');
+        text.setAttribute('x', String(boxes[0].l + 8));
+        text.setAttribute('y', String(boxes[0].t + 14));
+        text.setAttribute('class', `lane-label lane-${li % 4}`);
+        text.textContent = `${lane.label} line`;
+        svg.appendChild(text);
+      });
+
       for (const node of tree.querySelectorAll<HTMLElement>('[data-node]')) {
         for (const rel of ['father', 'mother'] as const) {
           const parentId = node.dataset[rel];
@@ -287,7 +383,7 @@ const label = (p: (typeof people)[number]) => p.data.shortName ?? p.data.name;
           const b = centreOf(node, 'top');
           const mid = a.y + (b.y - a.y) / 2;
 
-          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          const path = document.createElementNS(NS, 'path');
           path.setAttribute('d', `M${a.x} ${a.y} C ${a.x} ${mid}, ${b.x} ${mid}, ${b.x} ${b.y}`);
           path.setAttribute('fill', 'none');
           path.setAttribute('stroke', 'currentColor');
@@ -300,6 +396,13 @@ const label = (p: (typeof people)[number]) => p.data.shortName ?? p.data.name;
     };
 
     draw();
+    // On a phone the tree scrolls sideways; open it on the Reeve spine, not the far edge of
+    // the outermost lane.
+    const scroller = tree.parentElement;
+    const spine = tree.querySelector<HTMLElement>('[data-node="adolphus-reeve"]');
+    if (scroller && spine && scroller.scrollWidth > scroller.clientWidth) {
+      scroller.scrollLeft = spine.offsetLeft + spine.offsetWidth / 2 - scroller.clientWidth / 2;
+    }
     // Fonts landing after first paint move every node, so redraw once they have.
     document.fonts?.ready.then(draw);
     let t: number;
