@@ -26,7 +26,7 @@ stop.
 
 ## Writing prose
 
-Two custom remark plugins (`plugins/`) handle the notation:
+Three custom remark plugins (`plugins/`) handle the notation:
 
 ```md
 his elder brother [[simms-reeve|Simms Reeve]] took the hall     ← cross-reference
@@ -38,6 +38,19 @@ He was shot on 28 February 1786[^raven-annals].                  ← citation
 - **Citations** become numbered markers. First tap opens a tooltip with the source and whether
   anyone has checked it; second tap goes to the source page. Without JavaScript the first tap
   navigates.
+
+- **Record images** set a scan into the prose, with its typed transcription beneath. An image
+  alone in its paragraph becomes a figure with the alt text as its caption (citations work
+  there); a blockquote straight after it becomes the transcription, line for line as typed:
+
+  ```md
+  ![Her baptism at Thornham, 23 July 1820[^dodman-records]](/sources/dodman/bap-ann.jpg)
+
+  > July 23. Ann, born 11 July. Martin & Sarah late Wilson Dodman.
+  ```
+
+  Put the image under `public/sources/`, cropped to the entry. Only record images belong there:
+  the repository is public, so no correspondence.
 
 The slug index is built once at plugin construction, so **adding a new person needs a dev-server
 restart**.

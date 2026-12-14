@@ -428,6 +428,60 @@
     line-height: 1.45;
   }
 
+  /* ---- Record images in the prose ------------------------------------
+   *
+   * A scan of the register, census or will that a passage rests on, with the typed
+   * transcription beneath it (plugins/remark-record.mjs). The scan is the evidence and the
+   * typing is a convenience, so the scan comes first and the transcription is set in the
+   * quieter UI face, line for line as it was written.
+   */
+  figure.record {
+    margin: 2.2rem 0;
+  }
+  /* A whole register page is taller than a laptop screen; cap it and centre the narrower
+     image rather than letterboxing it. The link opens the full-size scan. */
+  figure.record .record-scan {
+    display: flex;
+    justify-content: center;
+  }
+  figure.record img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 75vh;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    background: var(--paper-sunk);
+  }
+  .record-typed {
+    margin-top: 0.8rem;
+    padding: 0.75rem 1rem;
+    background: var(--paper-raised);
+    border-left: 3px solid var(--rule);
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    line-height: 1.5;
+    color: var(--ink-soft);
+    /* Census transcriptions are tables; let them scroll rather than widen the page. */
+    overflow-x: auto;
+  }
+  .record-typed table {
+    margin: 0.4em 0;
+  }
+  .record-typed p {
+    margin: 0 0 0.5em;
+    white-space: pre-line;
+  }
+  .record-typed p:last-child {
+    margin-bottom: 0;
+  }
+  .record-typed .record-label {
+    font-size: 0.85em;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.06em;
+    color: var(--ink-faint);
+  }
+
   /* ---- Source list -------------------------------------------------- */
   .sources {
     margin-top: 3.5rem;

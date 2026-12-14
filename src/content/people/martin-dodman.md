@@ -19,6 +19,10 @@ near King's Lynn, on 2 October 1785, the son of [[martin-dodman-elder|Martin and
 Dodman]][^dodman-records]. He had **nineteen children and very few grandchildren**;
 [[josephine-mceneny|Josephine]] was one of them[^family-research][^jennifer-correspondence-2026].
 
+![His baptism in the Grimston parish register, 2 October 1785[^dodman-records]](/sources/dodman/baptism-1785-register.jpg)
+
+> Octobr 2. Martin Son of Martin & Elizabeth Dodman.
+
 There were several Martin Dodmans in Norfolk at the time. Jennifer Reeve told this one apart from
 another, born near King's Lynn and also married to a Sarah, by their marriage records: that
 couple could not write, and ours signed their names. A third Martin Dodman family, at Aylsham,
@@ -31,6 +35,12 @@ Ringstead. A Catharine Dodman was a witness[^dodman-records]. Their first two ch
 baptised at Ringstead, and from 1820 the rest at **Thornham**, where he farmed and, by 1833, was
 calling himself a merchant[^dodman-records].
 
+![The marriage at Brancaster, 15 January 1813, entry no. 1 in the register. Both signed their own names[^dodman-records]](/sources/dodman/marriage-1813.jpg)
+
+> Martin Dodman of the Parish of Ringstead in the County of Norfolk a Bachelor and Sarah Wilson of this Parish a single woman were married in this Church by Licence … this Fifteenth Day of January in the Year One thousand eight hundred and thirteen. By me William Bolton Rector.
+> This Marriage was solemnized between us: Martin Dodman, Sarah Wilson.
+> In the Presence of: Catharine Dodman, Jno Thompson.
+
 Thornham had been at the centre of the smuggling war a generation earlier[^norfolk-smugglers],
 and the family think the free trade is the likeliest source of the Dodman
 fortune[^jennifer-correspondence-2026]. On paper his trade was corn, coal and malt: at his death
@@ -42,6 +52,18 @@ buried on 13 May, and **Abraham**, three, and **Harriet**, two, buried together 
 May[^dodman-records][^freereg-thornham-1833].
 Sarah had one more son that September, also named **Alfred**. She was buried at Thornham on 26
 October 1833, aged 42, the day he was baptised[^freereg-thornham-1833][^dodman-records].
+
+![The Thornham burial register for the spring of 1833, entries 253 to 260: three small children of other families in April, then the three Dodmans in May[^dodman-records]](/sources/dodman/burials-1833.jpg)
+
+> No. 253. Ann Green. Thornham. April 9th. 39.
+> No. 254. John Delph. Thornham. April 14th. 1.
+> No. 255. Susan Johnson. Thornham. April 16th. Infant.
+> No. 256. Henry Mayes. Thornham. April 28th. Infant.
+> No. 257. Alfred Dodman. Thornham. May 13th. 5.
+> No. 258. William Springall. Thornham. May 22d. 56.
+> No. 259. Abraham Dodman. Thornham. May 28th. 3.
+> No. 260. Harriot Dodman. Thornham. May 28 [?]. 2.
+> Each by Geo: Hogge, Curate.
 
 ## The deaths of 1833
 
@@ -96,9 +118,25 @@ the time[^creighton-epidemics]; it did not touch the Dodmans.
 Martin married **Eliza Hull** at Thornham in November 1834[^dodman-records], and had six more
 children with her. By 1841 they were at Titchwell. In 1851 he was farming 300 acres there and employing 35 labourers[^dodman-records].
 
+![The 1851 census at Titchwell, HO 107/1827, folio 200: the household at schedule 27[^dodman-records]](/sources/dodman/census-1851.jpg)
+
+> | Name | Relation | Condition | Age | Occupation | Born |
+> |---|---|---|---|---|---|
+> | Martin Dodman | Head | Mar | 64 | Farmer 300 a[cres] employing 35 lab[ourers] | Norfolk, Grimstone |
+> | Eliza Do | Wife | Mar | 3[?] | | Do, Docking |
+> | Jane Do | Dau | U | 3[?] | | Do, Ringstead |
+> | Martin Do | Son | U | 2[9?] | | Do, Thornham |
+> | Emily Do | Dau | U | 24 | | Do, Do |
+>
+> [The women's ages are hidden under the enumerator's tick marks.]
+
 He was buried at Titchwell on **7 April 1854**, aged 70 by the register[^dodman-records]. Many of
 the family lie in the churchyard, and there is stained glass in the church connected to
 them[^jennifer-correspondence-2026].
+
+![The Titchwell burial register, 1854, no. 109[^dodman-records]](/sources/dodman/burial-1854.jpg)
+
+> Martin Dodman. Titchwell. April 7th. 70. Fred: Browning Rector.
 
 ## His will
 
@@ -106,6 +144,12 @@ He left £1,500 to Eliza with the Thornham lease and the household goods; £2,00
 John and Alfred; and £500 to each of his six surviving daughters by Sarah and to Catherine Eliza,
 his daughter by Eliza. Everything else of substance, the Titchwell land, the Brancaster Staithe
 maltings and the Thornham warehouse, went to his son Martin[^dodman-records].
+
+![The opening of the will as registered in the Prerogative Court of Canterbury, PROB 11/2192, folio 337, with the legacies[^dodman-records]](/sources/dodman/will-337-a.jpg)
+
+> I Martin Dodman of Titchwell in the County of Norfolk Merchant and Farmer do hereby revoke all Wills and Testamentary dispositions by me at any time heretofore made and do declare this to be my last Will and Testament. I nominate and appoint my sons Martin Dodman and Alfred Dodman Executors of this my Will …
+>
+> I give the sum of One thousand and five hundred pounds unto my said Wife Eliza Dodman. I give the sum of Two thousand pounds [margin: unto my son John Dodman I give the like sum of two thousand pounds] unto my said son Alfred Dodman. I give the sum of Five hundred pounds unto each of my six daughters by my late Wife. And I give the sum of Five hundred pounds unto Catherine Eliza Dodman my daughter by my present Wife.
 
 ## Children
 
