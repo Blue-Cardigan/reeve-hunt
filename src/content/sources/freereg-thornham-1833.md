@@ -17,7 +17,7 @@ time has no column for cause of death, and none is transcribed.
 | 253 | 9 Apr 1833 | Ann Green | 39 | Thornham |
 | 254 | 14 Apr 1833 | John Delph | 1 | Thornham |
 | 255 | 16 Apr 1833 | Susan Johnson | infant | Thornham |
-| 256 | 28 Apr 1833 | Henry Meys | infant | Thornham |
+| 256 | 28 Apr 1833 | Henry Meys (read as Mayes from the image) | infant | Thornham |
 | 257 | 13 May 1833 | **Alfred Dodman** | 5 | Thornham |
 | 258 | 22 May 1833 | William Springall | 56 | Thornham |
 | 259 | 22 May 1833 | **Abraham Dodman** | 3 | Thornham |
@@ -68,4 +68,6 @@ found no burials there between January and June 1833.
 
 FreeREG gives Abraham Dodman's burial as 22 May, entered with William Springall's, and Harriot's
 alone on 28 May. The reading of the register images in [[martin-dodman|Martin Dodman]]'s
-records has Abraham and Harriot buried together on 28 May. The image should settle it.
+records has Abraham and Harriot buried together on 28 May. FreeREG's entry numbers (258 Springall
+and 259 Abraham, both 22 May; 260 Harriot, 28 May) are consistent with its date, but the image
+should settle it.
