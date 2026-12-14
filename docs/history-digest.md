@@ -169,7 +169,7 @@ Christopher (living).
   with £50; a Laura Marshall was in service at the neighbouring Red House, Old Catton, in 1921 [R]. Candidate index entry
   only: David J. Marshall, mother Marshall, Blofield, Dec qtr 1923 [U]. Not on the site beyond the family story.
 - **16 Aug 1928** John Edmund born, Hampstead district [V]. **1 Sep 1931** Peter Henry born, Greenwich [V].
-- **1930s** 95 Westcombe Park Road, then 17 Kidbrooke Gardens (a Barnes uncle's) [V/R]. Adolphus can't get briefs, runs
+- **1930s** 95 Westcombe Park Road, then 17 Kidbrooke Grove 1935–39 (registers; family say Kidbrooke Gardens; a Barnes uncle's) [V/R]. Adolphus can't get briefs, runs
   a motor garage in Blackheath; extravagance, Swiss trips, gambling, a German nanny [R]. Kelly's lists "Reeve Adolphus
   Edmund, Maremma", Brancaster; Brancaster Hall now H. Simms Norman Adams's [V].
 - **1939** Family moves to Maremma, Brancaster: no electricity or running water; savings gone [R].

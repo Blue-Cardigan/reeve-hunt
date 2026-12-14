@@ -49,9 +49,26 @@ home to 25 Surrey Street, Norwich, a street of doctors and lawyers, where their 
 with them[^census-1891-surrey-street]. By 1911 they had moved out to **The Grange, Old Catton**, a
 house of 21 rooms kept by five maids and a footman[^census-1911-old-catton].
 
+![The 1891 census, 25 Surrey Street, Norwich (RG 12/1527)[^census-1891-surrey-street]](/sources/crops/census-1891-surrey-street.jpg)
+
+> | Schedule | House | Name | Relation | Condition | Age | Occupation | Where born |
+> |---|---|---|---|---|---|---|---|
+> | 164 | 25 [Surrey Street] | Edmund Reeve | Head | M | 29 | Solicitor | Norfolk, Swaffham |
+> | | | Josephine Reeve | Wife | M | 26 | | Jersey, St Heliers |
+> | | | Adolphus Edmund Reeve | Son | | under 1 | | Norfolk, Norwich |
+> | | | Herbert Lewis Mellersh | Boarder | S | 21 [?] | Solicitor's Articled Clerk | Norfolk, Norwich |
+> | | | Florence Le Breton | Visitor | S | | | |
+>
+> [Three servants follow: a parlour maid, a nurse and a cook.]
+
 In **February 1911** the Norwich Conservative party accepted G. M. Chamberlin's resignation as
 leader and unanimously elected Edmund Reeve in his place, *"a well-known local solicitor, of the
 firm of Mills and Reeve"*[^norwich-mercury-1911].
+
+![The *Norwich Mercury*, 11 February 1911[^norwich-mercury-1911]](/sources/crops/norwich-mercury-1911-02-11-upright.jpg)
+
+> NEW CONSERVATIVE LEADER IN NORWICH.
+> At a meeting of the Conservative party in Norwich on Tuesday night, the resignation of Mr. G. M. Chamberlin as leader of the party was accepted, and Mr. Edmund Reeve was unanimously elected to the position. Mr. Reeve is a well-known local solicitor, of the firm of Mills and Reeve.
 
 Money passed through him in quantity. His wife's aunt **[[ann-focking|Mrs Focking]]** died
 leaving, on the family's own conversion, something like £11M in present-day terms, split between

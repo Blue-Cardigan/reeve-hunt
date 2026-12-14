@@ -30,6 +30,12 @@ Waitotara[^herbert-reeve-wiki]. He came home to be **rector of [[brancaster|Bran
 [[adolphus-reeve|Adolphus]] already owned a cottage there, and moved his family to the village
 for good in 1939[^adolphus-life-story].
 
+![Kelly's Directory of Norfolk, Brancaster, private residents: the rector, and his nephew Adolphus at Maremma[^kellys-norfolk-brancaster]](/sources/crops/kellys-brancaster-reeves.jpg)
+
+> BRANCASTER. Private residents.
+> Reeve Rev. Herbert M.A. (rector), Rectory
+> Reeve Adolphus Edmund, Maremma
+
 He died in Kensington in 1956[^herbert-reeve-wiki].
 
 ## Family

@@ -22,10 +22,16 @@ in oil on panel that the University of Michigan Museum of Art catalogues as *Por
 probably Anne Simms Reeve (née Browne) of Brancaster Hall, Norfolk*. The museum bought it in 1987.
 Where it hung for the 127 years before that is not stated[^umma-sandys].
 
+![Frederick Sandys, *Portrait of a Lady*, 1860, oil on panel, University of Michigan Museum of Art[^umma-sandys]](/sources/sandys-portrait-of-a-lady.jpg)
+
 In 1874 she christened the new Brancaster lifeboat *Joseph and Mary*[^norfolk-annals-mackie], and
 in 1905 she and her husband built the Reading Room and Institute at
 Brancaster[^kellys-norfolk-brancaster]. She was living with him in Norwich in
 1911[^census-1911-simms-reeve].
+
+![Kelly's Directory of Norfolk on the Reading Room and Institute[^kellys-norfolk-brancaster]](/sources/crops/kellys-brancaster-institute.jpg)
+
+> A Reading Room and Institute was built in 1905 for the benefit of the parish and neighbourhood by Mr. and Mrs. Simms Reeve.
 
 ## Family
 

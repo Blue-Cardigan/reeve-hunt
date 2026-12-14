@@ -24,6 +24,10 @@ He was a **hosier**, of Halesworth and Norwich. He made his will on 8 February 1
 churchyard**, near Halesworth in Suffolk[^sr-letter]. He married twice, and the two marriages send
 the family's story in different directions.
 
+![His grandson's account of him, in the 1912 letter[^sr-letter]](/sources/crops/sr-letter-stephen.jpg)
+
+> My grandfather, Stephen, was nicknamed Gentleman Reeve might be a hosier. I always hear he was a spendthrift. He died in 1794 and was buried at the east end of Walpole Churchyard near Halesworth, Suffolk. He was married twice. First of Mary Davie a relative and cousin of Captain Marryat R.N. the novelist, and secondly to my grandmother, Mary Newman, the daughter of an apothecary or surgeon of Norwich.
+
 His parents, on Jennifer Reeve's research, were [[edmund-reeve-castell|Edmund Reeve]] and
 [[elizabeth-castell|Elizabeth Castell]], married in Norwich in 1736, which makes him
 half Walloon by descent[^jennifer-correspondence-2026]. Jennifer has him as a Norwich hosier, and his will

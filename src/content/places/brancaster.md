@@ -20,7 +20,7 @@ It was also, in the late eighteenth century, a **smuggling coast**, confident en
 gangs[^norfolk-smugglers]. [[law-simms|Law Simms]] was sent to police that coast, and on it he
 built [[brancaster-hall|his hall]].
 
-On the night of **31 August 1833** the Leith smack [[earl-of-wemyss|*Earl of Wemyss*]] was driven
+On the night of **31 August 1833** the Leith smack *[[earl-of-wemyss|Earl of Wemyss]]* was driven
 onto the scaups, the remains of an ancient forest on the foreshore, and eleven of her passengers
 drowned in their cabin[^shipwreck-brancaster][^brancaster-verdict]. The survivors were taken in at
 the Ship Inn and the drowned were laid out in **St Mary's church**. What was taken from the bodies

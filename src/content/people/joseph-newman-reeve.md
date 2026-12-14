@@ -26,11 +26,17 @@ Manor's man on a beach full of bodies. The family remembered him as "Cutfinger".
 In 1833 he was living at [[brancaster-hall|Brancaster Hall]] with his wife
 [[mary-law-simms|Mary]] and her father, [[law-simms|Law Simms]], whom he called in his own evidence
 the Lord of the Manor of Brancaster[^brancaster-accusations]. In the great gale of the night of
-**Saturday 31 August 1833** the Leith smack [[earl-of-wemyss|*Earl of Wemyss*]], London to
+**Saturday 31 August 1833** the Leith smack *[[earl-of-wemyss|Earl of Wemyss]]*, London to
 Edinburgh, was driven onto the foreshore at [[brancaster|Brancaster]]. At about eight that evening
 a sea carried away the cabin skylight and flooded the passengers' cabin. Eleven people drowned in
 it: six women, four children and one man. The crew and the surviving passengers came ashore at low
 water on the Sunday morning[^shipwreck-brancaster][^norfolk-annals].
+
+![The first instalment of Bernard Phillips's "Annals of Crime" series on the wreck[^shipwreck-brancaster]](/sources/crops/shipwreck-at-brancaster-p1-upright.jpg)
+
+> "Sacred to the memory of Susanna Roche aged 32 years and also to her nephew Alexander David Roche aged 4 years, who were unfortunately drowned with many others in the cabin of the Earl of Wemyss, Leith Packet, which was stranded on this coast during the dreadful gale on September 1st 1833 on its passage from London. Which melancholy affair has been doubly afflicting for the relatives of the deceased from the fact that no attempt was ever made to rescue them from their situation, and in continuation of such inhuman conduct their persons were stripped of every valuable and their property plundered."
+>
+> [The gravestone in Brancaster churchyard with which the series opens.]
 
 By his own account he saw the vessel from his window at about five that morning, told Law Simms,
 and was sent down to "render all the assistance in my power". When the living were off he went on
@@ -57,6 +63,12 @@ waggon[^brancaster-annals]. **Hannah West**, Mrs Pyne's maid, said her mistress 
 thousands of pounds in jewellery and cash in one padlocked chest. Only a silver snuff box was ever
 found. Joseph was accused of hiding the chest in a cottage near Marsh Gate and denied all
 knowledge of it[^brancaster-accusations].
+
+!["Brancaster Accusations", the second instalment: the evidence given at the Docking inquiry[^brancaster-accusations]](/sources/crops/brancaster-accusations-upright.jpg)
+
+> "I drew up the bodies and gave them to others to be placed upon the deck. One body had a reticule hanging from its right arm. The reticule fell from the arm into the water. I fished it out. Mr Reeve said, 'Give me that bag.' I saw him open it as he went aft."
+>
+> Charles Large added, "I saw Newman Reeve take a ribbon from the body of the stout lady. The ribbon was fastened to a light coloured chain and it would not come away." 
 
 He was not the only one. Hannah Pike, laying out bodies in the church, tried to steal a gold watch
 and charged the widower £3 for the clothes stripped off his wife's corpse. The coastguard
@@ -91,6 +103,12 @@ children[^brancaster-verdict]. The judge stopped the case: the evidence had fail
 there was no reason Mr Reeve should not be restored to society *"without the slightest stain upon
 him."* The jury returned **not guilty**, to applause[^brancaster-judge][^norfolk-annals].
 
+![The last instalment: the judge's summing-up and the verdict[^brancaster-judge]](/sources/crops/brancaster-judge-summed-up-upright.jpg)
+
+> "It does not appear to me that there is the slightest evidence upon which Mr Reeve is to be branded with infamy or to support his character by calling witnesses... The evidence has failed utterly to sustain the charge. There is no reason why Mr Reeve should not be restored to society without the slightest stain upon him."
+>
+> The jury obediently returned a verdict of 'Not Guilty' which was greeted with applause.
+
 An acquittal is a finding about the evidence and no more. Four months later the ship's steward, Robert Allen, the cook,
 James Ward, and Oakes, the farmer left in charge of the wreck, were tried for plundering Mrs
 Pyne's possessions, and they were acquitted too[^brancaster-judge][^norfolk-annals]. The cash and
@@ -108,6 +126,10 @@ was already sealing his letters with a crested gold seal before the wreck[^sr-le
 Their children included [[simms-reeve|Simms Reeve]], who inherited the Hall, and
 [[edmund-reeve-doctor|Edmund]], the doctor through whom this line runs. Joseph, Mary, Law Simms and
 Ann Raven share a tomb in Brancaster churchyard, according to the family[^jennifer-correspondence-2026].
+
+![His son's account of the seals, in the 1912 letter[^sr-letter]](/sources/crops/sr-letter-arms.jpg)
+
+> As to arms. I heard from my father that the Sheriff had an old silver seal with the arms we bear (rightly or wrongly) engraved upon it. My father before his marriage in 1821 or 1822 at Saint Augustines, Norwich, had a gold seal which was worn upon his watchchain with crest and his initials, J.N.R. engraved on it with which I seal this letter.
 
 He was baptised at **Halesworth**, in Suffolk, on **2 June 1783**, the son of Stephen and Mary
 Reeve[^parish-registers-freereg]. In 1847 he and Mary sold the freehold in St Augustine's, Norwich,

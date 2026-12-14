@@ -81,6 +81,15 @@ passed through: **[[edmund-reeve-doctor|Edmund Reeve]]**, his great-grandfather,
 district's medical officer there. He and Rachel share a headstone, cut after his death, that
 supplied both their dates[^reeve-headstone].
 
+![The headstone of Rachel and John Reeve[^reeve-headstone]](/sources/reeve-headstone-rachel-john.jpg)
+
+> IN LOVING MEMORY OF RACHEL HARMAN REEVE
+> BORN 24th FEBRUARY 1929 DIED 23rd SEPTEMBER 1977
+> beloved wife of JOHN EDMUND and mother of DOMINIC, DAVID, DUNCAN and DOUGLAS
+> AND JOHN EDMUND REEVE
+> BORN 16th AUGUST 1928 DIED 16th FEBRUARY 2017
+> Also later in life dearest husband of SUE and much loved by her family
+
 He kept one of the three gold sovereigns his father had carried through his escape attempts as a
 prisoner of war in 1914–18[^times-letter-1996].
 

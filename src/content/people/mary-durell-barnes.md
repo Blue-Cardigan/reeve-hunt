@@ -27,6 +27,19 @@ Gladys. Peter believed that Henry had married his young first cousin, a daughter
 Marsden Barnes, at St Saviour's in London; Jennifer's research suggests Mary Emma may have been
 born a **Godge**, and the point is unsettled[^adolphus-life-story].
 
+![The 1901 census at Berkeley, Dunkirk, near Faversham: the Barnes household, Mary the youngest at eight[^mary-barnes-records]](/sources/mary-barnes/census-1901-crop.jpg)
+
+> | Schedule | House | Name | Relation | Condition | Age | Occupation | Where born |
+> |---|---|---|---|---|---|---|---|
+> | 4 | Berkeley | Henry Durell Barnes | Head | M | 61 | Farmer, Employer | Kent, Faversham |
+> | | | Mary Emma do. | Wife | M | 40 | | South Africa, Natal |
+> | | | Henry Durell do. | Son | S | 12 | | Kent, Faversham |
+> | | | Thomas Durell do. | Son | S | 11 | | Kent, Faversham |
+> | | | Gladys Durell do. | Daughter | S | 10 | | Kent, Dunkirk |
+> | | | Mary Durell do. | do. | S | 8 | | Kent, Dunkirk |
+>
+> [Six servants follow: a cook, two housemaids, a nursemaid, a kitchen maid, a coachman and a groom.]
+
 During the war, the family say, she **nursed in Belgium**[^adolphus-life-story]. In 1917 she
 married a Belgian, **[[louis-goris|Louis Henri Goris]]**, at Faversham, and their daughter
 **Audrey** was born there in 1920[^freebmd-index]. Audrey died in 1929, aged nine, in the
@@ -34,13 +47,26 @@ Sevenoaks district, where her father was then living[^freebmd-index]. Mary had j
 son by Adolphus. Goris settled in England and petitioned for divorce in 1926,
 naming [[adolphus-reeve|Adolphus Reeve]] as co-respondent[^tna-goris-divorce-1926].
 
+![The marriage index for the September quarter of 1917[^mary-barnes-records]](/sources/mary-barnes/marriage-1917-crop.jpg)
+
+> MARRIAGES REGISTERED IN JULY, AUGUST AND SEPTEMBER 1917.
+> Barnes, Harriett J.C. … Moody, Stepney, 1 c 432
+> — Mary D. … Goris, Faversham, 2 a 2191
+
 She married **[[adolphus-reeve|Adolphus Edmund Reeve]]** second; where and when has not been
 found. Family story says they met as fellow patients at a tuberculosis sanatorium in
 Switzerland[^adolphus-life-story], which on the dates would be in the early 1920s. Their sons
 **[[john-reeve|John]]** and **[[peter-reeve|Peter]]** were born in 1928 and 1931. In the early
 1930s the couple are on the register at 95 Westcombe Park Road,
-Greenwich[^electoral-westcombe-park], and their next house, in Kidbrooke Gardens, belonged to
-one of her uncles[^adolphus-life-story]. She called her husband *Adolf*.
+Greenwich[^electoral-westcombe-park], and their next house, 17 Kidbrooke Grove, where the
+registers have them from 1935 to 1939[^mary-barnes-records], belonged to one of her uncles; the
+family remember it as Kidbrooke Gardens[^adolphus-life-story]. She called her husband *Adolf*.
+
+![The electoral register for Westcombe Park Road, Greenwich[^electoral-westcombe-park]](/sources/crops/electoral-westcombe-park.jpg)
+
+> WESTCOMBE PARK ROAD—contd.
+> 5038. R. O. Reeve, Adolphus Edmund. 95
+> 5039. Rw. Dw. Reeve, Mary Durell. 95
 
 She brought money of her own into the marriage[^family-research]. Adolphus left an estate of
 £21,248 in 1942, with Mary as executor and principal beneficiary[^probate-1942-ae-reeve].
@@ -59,6 +85,10 @@ of the busiest bird reserves in England[^rspb-titchwell].
 
 She died on **26 June 1974**, aged 81, living at 49 Heanor Road, Ilkeston, in Derbyshire, a year
 after the RSPB bought the Titchwell marsh. She left £4,787[^probate-calendar].
+
+![The probate calendar for 1975[^mary-barnes-records]](/sources/mary-barnes/probate-1975-crop.jpg)
+
+> REEVE, Mary Durell of 49 Heanor Rd Ilkeston Derbyshire died 26 June 1974 Probate Ipswich 13 February £4787 751022463F
 
 Two photographs of her survive, one of them a passport portrait.
 

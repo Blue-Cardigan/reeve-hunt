@@ -77,6 +77,17 @@ the registers are bearing it out: the GRO index confirms the marriage, King's Ly
 third quarter of 1972[^gro-marriage-1972], and the birth, Greenwich district, December quarter
 of 1931, mother's maiden name Barnes[^gro-birth-1931].
 
+![The birth index, October to December 1931[^gro-birth-1931]](/sources/crops/gro-birth-index-1931.jpg)
+
+> BIRTHS REGISTERED IN OCTOBER, NOVEMBER AND DECEMBER, 1931.
+> Reeve, Alan J. … Sutton, Hendon, 3 a 545
+> — Peter H. … [mother's maiden surname] Barnes, Greenwich, 1 d 1053
+
+![The marriage index, July to September 1972[^gro-marriage-1972]](/sources/crops/gro-marriage-index-1972.jpg)
+
+> MARRIAGES REGISTERED IN JULY, AUGUST & SEPTEMBER 1972.
+> REEVE, PETER H. … BURKLE, KINGS L[YNN], 4B 2713
+
 ## Are we really Reeves?
 
 He asked the question all his life, and it is the reason his name is on the front page of this
