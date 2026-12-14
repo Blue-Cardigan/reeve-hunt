@@ -6,6 +6,8 @@ kinship: living
 generation: 0
 father: peter-reeve
 mother: roswitha-burkle
+spouses: []
+placement: verified
 summary: Peter's eldest child
 birthOrder: 1
 ---

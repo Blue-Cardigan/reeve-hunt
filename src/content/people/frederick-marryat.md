@@ -9,48 +9,69 @@ trade: Naval officer and novelist
 place: HMS Rosario; Langham, Norfolk
 kinship: collateral
 generation: 5
+spouses: []
 placement: reported
-placementNote: >-
-  Connected to the Reeves only through Mary Davie of Southwold, the first wife of Stephen
-  Reeve, and therefore not by blood at all. The 1912 letter's "a relative and cousin of
-  Captain Marryat" most likely describes a Davy kinship rather than a Marryat one.
-summary: Invented the flag code the world still uses; not actually an ancestor
+placementNote: Connected to the Reeves only through Mary Davie, the first wife of
+  Stephen Reeve, and therefore not by blood to this line. The 1912 letter calls
+  her "a relative and cousin of Captain Marryat"; his grandmother was Sarah Davy
+  of Southwold, so a Davy kinship is the likeliest link. That is an inference;
+  the Southwold registers would test it.
 widget: marryat-flags
+summary: Novelist and signals man; kin of a step-ancestor
 birthOrder: 1
 ---
 
-He is the most famous name attached to our family, and he is not a blood relation.
+He is the most famous name attached to the family, and he is not a blood relation of this line.
 
-**Frederick Marryat RN** went to sea in **1806**, aged fourteen, under Lord Cochrane in HMS
-*Impérieuse*. He was elected **FRS at twenty-seven** for signalling, not for seamanship. He
-invented a lifeboat. He wrote *Mr Midshipman Easy* and *The Children of the New Forest*. He
-retired to a farm at **Langham, Norfolk** in 1843 and died there in **1848**, aged 56.
+**Frederick Marryat RN** was born in Westminster on 10 July 1792, the second son of Joseph Marryat
+MP, chairman of Lloyd's[^hannay-1889]. He went to sea in 1806 under Lord Cochrane in HMS
+*Impérieuse*. He was elected a Fellow of the Royal Society in 1819 for his signalling work. He wrote
+*Mr Midshipman Easy* and *The Children of the New Forest*, retired to a farm at **Langham,
+Norfolk**, in 1843, and died there on 9 August 1848, aged 56[^hannay-1889].
 
-From 1820 to February 1822 he commanded **HMS *Rosario*** on Channel revenue duty, hunting
-smugglers, and told the Admiralty in writing that the preventive service was being run
-inefficiently. He was working out of Exmouth waters, where The Maer was a landing ground and the
-Pole Sand and the Exe bar the real approach, while the Norfolk half of our family was in the same
-business from the other side, and neither of them knew it.
+## Hunting smugglers
 
-### The code
+In 1821 he took command of the sloop **HMS *Rosario***, which was put on revenue duty in the
+Channel between Portsmouth and Start Point until she was paid off in February 1822. Afterwards he
+sent the Admiralty a despatch arguing that the preventive service was badly run. The revenue boats
+were paid only for kegs seized, so it suited them to let smuggling luggers reach the coast and catch
+them there, instead of chasing them off in mid-Channel at no profit[^hannay-1889]. It is the same
+problem of prize money that hung over every revenue officer on the Norfolk coast a generation
+earlier, including [[law-simms|Law Simms]].
 
-His *A Code of Signals for the Merchant Service*, published in **1817**, is the thing that
-outlived him. Flags stand for numbers; the numbers are looked up in a **book**; the book gives the
-word. Change the book and you change the entire language while the flags themselves stay exactly
-the same. That is still the grammar of the International Code of Signals today.
+## The code
 
-[[john-raven|John Raven]] was shot in 1786, thirty-one years before the Code was published. Any
-private coast cipher in use on this shore predates Marryat's system, which makes him not its
-inventor but the man who **standardised** it.
+His *Code of Signals for the Merchant Service* (1817) gave numbered flags whose meanings were
+looked up in a book. Change the book and the same hoist says something else. The International
+Code of Signals still works on that principle.
 
-### How he is connected, precisely
+## How he is connected
 
-Through **[[mary-davie|Mary Davie of Southwold]]**, the *first* wife of
-**[[stephen-reeve|Stephen Reeve]]**, described in the family's letter as *"a relative and cousin
-of Captain Marryat R.N. the novelist"*[^sr-letter]. This line descends from Stephen's *second*
-wife. Marryat is therefore a relation of a half-brother's mother: a step-connection at one remove.
+He is connected through **[[mary-davie|Mary Davie]]**, the first wife of **[[stephen-reeve|Stephen Reeve]]**, whom
+the 1912 letter calls *"a relative and cousin of Captain Marryat R.N. the novelist"*[^sr-letter].
+This line descends from Stephen's second wife, Mary Newman, so Marryat is a relation of a
+half-brother's mother.
 
-The Huguenot origin story usually told about the Marryats does not survive the record. The name
-does not appear anywhere in sixty-three volumes of Huguenot Society registers, the family told its
-own origin two irreconcilable ways within forty years, and *"Nicholas Marrot, co. Suffolk"* is
-attested in **1273**, 299 years before the massacre they were supposedly fleeing.
+The likeliest link is through the Davys of Southwold. The novelist's grandfather Thomas Marryat, a
+physician trained for the Presbyterian ministry, married **Sarah Davy of Southwold** in 1754 and
+spent some years there[^thomas-marryat-wiki]. Jennifer Reeve believes Mary Davie was also of
+Southwold[^jennifer-correspondence-2026]. If so, the letter's "cousin" probably means a Davy
+kinship. That is inference until the Southwold registers are searched.
+
+## The Huguenot story
+
+Jennifer Reeve notes that the Marryats are said to have been Huguenots from the same part of Suffolk
+as the Reeves[^jennifer-correspondence-2026]. The story is old. Marshall's *Naval Biography*,
+published in Marryat's lifetime, derived the family from Huguenot refugees who settled in the
+Eastern Counties, and the family's own pedigree went back to knights who came over with the
+Conqueror. His first biographer, David Hannay, wrote in 1889 that such claims were *"to be received
+with polite reserve"*, and that whatever their remote origins the Marryats of the seventeenth and
+eighteenth centuries were English dissenting ministers, doctors and businessmen[^hannay-1889]. His
+great-grandfather Zephaniah was a nonconformist minister[^thomas-marryat-wiki]. A Huguenot origin is
+unproved, and it would not in any case make him kin to the Reeves.
+
+---
+
+**Open.** Mary Davie's baptism and parentage, and the Davy entries in the Southwold registers, would
+show whether she and Sarah Davy were related. A search of the Huguenot Society's published registers
+for Marryat would test the refugee story.

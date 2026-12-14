@@ -1,21 +1,40 @@
 ---
 name: Anne Browne
 shortName: Anne Browne
-dates: m. 1854
+dates: c.1830–after 1911
 kinship: collateral
 generation: 4
-summary: Sat for a Pre-Raphaelite; the picture is now in Michigan
+spouses: []
+placement: verified
+summary: Probably the sitter in an 1860 Sandys portrait
 birthOrder: 1
 ---
 
-Daughter of William Browne of [[titchwell|Titchwell]], and in **1854** the wife of
-[[simms-reeve|Simms Reeve QC]][^sr-letter].
+She may be the woman in yellow satin in a Pre-Raphaelite portrait now in Michigan.
 
-Around 1860 she sat for **Frederick Sandys** (1829–1904), the Norwich-born Pre-Raphaelite, son of
-a dyer's assistant and friend of Rossetti. Yellow satin, black velvet, pearls and gold. The
-painting is catalogued as *Portrait of a Lady, probably Anne Simms Reeve of Brancaster Hall* and
-hangs in the **University of Michigan Museum of Art**[^umma-sandys]. How a Norfolk barrister's
-wife ended up on a wall in Ann Arbor is not established.
+She was a daughter of William Browne of [[titchwell|Titchwell]] and a sister of Philip Bedingfeld of
+Ditchingham Hall, and in **1854** she married [[simms-reeve|Simms Reeve]][^umma-sandys]. The 1911
+census index gives her birthplace as Field Dalling, Norfolk, and her age as about 81, so she was
+born around 1830[^census-1911-simms-reeve].
 
-Her son was [[william-simms-reeve|William Hawkins Simms Reeve]], with whom that branch of the
-family ends. Her own dates are not recorded.
+In **1860** **Frederick Sandys** (1829–1904), the Norwich-born Pre-Raphaelite, painted a portrait
+in oil on panel that the University of Michigan Museum of Art catalogues as *Portrait of a Lady,
+probably Anne Simms Reeve (née Browne) of Brancaster Hall, Norfolk*. The museum bought it in 1987.
+Where it hung for the 127 years before that is not stated[^umma-sandys].
+
+In 1874 she christened the new Brancaster lifeboat *Joseph and Mary*[^norfolk-annals-mackie], and
+in 1905 she and her husband built the Reading Room and Institute at
+Brancaster[^kellys-norfolk-brancaster]. She was living with him in Norwich in
+1911[^census-1911-simms-reeve].
+
+## Family
+
+The 1911 census index lists a daughter, Mary Simms Reeve, born in Norwich about
+1856[^census-1911-simms-reeve]. Earlier research for this record names a son,
+[[william-simms-reeve|William Hawkins Simms Reeve]].
+
+---
+
+**Open.** Her baptism and the 1854 marriage entry have not been seen. The Field Dalling birthplace
+against the Titchwell family needs explaining, and so does a Browne with a Bedingfeld brother,
+which suggests a change of name by one of them. Her death is not recorded here.

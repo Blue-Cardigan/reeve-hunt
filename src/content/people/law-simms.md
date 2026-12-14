@@ -8,42 +8,95 @@ trade: Excise officer
 place: Brancaster, Norfolk
 kinship: spine
 generation: 6
-summary: Orphan from Kent who ran the Excise here, and built the Hall
+spouses: []
+placement: verified
 widget: simms-seizures
+summary: Kentish orphan who rose in the Excise and built the Hall
 birthOrder: 1
 ---
 
-He arrives in the record as an orphan and a nuisance.
+He came to the north Norfolk coast as an exciseman when smuggling there was at its height. By 1805
+he was a gentleman of Brancaster, lending money to a marquis.
 
-By the family's own account he was born at or near **Romney, Kent**, not Suffolk as it is
-sometimes given. He was **the son of a younger son**, and one of three children, with two sisters.
-Both parents died, and the three orphans were taken in by an old bachelor uncle[^sr-letter]. The
-uncle then married his housekeeper at about seventy-two, which tells you something, and she
-*"practically got rid of Law Simms."*[^sr-letter]
+## Kent and Canterbury
 
-So he made himself. He went in as clerk to an Excise Officer at Canterbury, a man *"who with his
-wife was kind to my grandfather"*, and *"worked hard and eventually became the head of the Excise
-in this district"*[^sr-letter]. That district was the stretch of north Norfolk coast where the
-free trade was at its most confident.
+Almost everything known of his early life comes from his grandson's letter of 1912. He was born at
+or near **Romney, Kent**, the son of a younger son, and had two sisters. Both parents died, and the
+three orphans were taken in by an old bachelor uncle, who at about seventy-two married his
+housekeeper. She *"practically got rid of Law Simms."*[^sr-letter]
 
-The best thing in the letter is how [[brancaster-hall|the house]] came about. *"To save his horse
-**Pompey** he used to walk in from Burnham across where this house stands, took a liking for the
-spot and built this house."*[^sr-letter] He built Brancaster Hall. He did not buy it, and the
-phrase "purchased Brancaster Hall", which appears in various retellings, is simply wrong.
+He became clerk to an Excise officer at Canterbury, *"who with his wife was kind to my
+grandfather"*, and he *"worked hard and eventually became the head of the Excise in this
+district"*[^sr-letter]. None of this has been checked against the Excise Board's own records.
 
-The Excise examined its men on entry, audited them, and rotated them between districts
-specifically to stop them getting comfortable; Adam Smith admired it as the best-run revenue
-service in the country.
+## The Excise on this coast
 
-That is the uncomfortable part. A riding officer's salary ran to **tens of pounds a year**, topped
-up by a share of every seizure once it was condemned and sold. The books of an officer who seized
-a great deal and the books of one who took money not to are identical. Eleven officers were
-charged in this district in twenty years and four were convicted[^norfolk-smugglers].
+The Excise was a separate service from the Customs. It was organised into collections under a
+collector, each divided into districts under a supervisor, and those into rides and foot-walks
+worked by individual officers[^hm-excise-wiki]. In Excise terms, then, *"head of the Excise in this
+district"* most naturally means a supervisor, though Simms Reeve may have used the word loosely.
+That reading is an inference. Jennifer Reeve's understanding is that he became chief excise officer
+for north Norfolk[^jennifer-correspondence-2026].
 
-He married [[ann-raven|Ann Raven]], daughter of [[john-raven|the Burnham carrier]] who was shot
-dead on the Creake road within a few years of the wedding[^sr-letter]. Their daughter
-[[mary-law-simms|Mary Law Simms]] married the Norwich grocer [[joseph-newman-reeve|Joseph Newman
-Reeve]].
+An officer's salary was modest: Robert Burns, appointed in 1789, had £50 a year[^burns-ainslie-1789].
+On top of it came a share of every seizure once condemned. Excise officers could search private
+houses, which made them more hated than the Customs men, and Neil Holmes writes that the post
+offered *"plentiful opportunities for lawful and unlawful cash supplements"*[^norfolk-smugglers].
+It was dangerous work: in 1784 smugglers landing at Old Hunstanton shot dead a revenue man and a
+dragoon, and no Norfolk jury would convict the Thornham men charged with it[^nro-blog-hunstanton-1784].
+Customs riding officers were stationed at Thornham and at [[brancaster|Brancaster]] itself, with
+Light Dragoons billeted in the inns to back them[^norfolk-smugglers].
 
-He died in **1835**. His age at death is not recorded anywhere in the family's papers, and no one
-has yet found it elsewhere[^sr-letter].
+On 15 November 1782, at Burnham Westgate, he married [[ann-raven|Ann Raven]], daughter of
+[[john-raven|the Burnham carrier]][^parish-registers-freereg]. The family were at Brancaster by
+October 1792, when their daughter Mary was born there[^parish-registers-freereg]. Ann's father had been shot on the Creake road on 28 February 1786. The local-history
+column that tells the story asks whether Raven's son-in-law was involved, and calls the question
+unanswerable[^raven-annals]. Jennifer Reeve reports that Simms was suspected in his own time of
+being in league with the smugglers and was never charged, and adds that an honest officer here
+would have been hated and might well have been slandered[^jennifer-correspondence-2026]. Both
+readings remain open.
+
+## The Hall and the manor
+
+The letter gives the family's own account of [[brancaster-hall|the house]]: *"To save his horse
+Pompey he used to walk from Burnham across where this house stands took a liking for the spot and
+built this house."*[^sr-letter] It gives no date, and it does not mention the manor.
+
+Jennifer Reeve's account is that he **bought Brancaster Hall and the manorship in 1793**, which
+made him lord of the manor without being a lord in any real sense[^jennifer-correspondence-2026].
+The two accounts can both be true: a man could buy an estate and its manorial rights and then
+build a new house on it. The lordship is on record by 1833. Giving evidence about the wreck of 1833, his son-in-law Joseph said he told
+*"my father-in-law, Mr Law Simms, Lord of the Manor of Brancaster"* about the stranded ship, and was
+sent down to the beach as his representative[^brancaster-accusations]. Bernard Phillips adds that
+Law Simms had first come to Burnham Market about fifty years earlier as the Excise officer in charge
+of that stretch of coast, and that the house still stood in the 1980s, much altered by his
+grandson[^shipwreck-brancaster]. By 1883 that grandson, [[simms-reeve|Simms Reeve]], was lord of
+the manor and chief owner of the soil at Brancaster[^whites-1883-brancaster]. The manor carried the
+lord's claim to goods washed up on the shore, which is how the family came to be on the beach in
+1833; see [[rights-of-wreck|rights of wreck]].
+
+By 1805 he was described as **"Law Simms of Brancaster, gentleman"**, and he was lending money on a
+large scale. In April that year George, Marquis Townshend, and the Earl of Leicester mortgaged
+estates to him to secure **£2,000**[^eton-ecr-53-054]. That is forty years of an excise officer's
+salary. Where the money came from is not recorded. An inheritance, a profitable marriage, prize
+money or something worse would each explain it, and nothing yet decides between them.
+
+## Family
+
+He had at least one son, Law Simms the younger, who gave evidence at the trials that followed
+the wreck[^brancaster-judge], and wreck goods were sold from *"Mr. Simms' Warehouse, Brancaster"* that
+September[^brancaster-judge]. His daughter [[mary-law-simms|Mary Law Simms]] married the Norwich grocer
+[[joseph-newman-reeve|Joseph Newman Reeve]], and their eldest son was given his grandfather's
+surname as a forename. Law Simms died in **1835**[^sr-letter] and was buried on 15 March, aged 83; the transcript files
+the entry under the Titchwell register[^parish-registers-freereg]. Jennifer Reeve reports that he lies
+in the family tomb at Brancaster church with Ann, Joseph and Mary[^jennifer-correspondence-2026].
+
+---
+
+**Open.** His baptism at or near Romney, his entry to the Excise and each of his postings should
+all be in the Excise Board minute books (CUST 47), which record officers' postings with any praise
+or censure, and the pay lists (T 44)[^tna-excise-officers]. Those would show what rank he reached
+and when he left the service. A guide to Norfolk country houses dates the purchase to 1792; the deed or the manor court rolls
+would fix it. Phillips says there were disputes among
+Law Simms's children over the estate[^shipwreck-brancaster]; his will, proved in or after 1835,
+would show who inherited what. The inscription on the Brancaster tomb has not been read.

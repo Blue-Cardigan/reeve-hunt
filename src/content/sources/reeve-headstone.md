@@ -18,4 +18,4 @@ A photograph of the gravestone shared by **[[rachel-harman-reeve|Rachel Harman R
 
 It is the only record in the family's own papers of John's birth and death dates, and the only
 one anywhere of Rachel's. The stone was cut after John's death in 2017, so the whole inscription
-postdates both burials; nothing here comes from 1977.
+postdates both burials.

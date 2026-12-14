@@ -1,20 +1,25 @@
 ---
 name: Josephine McEneny
 shortName: Josephine McEneny
-dates: b. Jersey; m. 1889
+dates: 1864–1923
+born: 1864
+died: 1923
+place: Jersey; Norwich
 kinship: spine
 generation: 3
 father: patrick-mceneny
 mother: sarah-dodman
+spouses: []
+placement: verified
 portrait: ../../assets/people/josephine-mceneny.jpg
 portraitCaption: Josephine Reeve, née McEneny.
 portraitSource: photo-captions
-summary: Raised by an aunt; the subject of the family's second myth
+summary: Jersey-born, raised by an aunt in Bayswater; married Edmund Reeve in 1889
 birthOrder: 1
 ---
 
-She was born in **Jersey** and brought up in Bayswater by an aunt who was not her mother. A family
-myth about her survived for most of a century.
+She was born in **Jersey** and brought up in Bayswater by an aunt. Her
+parentage was remembered wrongly in the family for most of a century.
 
 Her father was **[[patrick-mceneny|Patrick McEneny]]**, a military clerk from Dublin. Her mother
 **[[sarah-dodman|Sarah Dodman]]** was a Norfolk farmer's daughter on her second marriage. At
@@ -22,28 +27,53 @@ some point Josephine was handed to Sarah's childless sister **[[ann-focking|Ann]
 married a German banker and lived at 15 Bayswater Terrace, and it was Ann who raised
 her[^family-research].
 
+She was born in **St Helier** in 1864 or early 1865[^census-1891-surrey-street][^adolphus-life-story].
+
 She married **[[edmund-reeve-solicitor|Edmund Reeve, the Norwich solicitor]]**, at Christ Church,
 Lancaster Gate, on 9 October **1889**. The press notice calls her *"only surviving child of the
 late Patrick McEneny Esq., of Dublin, and niece of Mrs Focking"*[^norfolk-news-1889]. She was
-given away by another uncle, Alfred Dodman of King's Lynn. **Her mother is not present in the
-report and is not mentioned in it at all.**
+given away by another uncle, Alfred Dodman of King's Lynn. **The report does not mention her
+mother.**
 
 Mrs Focking gave the trousseau, the house linen, a pearl necklace and twelve apostle
 spoons[^norfolk-news-1889].
 
-Her son was **[[adolphus-reeve|Adolphus]]**. She left about £1.1M in present-day terms to her
-husband[^family-research].
+The couple lived first at 25 Surrey Street, Norwich, where their only son
+**[[adolphus-reeve|Adolphus]]** was born in July 1890; his baptism gives her full name as
+*Josephine Maria*[^ae-reeve-baptism-1890][^census-1891-surrey-street]. Later they moved out to
+**The Grange, Old Catton**, a 21-room house with a footman and five maids[^census-1911-old-catton].
+Peter remembered her as *"very artistic"*[^adolphus-life-story].
 
-### The myth, and why it is false
+When her aunt Ann Focking died, much of the money came to Edmund, and it was probably out of that
+inheritance that Josephine commissioned a **stained-glass window in Titchwell church** in memory of
+her mother and her Dodman aunts[^jennifer-correspondence-2026]. Her mother, who had not been at her
+wedding, is in the glass.
+
+She died at Old Catton on **25 November 1923** and was buried at [[titchwell|Titchwell]] among the
+Dodmans[^adolphus-life-story]. She left **£20,294** to her husband, about £1.1M in present-day
+terms[^probate-calendar][^family-research].
+
+### Her father, not her husband
 
 [[peter-reeve|Peter Reeve]] always said Josephine had been abandoned by a first husband called
 Patrick McEneny, and worried until his death that the family were therefore not really Reeves at
 all[^family-research].
 
-That is wrong, and the record contradicts it twice. **Patrick McEneny was her father, not a first
+The records settle it: **Patrick McEneny was her father, not a first
 husband**, confirmed by her birth record and, independently, by the wedding column that calls her
 his only surviving child[^norfolk-news-1889]. Edmund Reeve was her only husband and Adolphus's
-father. The descent is intact.
+father, so the descent is intact.
 
 The abandoned woman was almost certainly **Sarah, not Josephine**: a daughter left with a
 childless aunt in London while her mother lived out her life in Devon and missed the wedding.
+
+Peter's own version shifted over the years. In a 2017 email he wrote that she was *"born at
+Titchwell as a Dodman"* and had married an Irishman who abandoned her, and that his mother had
+always said there was Irish blood in the family; in the same breath he noted that Adolphus had
+Edmund's nose and jaw[^adolphus-life-story]. Her birthplace, Jersey, is on the 1891
+census[^census-1891-surrey-street].
+
+---
+
+**Open.** Her Jersey birth or baptism record, which Jennifer has seen, is not yet in this archive;
+the St Helier baptism index on the Jersey island wiki is the place to look.

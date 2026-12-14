@@ -3,7 +3,9 @@ name: Rights of wreck
 kind: idea
 dates: 1275–1850s
 summary: Why a grocer was legally in charge of a beach full of bodies
-people: [joseph-newman-reeve, law-simms]
+people:
+  - joseph-newman-reeve
+  - law-simms
 ---
 
 The reason a Norwich grocer had any authority on a Norfolk beach in 1833 is a feudal right that by
@@ -19,16 +21,21 @@ felonies**[^wreck-act-1753]. The severity is a measure of how routine the offenc
 
 And there was **no statutory Receiver of Wreck until the 1840s and 50s**. Before that the job fell
 to lords of the manor, Customs officers, or whoever the parish could find who was literate,
-solvent, and not related to anybody. That clause is the whole explanation for
-[[joseph-newman-reeve|Joseph Newman Reeve]] standing on the sand at [[brancaster|Brancaster]] the
-morning after [[earl-of-wemyss|the Earl of Wemyss]] went down.
+solvent, and not related to anybody. That is how
+[[joseph-newman-reeve|Joseph Newman Reeve]] came to be standing on the sand at
+[[brancaster|Brancaster]] the morning after [[earl-of-wemyss|the Earl of Wemyss]] was driven ashore.
 
-It also supplies the defence. The Lord of the Manor held rights of wreck, and Joseph may have
-believed the goods were his: an obsolete feudal right exercised over the bodies of the drowned, in
-daylight, in front of fifty witnesses. The coastguard commander's confidential phrase for it was
+It also supplies the defence. The Lord of the Manor held rights of wreck, and Joseph said he had
+taken charge of the dead and their property as the lord's representative, and kept it from the
+ship's agent because he did not trust him[^brancaster-accusations]. It was a feudal claim exercised
+over the bodies of the drowned, in daylight, while fifty to a hundred men were clearing the ship.
+Under the 1275 rule she was not wreck at all, since her crew and half her passengers had come
+ashore alive. The coastguard commander's confidential phrase for it was
 *"a mistaken idea of his authority"*[^mchardy-melbourne].
 
-**An open question.** Secondary accounts of the wreck describe Joseph as *the Lord of the
-Manor's son-in-law*, which would make [[law-simms|Law Simms]] Lord of the Manor of Brancaster
-rather than merely an excise officer who built a hall there. The family's own letter never says
-that. The two readings imply very different men, and the manorial descent has not been checked.
+**An open question.** Joseph's own evidence at the 1833 inquiry calls [[law-simms|Law Simms]]
+*"Lord of the Manor of Brancaster"*, the 1833 press report has Joseph describing himself as the
+lord's representative, and Norfolk Annals says his father-in-law was lord of the
+manor[^brancaster-accusations][^spectator-1833][^norfolk-annals]. The family says Law Simms bought
+the manor in 1793[^jennifer-correspondence-2026]. The manor court rolls
+or the conveyance would give the descent in full.

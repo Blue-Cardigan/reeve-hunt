@@ -2,6 +2,7 @@
 name: The name Reeve
 kind: idea
 summary: Old English for the man who accounts for things on somebody else's behalf
+people: []
 ---
 
 **Reeve** is Old English ***gerēfa***, the manorial officer. The shire-reeve became the
@@ -16,6 +17,7 @@ appear even once in the registers of the Walloon church at Norwich**[^moens-wall
 French blood the family has came in by marriage, at one point, through
 [[elizabeth-castell|Elizabeth Castell]], and not through the name.
 
-The family produced an excise officer, a lord of the manor's agent, a High Sheriff of Norfolk and
-a firm of solicitors: four generations whose work was accounting for things on somebody else's
-behalf, under a surname that already meant that.
+The family's own work kept close to the old meaning. [[law-simms|Law Simms]], who married into it,
+collected the Excise; [[joseph-newman-reeve|Joseph Newman Reeve]] went down to the 1833 wreck as his
+father-in-law's representative as lord of the manor; [[simms-reeve|Simms Reeve]] was High Sheriff of
+Norfolk in 1898; and Edmund Reeve founded a firm of solicitors.

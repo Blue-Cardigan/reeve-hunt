@@ -1,9 +1,9 @@
 ---
 name: Reepham
 county: Norfolk
-lat: 52.7600
-lon: 1.1150
 summary: Three churches in one churchyard, and a doctor's district on horseback
+lat: 52.76
+lon: 1.115
 ---
 
 A small market town about twelve miles north-west of Norwich, and the place this line comes from

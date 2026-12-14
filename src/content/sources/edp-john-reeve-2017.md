@@ -1,7 +1,7 @@
 ---
-title: "Death notice, John Edmund Reeve, Eastern Daily Press, 24 February 2017"
-short: "Confirms Susan as his wife and the funeral at St Mary's, Reepham; the
-  only public record of either."
+title: Death notice, John Edmund Reeve, Eastern Daily Press, 24 February 2017
+short: Confirms Susan as his wife and the funeral at St Mary's, Reepham; the
+  only public record of either.
 kind: newspaper
 date: 24 February 2017
 url: https://www.edp24.co.uk/notice/30114776.john-edmund-reeve/

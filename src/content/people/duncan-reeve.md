@@ -18,5 +18,5 @@ Living people carry a name and a place in the pedigree here, and nothing more. S
 guide](/about/#living-people).
 
 He wears the [[the-signet|signet ring]], a dragon's head, collared and erased. It is a copy of the
-original, so it carries no hallmark and cannot be dated. That closes one question and opens a
-better one: **where is the original, and does it still exist?**
+original, so it carries no hallmark and cannot be dated. The open
+question is **where the original is, and whether it still exists**.

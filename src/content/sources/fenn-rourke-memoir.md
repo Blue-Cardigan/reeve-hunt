@@ -1,12 +1,13 @@
 ---
-title: "Roger Fenn, recollection of Colin Rourke, Celebratio Mathematica"
-short: "A former student's memoir: 'I was a PhD student at King's College, University of London, under John Reeve', who ran a topology seminar there."
+title: Roger Fenn, recollection of Colin Rourke, Celebratio Mathematica
+short: "A former student's memoir: 'I was a PhD student at King's College,
+  University of London, under John Reeve', who ran a topology seminar there."
 kind: published
-url: "https://celebratio.org/Rourke_CP/article/1134/"
+url: https://celebratio.org/Rourke_CP/article/1134/
 checked: true
 ---
 
-A memoir by **Roger Fenn** about the topologist Colin Rourke, which incidentally places
+A memoir by **Roger Fenn** about the topologist Colin Rourke. In passing it places
 [[john-reeve|John Reeve]] at King's College London as a doctoral supervisor running a topology
 seminar for his own and other students.
 

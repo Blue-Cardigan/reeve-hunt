@@ -2,54 +2,125 @@
 name: Joseph Newman Reeve
 qualifier: the grocer
 shortName: Joseph Newman Reeve
-dates: 1798–1871
-born: 1798
-died: 1871
+dates: 1783–1862
+born: 1783
+died: 1862
 trade: Grocer, of Norwich
 place: Norwich; the Norfolk coast
 kinship: spine
 generation: 5
 father: stephen-reeve
 mother: mary-newman
-summary: Tried at the assizes for robbing the drowned, and acquitted
+spouses: []
+placement: verified
 widget: wreck-rule
+summary: Tried at the assizes for robbing the drowned, and acquitted
 birthOrder: 2
 ---
 
-He was a grocer in Norwich for most of his life, and for one night in 1833 he was the Lord of the
-Manor's man on a beach full of bodies.
+He is remembered as a Norwich grocer[^shipwreck-brancaster], and for one Sunday in 1833 he was the Lord of the
+Manor's man on a beach full of bodies. The family remembered him as "Cutfinger".
 
-The Leith packet ***Earl of Wemyss***, running London to Edinburgh, grounded on a sandbank off
-[[brancaster|Brancaster]] at about half past ten on the night of **Saturday 31 August
-1833**[^shipwreck-brancaster]. The captain sent eleven women and children below to their berths
-and failed to batten the hatches. The seas smashed the skylights and filled the women's cabin.
-Everyone inside drowned. Every man on deck reached the beach[^shipwreck-brancaster].
+## The wreck
 
-Joseph supervised the salvage. The bodies were laid out in St Mary's church, and by the time they
-got there they had already been searched and stripped[^brancaster-annals].
+In 1833 he was living at [[brancaster-hall|Brancaster Hall]] with his wife
+[[mary-law-simms|Mary]] and her father, [[law-simms|Law Simms]], whom he called in his own evidence
+the Lord of the Manor of Brancaster[^brancaster-accusations]. In the great gale of the night of
+**Saturday 31 August 1833** the Leith smack [[earl-of-wemyss|*Earl of Wemyss*]], London to
+Edinburgh, was driven onto the foreshore at [[brancaster|Brancaster]]. At about eight that evening
+a sea carried away the cabin skylight and flooded the passengers' cabin. Eleven people drowned in
+it: six women, four children and one man. The crew and the surviving passengers came ashore at low
+water on the Sunday morning[^shipwreck-brancaster][^norfolk-annals].
 
-The sworn testimony against him is specific and it is not comfortable reading. The bodies were
-still warm when they were loaded onto the waggon. *"Mr Reeve said, 'Give me that bag.'"* A witness
-saw him put his hand under a lady's dress, between gown and petticoat, to pull down a chain with a
-dark bag on it. *"He took one or perhaps two rings from her fingers"*, four rings in all. Asked
-about an earring he had taken, a witness was asked whether he noticed anything about the ear.
-*"Yes. It was red and bleeding."*[^brancaster-annals]
+By his own account he saw the vessel from his window at about five that morning, told Law Simms,
+and was sent down to "render all the assistance in my power". When the living were off he went on
+board, took charge of the bodies and their property as the lord's representative, and refused to
+give it up to the ship's agent because he did not trust the man. He said he had done it "to
+protect them from revolting indignities such as having their fingers cut off to get the rings off
+them." He took Mrs Pyne's reticule home, counted it, and handed **£400** to her widower. Asked
+whether he had offered the survivors shelter at the Hall, he said no: his father-in-law was old
+and infirm, and his wife had objected[^brancaster-accusations]. The bodies were laid out in the
+church, and by the time they got there they had already been searched and stripped[^shipwreck-brancaster].
+
+## The accusations
+
+The Home Secretary, Lord Melbourne, ordered an inquiry, and the magistrates sat at the Hare Inn,
+Docking, in October 1833[^spectator-1833][^norfolk-annals]. The testimony against him, as the
+*Annals of Crime* series (a local magazine retelling of the 1980s, built on the depositions) quotes it, is specific and uncomfortable to read. A man who
+pulled the bodies out of the flooded cabin said a reticule fell into the water, and *"Mr Reeve
+said, 'Give me that bag.'"* The Brancaster seaman **Charles Large** said he saw Reeve put his hand
+under the dress of "the stout lady", between gown and petticoat, and pull down a chain with a dark
+bag on it; that he took one or two rings from her fingers and a drop earring from her ear, and the
+ear *"was red and bleeding"*; that he took four rings in all, and William Brown's watch and silver
+from his pockets; and that the bodies were still warm when they were loaded on the
+waggon[^brancaster-annals]. **Hannah West**, Mrs Pyne's maid, said her mistress had sailed with
+thousands of pounds in jewellery and cash in one padlocked chest. Only a silver snuff box was ever
+found. Joseph was accused of hiding the chest in a cottage near Marsh Gate and denied all
+knowledge of it[^brancaster-accusations].
 
 He was not the only one. Hannah Pike, laying out bodies in the church, tried to steal a gold watch
-and charged a widower £3 for the clothes stripped off his wife's corpse[^brancaster-annals].
+and charged the widower £3 for the clothes stripped off his wife's corpse. The coastguard
+commander's confidential report to Lord Melbourne called Joseph's part a disgraceful occurrence by
+*"a person in a respectable situation in life (a representative of the Lord of the Manor)… from a
+mistaken idea of his authority"*[^mchardy-melbourne].
 
-He was tried at the **Norwich assizes and acquitted**[^brancaster-verdict]. An acquittal is a
-finding about the evidence, not about the man, and nothing here should be read as the court
-settling the question.
+He gave evidence against the formal advice of the magistrates and without a lawyer. At the end of
+the inquiry he was charged with "feloniously taking" property and committed for trial at the
+assizes. The magistrates ordered him to find bail, and a contemporary report has him taken to
+Norwich Gaol by post-chaise in the constable's custody[^spectator-1833][^brancaster-accusations].
 
-His defence, though, is the genuinely interesting thing. The Lord of the Manor held **rights of
-wreck**, and there was no statutory Receiver of Wreck until the 1840s. Before that the job fell to
-lords of the manor, Customs officers, or whoever the parish could find who was literate and
-solvent[^statute-westminster-1275]. That is why a grocer from Norwich was standing on that beach
-at all. The coastguard commander's confidential report to Lord Melbourne calls it a disgraceful
-occurrence by *"a person in a respectable situation in life… from a mistaken idea of his
-authority."*[^mchardy-melbourne]
+The family know him as **Cutfinger**, for the charge that he cut the fingers from drowned women to
+take their rings. A newspaper cutting headed "Cutfinger" was kept in the family's papers into the
+twentieth century[^jennifer-correspondence-2026].
 
-He kept the shop for **thirty-eight years** after the trial[^sr-letter]. He had married
-[[mary-law-simms|Mary Law Simms]] at St Augustine's, Norwich, in 1821 or 1822, and he was already
-sealing his letters with a crested gold seal before the wreck ever happened[^sr-letter].
+## The trial
+
+The grand jury threw out the charges over Susanna Roche's property and sent the charge over Mrs
+Pyne's to trial[^brancaster-verdict]. He was tried at the **Norfolk Lent Assizes in Norwich on
+Wednesday 26 March 1834, before Mr Baron Vaughan**, and defended by **Sir James Scarlett**, MP for
+Norwich, whom the series calls the most successful advocate in England[^norfolk-annals][^brancaster-verdict].
+
+Scarlett denied that any adjournment had been agreed, so the trial began with no prosecuting
+counsel in court. A Mr Gunning was handed the brief on the spot and refused an hour to read it.
+Scarlett broke Charles Large under cross-examination ("I can't recollect") and went through the
+other Brancaster witnesses, John Large, James Claxton, John Carman, S. Sharpe and William Mingay.
+The curate, the Rev. Holloway, gave evidence. So did George Ruthven, a Bow Street officer, who had
+searched Brancaster Hall and found several hundred pounds in gold. Scarlett got him to agree that
+his warrant named goods, not money, and that he had been told the gold was a present to the Reeve
+children[^brancaster-verdict]. The judge stopped the case: the evidence had failed utterly, and
+there was no reason Mr Reeve should not be restored to society *"without the slightest stain upon
+him."* The jury returned **not guilty**, to applause[^brancaster-judge][^norfolk-annals].
+
+An acquittal is a finding about the evidence and no more. Four months later the ship's steward, Robert Allen, the cook,
+James Ward, and Oakes, the farmer left in charge of the wreck, were tried for plundering Mrs
+Pyne's possessions, and they were acquitted too[^brancaster-judge][^norfolk-annals]. The cash and
+jewels were never accounted for.
+
+The law explains why he was on the ship at all. The Lord of the Manor held **rights of wreck**,
+and there was no statutory Receiver of Wreck until the 1840s. Before that the job fell to lords of
+the manor, Customs officers, or whoever the parish could find who was literate and
+solvent[^statute-westminster-1275]. See [[rights-of-wreck|rights of wreck]].
+
+## Family
+
+He married [[mary-law-simms|Mary Law Simms]] at St Augustine's, Norwich, in 1821 or 1822, and he
+was already sealing his letters with a crested gold seal before the wreck[^sr-letter].
+Their children included [[simms-reeve|Simms Reeve]], who inherited the Hall, and
+[[edmund-reeve-doctor|Edmund]], the doctor through whom this line runs. Joseph, Mary, Law Simms and
+Ann Raven share a tomb in Brancaster churchyard, according to the family[^jennifer-correspondence-2026].
+
+He was baptised at **Halesworth**, in Suffolk, on **2 June 1783**, the son of Stephen and Mary
+Reeve[^parish-registers-freereg]. In 1847 he and Mary sold the freehold in St Augustine's, Norwich,
+that had come to him from his uncle the Sheriff[^tna-discovery-reeve]. He died at Brancaster on **14 March 1862**. His will was proved at Norwich that July by Mary, his
+widow, their son Edmund, then a surgeon at Swaffham, and a London friend, William Claxton; the
+estate was sworn at under £8,000[^probate-calendar].
+
+---
+
+**Open.** Whether he made bail or spent the winter of 1833–34 in Norwich Castle is unsettled: the
+1833 report has him taken to the gaol pending bail, one *Annals* instalment says he was committed
+on heavy bail and the next says he was remanded in custody. The Norfolk Chronicle and Norwich
+Mercury reports of the March 1834 assizes, and the Docking depositions if they survive in the Home
+Office papers at the National Archives (the inquiry was ordered by Lord Melbourne), would settle it and
+would give the original wording of the evidence that the 1980s series paraphrases. The "Cutfinger"
+cutting has not been found.

@@ -1,6 +1,8 @@
 ---
-title: "Obituary of Peter Henry Reeve (1931–2019), from the archive of St Andrew's, his prep school"
-short: "A school-archive obituary giving his birth, his death, and the whole shape of the life in between."
+title: Obituary of Peter Henry Reeve (1931–2019), from the archive of St
+  Andrew's, his prep school
+short: A school-archive obituary giving his birth, his death and the course
+  of his life in between.
 kind: published
 date: "2019"
 scan: /sources/peter-reeve-obituary.docx
@@ -13,7 +15,7 @@ he left for Canford, in the school's usual style, and the piece is written from 
 side: his teams, his shooting, his rise to Head of Nomads, and the recollections of the wartime
 evacuation to Thurlestone and Chaddleworth that he later gave the archive in old age.
 
-What it establishes, and it is more than the rest of this record put together managed for him:
+It establishes more about him than the rest of this record put together:
 
 - Born **1 September 1931** in Greenwich; the family at Blackheath, his father working as a
   barrister in the city.
@@ -26,6 +28,6 @@ What it establishes, and it is more than the rest of this record put together ma
 - Died **14 January 2019**, in the Norfolk and Norwich hospital.
 
 A school obituary is a remembered account, written from the family's information and the
-school's own records. It is not a civil register, but the registers are bearing it out: the
+school's own records. The civil registers are bearing it out: the
 GRO indexes independently confirm the marriage[^gro-marriage-1972] and the
 birth[^gro-birth-1931].

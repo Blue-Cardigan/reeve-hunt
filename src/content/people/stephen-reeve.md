@@ -1,28 +1,40 @@
 ---
 name: Stephen Reeve
-qualifier: "Gentleman Reeve"
+qualifier: Gentleman Reeve
 shortName: Stephen Reeve
 dates: d. 1794
 died: 1794
-trade: Possibly a hosier
+trade: Hosier
 place: Walpole, near Halesworth, Suffolk
 kinship: spine
 generation: 6
-summary: A spendthrift whose two marriages split the family's story in half
+spouses: []
+father: edmund-reeve-castell
+mother: elizabeth-castell
+placement: verified
 widget: two-marriages
+summary: A spendthrift whose two marriages split the family's story in half
 birthOrder: 1
 ---
 
 The family called him **"Gentleman Reeve"**, and also a spendthrift[^sr-letter].
 
-He was possibly a hosier. He died in **1794** and was buried at the **east end of Walpole
+He was a **hosier**, of Halesworth and Norwich. He made his will on 8 February 1794, and a deed of
+1792 calls him *gent*[^tna-discovery-reeve]. He died in **1794** and was buried at the **east end of Walpole
 churchyard**, near Halesworth in Suffolk[^sr-letter]. He married twice, and the two marriages send
-the family's story in completely different directions.
+the family's story in different directions.
+
+His parents, on Jennifer Reeve's research, were [[edmund-reeve-castell|Edmund Reeve]] and
+[[elizabeth-castell|Elizabeth Castell]], married in Norwich in 1736, which makes him
+half Walloon by descent[^jennifer-correspondence-2026]. Jennifer has him as a Norwich hosier, and his will
+confirms it[^tna-discovery-reeve].
 
 His elder brother was **[[edmund-reeve-sheriff|Edmund Reeve, Sheriff of Norwich in 1796]]**, who
 held the family's Norwich property and the oldest of its seals[^sr-letter].
 
-His first wife was **[[mary-davie|Mary Davie of Southwold]]**, described in the family's letter as
+He married first **[[mary-davie|Mary Davie]]**, at Debenham in Suffolk on 1 January 1765, and
+secondly, as a widower of Norwich, **[[mary-newman|Mary Newman]]**, at Halesworth on 2 December
+1771[^parish-registers-freereg]. Mary Davie is described in the family's letter as
 *"a relative and cousin of Captain Marryat R.N. the novelist"*[^sr-letter]. Their son was
 **[[john-reeve-surgeon|John Reeve, a surgeon]]**. His second wife was **[[mary-newman|Mary Newman]]**, daughter of a
 Norwich apothecary and surgeon, and their son was [[joseph-newman-reeve|Joseph Newman Reeve]], the
@@ -51,6 +63,6 @@ A miniature of him survived into the twentieth century: *"My cousin, Mr. Frederi
 Yarmouth, gave me a miniature of my grandfather in a gold locket which you may see."*[^sr-letter]
 Its whereabouts are unknown.
 
-**A date problem, unresolved.** Stephen died in 1794 and Joseph was born in 1798. One of the two
-dates is wrong, or a generation has been dropped from the account. Nothing here should be read as
-settling the descent until it is sorted out[^sr-letter].
+Joseph was baptised at Halesworth on 2 June 1783, two years after a daughter,
+Mary[^parish-registers-freereg]. Stephen's widow died at Halesworth on 2 April 1824, aged
+73[^gentlemans-magazine-1824].
