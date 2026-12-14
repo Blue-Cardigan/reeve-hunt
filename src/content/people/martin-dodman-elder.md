@@ -16,6 +16,10 @@ He and his wife **Elizabeth** had their son [[martin-dodman|Martin]] baptised at
 near King's Lynn, on 2 October 1785[^dodman-records]. That son became the merchant and farmer of
 300 acres at [[titchwell|Titchwell]].
 
+![His son's baptism in the bishop's transcript, the copy of the Grimston register sent each year to the bishop, "from Easter 1785 to Easter 1786". The page is water damaged[^dodman-records]](/sources/dodman/baptism-1785-transcript.jpg)
+
+> Octobr 2. Martin Son of Martin & Elizabeth Dodman.
+
 The family long remembered the Dodmans as Thornham people. Jennifer Reeve has since found that
 the younger Martin was born at Grimston and moved to Thornham only as a grown man, by way of
 Ringstead[^jennifer-correspondence-2026][^dodman-records]. The family think the free trade on that

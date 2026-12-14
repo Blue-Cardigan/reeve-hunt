@@ -19,6 +19,10 @@ of 15 Bayswater Terrace**[^family-research]. Jennifer's research makes him a **M
 left north-eastern Prussia, now part of Poland, during a crackdown on nonconformists. His second
 name is where the family's [[adolphus-reeve|Adolphus]] got his[^jennifer-correspondence-2026].
 
+![Her baptism at Thornham, 23 July 1820, no. 170 in the register[^dodman-records]](/sources/dodman/bap-ann.jpg)
+
+> When baptised: July 23. Child's name: Ann, born 11 July. Parents: Martin & Sarah late Wilson Dodman. Abode: do [Thornham]. Father's trade: Farmer. By H. C. Hare, Curate.
+
 She raised her sister [[sarah-dodman|Sarah]]'s daughter **[[josephine-mceneny|Josephine]]**, and
 at the 1889 wedding she did everything a mother would have done: the trousseau, the house linen, a
 pearl necklace, twelve apostle spoons[^norfolk-news-1889]. Sarah herself was not at the wedding.

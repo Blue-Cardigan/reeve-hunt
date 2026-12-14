@@ -4,6 +4,7 @@ import cloudflare from '@astrojs/cloudflare';
 import { unified } from '@astrojs/markdown-remark';
 import remarkWiki from './plugins/remark-wiki.mjs';
 import remarkCite from './plugins/remark-cite.mjs';
+import remarkRecord from './plugins/remark-record.mjs';
 import { buildFsIndex, fsSourceSlugs } from './plugins/fs-index.mjs';
 
 /**
@@ -31,6 +32,7 @@ export default defineConfig({
       gfm: true,
       smartypants: true,
       remarkPlugins: [
+        remarkRecord,
         [remarkWiki, { index: buildFsIndex('src/content') }],
         [remarkCite, { known: fsSourceSlugs('src/content/sources') }],
       ],

@@ -1,6 +1,7 @@
 import { unified } from '@astrojs/markdown-remark';
 import remarkWiki from '../../plugins/remark-wiki.mjs';
 import remarkCite from '../../plugins/remark-cite.mjs';
+import remarkRecord from '../../plugins/remark-record.mjs';
 import { validateFrontmatter, type CollectionName } from './schemas';
 import { getSlugIndex, getSourceSlugs } from './content';
 
@@ -34,6 +35,8 @@ export async function renderEntry(
     gfm: true,
     smartypants: true,
     remarkPlugins: [
+      // Before remark-cite, so citation markers in a record's caption become citations.
+      remarkRecord,
       [remarkWiki, { index }],
       [remarkCite, { known }],
     ],
