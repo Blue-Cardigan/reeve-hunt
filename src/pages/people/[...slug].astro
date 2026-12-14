@@ -7,6 +7,8 @@ import { notFound } from '../../lib/http';
 import Base from '../../layouts/Base.astro';
 import SourceList from '../../components/SourceList.astro';
 import Widget from '../../components/Widget.astro';
+import WealthPanel from '../../components/WealthPanel.astro';
+import { WEALTH } from '../../data/wealth';
 
 const db = DB;
 
@@ -19,7 +21,10 @@ const { html, citedSources } = await renderEntry(db, 'people', slug, {
   frontmatter: person.data,
   body: person.body,
 });
-const cited: string[] = citedSources ?? [];
+const proseCited: string[] = citedSources ?? [];
+/** Sources cited only in the wealth panel join the end of the list, after the prose's own. */
+const wealthCited = (WEALTH[slug]?.holdings ?? []).flatMap((h) => h.sources ?? []);
+const cited = [...new Set([...proseCited, ...wealthCited])];
 
 const all = await getAll(db, 'people');
 const byId = new Map(all.map((p) => [p.slug, p]));
@@ -122,6 +127,8 @@ const relations: Array<[string, ContentRow[]]> = [
     {person.data.widget && <Widget name={person.data.widget} />}
 
     <div class="prose" set:html={html} />
+
+    <WealthPanel slug={slug} cited={cited} />
 
     <SourceList slugs={cited} />
 

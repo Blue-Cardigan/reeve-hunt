@@ -41,11 +41,22 @@ Reeve.
 Conservative party from 1911[^norwich-mercury-1911]. His uncle [[simms-reeve|Simms Reeve]] took
 the other route: the Bar, the recordership of Great Yarmouth from 1872, the manor of Brancaster,
 and High Sheriff of Norfolk in 1898.
-- Inheritance on inheritance: [[josephine-mceneny|Josephine]] left **£20,294** in 1923, about **£1.1M**, to
+- Inheritance on inheritance: [[josephine-mceneny|Josephine]] left **£20,294** in 1923, about **£1.6M**, to
 Edmund[^probate-calendar][^family-research]; [[adolphus-reeve|Adolphus]] left **£21,248 3s 2d** in 1942, about £1.4M on the family's
 conversion, with his wife [[mary-durell-barnes|Mary Durell Barnes]] as
 executor[^probate-1942-ae-reeve][^family-research]. Mary had inherited substantially from her own
 family as well[^family-research].
+
+## Who married whom
+
+On money, the Dodman side was always the stronger. When Edmund married Josephine in 1889 his own
+father, the Reepham surgeon, was worth about £4,600 at his death three years later. Josephine was
+the ward of a banker's widow worth more than £50,000, and her grandfather
+[[martin-dodman|Martin Dodman]] had left something like £25,000 to £40,000 in 1854, much the same
+as the Reeves at the Hall[^probate-calendar][^dodman-records]. The visible Reeve wealth was the
+other branch's: [[simms-reeve|Simms Reeve]] left £56,311, and the 4,400-acre Brancaster estate,
+held in trust, came on top of that and is missing from the probate figure. The figures for each
+person, with the reasoning, are in their *What they were worth* sections.
 
 ## Where it went
 

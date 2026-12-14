@@ -86,8 +86,11 @@ lord's claim to goods washed up on the shore, which is how the family came to be
 By 1805 he was described as **"Law Simms of Brancaster, gentleman"**, and he was lending money on a
 large scale. In April that year George, Marquis Townshend, and the Earl of Leicester mortgaged
 estates to him to secure **£2,000**[^eton-ecr-53-054]. That is forty years of an excise officer's
-salary. Where the money came from is not recorded. An inheritance, a profitable marriage, prize
-money or something worse would each explain it, and nothing yet decides between them.
+salary, and it was not all he had. Nobody careful lent everything on a single mortgage, and he had
+already bought the Hall and the manor a dozen years before. His whole fortune in 1805 was more
+likely £5,000 to £20,000; the reckoning is under *What they were worth*, below. Where the money came
+from is not recorded. An inheritance, a profitable marriage, prize money or something worse would
+each explain it, and nothing yet decides between them.
 
 ## Family
 

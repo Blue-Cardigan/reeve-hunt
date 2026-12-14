@@ -6,21 +6,25 @@
  * against the largest, so the collapse is visible rather than asserted — and the final row
  * has no bar at all, which is the point.
  *
- * Each row is a probate-calendar value (see the probate-calendar source) with the family's
- * conversion to present-day money, which the recorded values bear out.
+ * Each row is a probate-calendar value (see the probate-calendar source), converted to
+ * today's prices from the figures in src/data/wealth.ts, so the widget and the people pages
+ * cannot disagree.
  */
+import { today } from '../../data/wealth';
+
+const toM = (amount: number, year: number) => Math.round(today(amount, year) / 100_000) / 10;
 const ROWS = [
-  { who: 'Mrs Focking', note: '£71,584 in 1907; Edmund and two Dodmans among the executors', m: 11 },
-  { who: 'Josephine', note: '£20,294 in 1923, to her husband Edmund', m: 1.1 },
-  { who: 'Adolphus', note: '£21,248 in 1942, to his wife Mary, who had money of her own', m: 1.4 },
+  { who: 'Mrs Focking', note: '£71,584 in 1907; Edmund and two Dodmans among the executors', m: toM(71584, 1907) },
+  { who: 'Josephine', note: '£20,294 in 1923, to her husband Edmund', m: toM(20294, 1923) },
+  { who: 'Adolphus', note: '£21,248 in 1941, to his wife Mary, who had money of her own', m: toM(21248, 1941) },
 ];
-const MAX = 11;
+const MAX = Math.max(...ROWS.map((r) => r.m));
 ---
 
 <div class="widget" data-widget="money">
   <div class="widget-head">
     <h2>Money in, money out</h2>
-    <span class="widget-sub">present-day equivalents</span>
+    <span class="widget-sub">in today’s prices</span>
   </div>
   <div class="widget-body">
     <div style="display:grid;gap:.7rem">
@@ -57,7 +61,7 @@ const MAX = 11;
   </div>
   <div class="widget-foot">
     All three figures are in the probate calendar: £71,584 in 1907, £20,294 in 1923 and £21,248 in
-    1942. The present-day equivalents are the family's own conversions, and the recorded values
-    bear them out.
+    1942. They are converted to today’s money by the UK consumer price index; see each person’s
+    “What they were worth” section for the reasoning.
   </div>
 </div>

@@ -22,6 +22,18 @@ biography, dates or photos, on the site or in anything derived from it.
 obituary. GRO/FreeBMD index entries (`freebmd-index`). Scans are served from `public/sources/`; modern replicas of the 1912 letter, the Phillips series and the Holmes
 extracts are in `reference/replicas/`; the December 2026 record research, with URLs, is in `reference/transcripts/`.
 
+## Wealth estimates (December 2026; data in `src/data/wealth.ts`, shown on people pages)
+
+Conversions are by UK CPI (officialdata.org); against earnings 19th-c. sums are 5–15× larger. Probate values pre-1898
+are personal estate only (no land); from 1898 unsettled land is included but settled land is not [FamilySearch wiki].
+Law Simms 1805: £2,000 loan is one holding, not the fortune; total est. £5k–£20k (Hall and manor £2k–£12k, other
+loans £1k–£6k) [E]. Martin Dodman 1854: £9,000 cash legacies + Titchwell 300 acres (£8k–£12k) + Staithe maltings etc.
+(£4k–£9k) + stock (£4k–£9k): total est. £25k–£40k [E]. Simms Reeve 1919: £56,311 excludes the settled Brancaster
+estate, c.4,400 acres, est. £60k–£100k in 1922 (£15–£25/acre farmland; marsh far less; 1918–21 estate sales averaged
+c.£27/acre [Beckett & Turner 2007]); total est. £115k–£160k [E]. Wealth match: Edmund the solicitor's father left
+£4,581 (1892); Josephine was ward and heir of Ann Focking (£52,250 from Henry 1883; £71,584 in 1907). The Dodman side
+was much the richer.
+
 ## Records found December 2026 (probate calendar, parish registers, archive catalogues)
 
 Probate calendar [V, `probate-calendar`]: Joseph Newman Reeve d. 14 Mar 1862, under £8,000. Mary (Simms) Reeve d. 29 Feb
@@ -31,7 +43,7 @@ aged c.65, exors nephew John and niece Helen (Ann and Sarah's brother, bapt. Tho
 (20th or 29th; calendar read both ways), £4,581, exors Edmund (solicitor; earliest dated record of him as such) and
 Frances Ellen Reeve. Ann Focking d. 6 May 1907, 74 Thorpe Road, Norwich, aged 88 by the index (86 by her 1820 baptism [V `dodman-records`]), £71,584 (bears out the family's ~£11M).
 Simms Reeve d. 29 Oct 1919, £56,311, exors Edmund, Norman James Adams (engineer) and Maj. J. H. T. Priestman.
-Josephine d. 25 Nov 1923, £20,294 (bears out ~£1.1M). Edmund d. 16 Mar 1944, Sutton Lodge, Ipswich Rd, £29,773. Muriel
+Josephine d. 25 Nov 1923, £20,294 (~£1.6M by CPI; family said ~£1.1M). Edmund d. 16 Mar 1944, Sutton Lodge, Ipswich Rd, £29,773. Muriel
 Madeline d. 30 Mar 1966, Norwich, aged 70, £22,251. Mary Durell Reeve d. 26 Jun 1974, 49 Heanor Rd, Ilkeston, £4,787.
 Index [V]: Audrey Goris d. 1929 aged 9 (Sevenoaks). Louis Henri Goris b. 25 Sep 1893, d. 1969 (Kingsclere). Rachel b.
 24 Feb 1929; maiden name Reid confirmed by a son's birth entry; marriage not in E&W index. Alfred Dodman (1832–1908 per the article; baptism gives b. Thornham 14 Sep 1833 [V `dodman-records`]),
