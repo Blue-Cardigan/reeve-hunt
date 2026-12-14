@@ -17,10 +17,10 @@ time has no column for cause of death, and none is transcribed.
 | 253 | 9 Apr 1833 | Ann Green | 39 | Thornham |
 | 254 | 14 Apr 1833 | John Delph | 1 | Thornham |
 | 255 | 16 Apr 1833 | Susan Johnson | infant | Thornham |
-| 256 | 28 Apr 1833 | Henry Meys (read as Mayes from the image) | infant | Thornham |
+| 256 | 28 Apr 1833 | Henry Mayes (FreeREG: Meys) | infant | Thornham |
 | 257 | 13 May 1833 | **Alfred Dodman** | 5 | Thornham |
 | 258 | 22 May 1833 | William Springall | 56 | Thornham |
-| 259 | 22 May 1833 | **Abraham Dodman** | 3 | Thornham |
+| 259 | 28 May 1833 (FreeREG: 22 May) | **Abraham Dodman** | 3 | Thornham |
 | 260 | 28 May 1833 | **Harriot Dodman** | 2 | Thornham |
 | 261 | 2 Aug 1833 | Sarah Yaxley | 66 | Thornham |
 | 262 | 3 Aug 1833 | Mathew Dix | 7 | Thornham |
@@ -65,11 +65,10 @@ Entry 283 is out of date order in the transcript. The September entries that fol
 passengers of the *Earl of Wemyss*. Searches of Titchwell under the twenty commonest forenames
 found no burials there between January and June 1833.
 
-## A discrepancy
+## Abraham's burial date
 
-FreeREG gives Abraham Dodman's burial as 22 May, entered with William Springall's, and Harriot's
-alone on 28 May. The reading of the register images in [[martin-dodman|Martin Dodman]]'s
-records reads Abraham's entry as "May 28th" and Harriot's as "May 28", the second with a query
-mark. FreeREG's entry numbers (258 Springall and 259 Abraham, both 22 May; 260 Harriot, 28 May)
-are consistent with its date. One of the two readings has mistaken a 2 for an 8, or the reverse;
-another look at the image of entries 258 to 260 should settle it.
+FreeREG gives Abraham Dodman's burial as 22 May 1833, the date of the entry above his. The image
+of the register page[^dodman-records] settles it: William Springall's entry reads "May 22d" and
+Abraham's "May 28th", with the suffix *th*, which a 22 would not take. Abraham was buried on 28
+May with his sister Harriot, whose entry beneath reads "May 28", faint but legible. The FreeREG
+transcript has copied the date from the line above.

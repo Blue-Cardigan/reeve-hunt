@@ -38,7 +38,7 @@ he owned a coal warehouse by Thornham harbour and a house, two maltings, granari
 cottages at Brancaster Staithe, and he leased a farm of about 350 acres at Thornham[^dodman-records].
 
 In the spring of 1833 three of his children died within a fortnight: **Alfred**, aged five,
-buried on 13 May, **Abraham**, three, and **Harriet**, two, buried by 28
+buried on 13 May, and **Abraham**, three, and **Harriet**, two, buried together on 28
 May[^dodman-records][^freereg-thornham-1833].
 Sarah had one more son that September, also named **Alfred**. She was buried at Thornham on 26
 October 1833, aged 42, the day he was baptised[^freereg-thornham-1833][^dodman-records].
@@ -50,7 +50,7 @@ The register gives no cause of death; civil registration, which recorded one, di
 buried about thirteen people a year in the 1830s. In the nine months from April 1833 it buried
 twenty-one, and fifteen of the twenty who can be identified were children of seven or under. They
 died in two waves. The first, in April and May, took three babies of other families (John Delph,
-aged one, and two infants) and then the three Dodmans, nine and six days apart; only two adults
+aged one, and two infants) and then the three Dodmans, a fortnight apart; only two adults
 were buried that spring. The second, from August to November, took two children each from the
 Dix, Steed, Walker and Edwards families[^freereg-thornham-1833]. Brancaster, beyond Titchwell to
 the east, had the same spring sickness a few weeks earlier: between 18 March and 30 May it buried
@@ -65,8 +65,9 @@ therefore the one disease known to have been in the district then.
 
 It does not fit the burials well, though. That influenza killed mainly adults and was seen to
 strike a household all at once. At Thornham the dead were almost all small children, and the three
-Dodmans died one after another, which is how an infection with an incubation of a week or more
-passes through a nursery. Brancaster's children had begun dying in mid-March, before any report of
+Dodmans did not fall ill together: Alfred was buried first and his two younger siblings a
+fortnight after him, which is how an infection with an incubation of a week or two passes
+through a nursery. Brancaster's children had begun dying in mid-March, before any report of
 influenza in Norfolk. The ages fit measles best. In London in 1845, more than nine in ten measles deaths
 were of children under five, against about two in three for scarlet fever and smallpox. Measles
 killed mostly through the pneumonia that followed it, and its epidemics raised the deaths of the
@@ -166,8 +167,7 @@ policing for the Excise.
 
 **Open.** The rest of the will (its date, the residue, the grant of probate) is on the next folio
 of PROB 11/2192. The baptisms of the daughters Sarah and Harriet are not yet in hand, and Sarah
-Wilson's burial is known only from the FreeREG transcript, not the image. The transcript
-dates Abraham's burial 22 May, the image reading 28 May. The 11 May 1833 *Norwich Mercury*
+Wilson's burial is known only from the FreeREG transcript, not the image. The 11 May 1833 *Norwich Mercury*
 report needs reading on the scan rather than the OCR, and the May death columns of the Norwich
 papers have not yet been read page by page. The cause may also be in a doctor's or overseer's
 accounts for the parish at the Norfolk Record Office.
