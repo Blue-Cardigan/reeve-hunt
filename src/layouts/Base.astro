@@ -1,12 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
 import '../styles/global.css';
 
 interface Props {
   title: string;
   description?: string;
+  tips?: Record<string, { t: string; s: string; k: string; c: boolean }>;
 }
-const { title, description } = Astro.props;
+const { title, description, tips = {} } = Astro.props;
 
 /**
  * Every source's tooltip text is inlined once per page as JSON. It is a few kilobytes for
@@ -14,18 +14,6 @@ const { title, description } = Astro.props;
  * on a phone with one bar in a Norfolk village — which is a real requirement here, not a
  * hypothetical one.
  */
-const sources = await getCollection('sources');
-const tips = Object.fromEntries(
-  sources.map((s) => [
-    s.id,
-    {
-      t: s.data.title,
-      s: s.data.short,
-      k: s.data.kind,
-      c: s.data.checked,
-    },
-  ])
-);
 ---
 
 <!doctype html>
@@ -50,6 +38,8 @@ const tips = Object.fromEntries(
           <a href="/things">Things &amp; places</a>
           <a href="/sources">Sources</a>
           <a href="/about">About</a>
+          {Astro.locals.user && <a href="/drafts">Drafts</a>}
+          {Astro.locals.user?.isAdmin && <a href="/admin">Accounts</a>}
         </nav>
       </div>
     </header>
@@ -65,6 +55,14 @@ const tips = Object.fromEntries(
           <em>verified</em>, <em>reported</em> or <em>unproved</em>; see{' '}
           <a href="/about">how this record works</a>.
         </p>
+        {
+          Astro.locals.user && (
+            <form method="post" action="/logout" class="app-signout">
+              <span>{Astro.locals.user.email}</span>
+              <button type="submit">Sign out</button>
+            </form>
+          )
+        }
       </div>
     </footer>
 
@@ -134,7 +132,7 @@ const tips = Object.fromEntries(
 
         tip.innerHTML =
           `<span class="tip-title"></span><span class="tip-short"></span>` +
-          `<span class="tip-meta"><span class="tip-prov"></span> — ` +
+          `<span class="tip-meta"><span class="tip-prov"></span> · ` +
           `<span class="tip-go">tap again to open</span></span>`;
         tip.querySelector('.tip-title')!.textContent = d.t;
         tip.querySelector('.tip-short')!.textContent = d.s;

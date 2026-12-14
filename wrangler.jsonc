@@ -2,22 +2,37 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "reeve-family-tree",
   "compatibility_date": "2026-08-03",
+  "compatibility_flags": ["nodejs_compat"],
 
-  // No `main`. This is a static Astro build with no server routes, so the Worker runtime is
-  // only serving assets — Cloudflare handles that without a script entrypoint.
+  // The site stopped being static-assets-only when editing moved into the browser: public
+  // pages now render from D1 at request time, so the Worker has a real entrypoint (the
+  // @astrojs/cloudflare adapter's unified server entry). Prerendered pages (about, 404) and
+  // everything under public/ are still served as static assets.
+  "main": "@astrojs/cloudflare/entrypoints/server",
   "assets": {
     "directory": "./dist",
-    // Astro emits a real 404.html; let Cloudflare serve it rather than rewriting unknown
-    // paths to index.html, which would make every typo look like the homepage.
-    "not_found_handling": "404-page"
+    "binding": "ASSETS"
+    // not_found_handling is gone: with a Worker entrypoint, unmatched paths fall through to
+    // Astro, which serves the prerendered 404 route (src/lib/http.ts sets the 404 status).
   },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "reeve-family-tree",
+      // NOTE: local D1 state under .wrangler/state is keyed by this id — changing it means
+      // re-running db:migrate:local + content:seed:local against a fresh local database.
+      "database_id": "42a13754-318a-4f6c-b9a3-6bbfd7d58033",
+      "migrations_dir": "migrations"
+    }
+  ],
 
   "observability": { "enabled": true, "head_sampling_rate": 1 },
 
-  // Pinned deliberately. There are two Cloudflare logins in play for this project — the
-  // reevehunt.com zone and the old `reeve-hunt` Worker live under jethro.reeve@gmail.com,
-  // NOT under jethro@primeradiant.studio. Naming the account means a deploy from the wrong
-  // login fails loudly instead of quietly publishing to the wrong place.
+  // Pinned deliberately. This is jethro.reeve@gmail.com's account — the one that holds the
+  // reevehunt.com zone, this Worker, its D1 database, and the old `reeve-hunt` Worker.
+  // Deploy while logged in as jethro.reeve@gmail.com; naming the account means a deploy
+  // from any other login fails loudly instead of quietly publishing to the wrong place.
   "account_id": "fbe85970caea62956a822b84d9dd865a",
 
   // ---- the address ---------------------------------------------------------------------

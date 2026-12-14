@@ -633,3 +633,374 @@
     transform: translateX(-50%);
   }
 }
+
+@layer components {
+  /* ---- Editing apparatus --------------------------------------------
+   *
+   * Everything behind the sign-in: forms, the drafts desk, the editor. Same materials as
+   * the public record — paper, rules, the seal — in the utilitarian register of --font-ui.
+   */
+
+  .app-lede {
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+    max-width: var(--measure);
+  }
+  .app-hint {
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    font-weight: 400;
+    color: var(--ink-faint);
+  }
+  .app-error,
+  .field-error {
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    color: var(--seal);
+    border-left: 3px solid var(--seal);
+    background: var(--seal-tint);
+    padding: 0.6rem 0.9rem;
+    border-radius: 0 4px 4px 0;
+  }
+  .field-error {
+    margin: -0.6rem 0 0.9rem;
+    padding-block: 0.35rem;
+  }
+
+  .app-form,
+  .editor-fields {
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+  }
+  .app-form label,
+  .editor-fields > label {
+    display: block;
+    margin-bottom: 0.9rem;
+    color: var(--ink-soft);
+  }
+  .app-form input,
+  .editor-fields input:not([type='checkbox']),
+  .editor-fields select,
+  .editor-slugrow input,
+  .editor-picker input {
+    display: block;
+    width: 100%;
+    max-width: 28rem;
+    margin-top: 0.25rem;
+    padding: 0.45rem 0.6rem;
+    font: inherit;
+    color: var(--ink);
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+  }
+  .app-form input:focus-visible,
+  .editor-fields input:focus-visible,
+  .editor-fields select:focus-visible,
+  .editor-slugrow input:focus-visible {
+    outline: 2px solid var(--seal-soft);
+    outline-offset: 1px;
+  }
+  .app-form button,
+  .app-draftbar button,
+  .app-button,
+  .app-actions button,
+  .editor-toolbar button,
+  .editor-picker button,
+  .app-signout button {
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    color: var(--ink);
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.45rem 0.9rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .app-form button:hover,
+  .app-draftbar button:hover,
+  .app-button:hover,
+  .app-actions button:hover {
+    background: var(--seal-tint);
+    border-color: var(--seal-soft);
+  }
+  .app-draftbar button[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .app-danger {
+    color: var(--seal);
+  }
+
+  .app-auth {
+    max-width: 26rem;
+  }
+
+  .app-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    margin: 1.5rem 0;
+  }
+  .app-table th {
+    text-align: left;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.06em;
+    color: var(--ink-faint);
+    font-weight: 500;
+    border-bottom: 1px solid var(--rule);
+    padding: 0.4rem 0.6rem;
+  }
+  .app-table td {
+    border-bottom: 1px solid var(--rule);
+    padding: 0.55rem 0.6rem;
+    vertical-align: top;
+  }
+  .app-table .chip {
+    margin-left: 0.5rem;
+  }
+  .app-inactive td {
+    color: var(--ink-faint);
+  }
+  .app-actions form {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .app-once code {
+    display: inline-block;
+    font-size: var(--step-0);
+    background: var(--paper-raised);
+    border: 1px dashed var(--seal-soft);
+    border-radius: 4px;
+    padding: 0.2rem 0.6rem;
+    margin: 0.3rem 0;
+    user-select: all;
+  }
+
+  .app-toolrow {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+  }
+  .app-newlist {
+    font-family: var(--font-ui);
+    font-size: var(--step-0);
+    line-height: 2;
+  }
+  .app-status-promoted {
+    color: var(--accent-verified);
+  }
+  .app-status-discarded {
+    color: var(--ink-faint);
+  }
+  .app-status-stale {
+    color: var(--accent-unproved);
+  }
+
+  .app-editlink {
+    float: right;
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    color: var(--ink-faint);
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.2rem 0.6rem;
+  }
+  .app-editlink:hover {
+    color: var(--seal);
+    border-color: var(--seal-soft);
+  }
+  .app-signout {
+    margin-top: 0.8rem;
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    color: var(--ink-faint);
+  }
+
+  .draft-banner {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--seal-tint);
+    border-bottom: 1px solid var(--seal-soft);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    padding: 0.6rem 1rem;
+    margin: -1rem -1rem 1.5rem;
+  }
+  .draft-banner strong {
+    color: var(--seal);
+  }
+
+  .app-draftbar {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--rule);
+    margin-top: 2rem;
+    padding-top: 1.2rem;
+  }
+  .app-confirm {
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    color: var(--seal);
+  }
+
+  /* ---- The editor ---------------------------------------------------- */
+
+  .editor {
+    width: min(68rem, calc(100vw - 2rem));
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .editor-frontmatter {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--paper-raised);
+    padding: 0.8rem 1.1rem;
+    margin-bottom: 1.5rem;
+  }
+  .editor-frontmatter summary {
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .editor-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 0.4rem 1.4rem;
+    margin-top: 1rem;
+  }
+  .editor-fields fieldset.editor-checkset {
+    grid-column: 1 / -1;
+  }
+  .editor-row2 {
+    display: flex;
+    gap: 1rem;
+  }
+  .editor-checkset {
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    max-height: 11rem;
+    overflow-y: auto;
+    padding: 0.6rem 0.9rem;
+    columns: 3 12rem;
+  }
+  .editor-checkset legend {
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+    padding-inline: 0.3rem;
+  }
+  .editor-check {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+    margin-bottom: 0.2rem;
+  }
+  .editor-slugrow {
+    margin-bottom: 1.2rem;
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+  }
+
+  .editor-split {
+    display: grid;
+    gap: 1.5rem;
+  }
+  @media (min-width: 62rem) {
+    .editor-split {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+  .editor-toolbar {
+    display: flex;
+    gap: 0.35rem;
+    margin-bottom: 0.5rem;
+  }
+  .editor-toolbar button {
+    padding: 0.25rem 0.65rem;
+  }
+  #body-source {
+    width: 100%;
+    font: inherit;
+    font-size: var(--step-0);
+    color: var(--ink);
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.75rem;
+  }
+  .editor-preview {
+    border: 1px dashed var(--rule);
+    border-radius: 6px;
+    padding: 0 1.2rem 1rem;
+    background: var(--paper-sunk);
+    max-height: 42rem;
+    overflow-y: auto;
+  }
+  .app-previewissues {
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    color: var(--seal);
+    padding-left: 1.2rem;
+  }
+  .app-previewissues:empty {
+    display: none;
+  }
+
+  .editor-picker {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--paper-raised);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    padding: 1.2rem;
+    width: min(24rem, 90vw);
+  }
+  .editor-picker::backdrop {
+    background: rgb(0 0 0 / 0.35);
+  }
+  .editor-picker ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.8rem 0;
+    max-height: 16rem;
+    overflow-y: auto;
+  }
+  .editor-picker li button {
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: none;
+    padding: 0.35rem 0.4rem;
+  }
+  .editor-picker li button:hover {
+    background: var(--seal-tint);
+  }
+  .editor-picker li button small {
+    color: var(--ink-faint);
+    margin-left: 0.4rem;
+  }
+}
