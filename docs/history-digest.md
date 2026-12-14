@@ -109,9 +109,10 @@ Christopher (living).
 - **1833** Alfred (5), Abraham (3) and Harriet (2) Dodman buried at Thornham, 13, 22 (FreeREG; image reading 28) and 28
   May, after three other village infants in April [V burials; cause unrecorded]. Thornham buried 21 Apr–Dec 1833 against
   ~13 a year, 15 of 20 identified aged 7 or under, in two waves (Apr–May; Aug–Nov, four pairs of siblings); Brancaster
-  six children under 8, 18 Mar–30 May [V `freereg-thornham-1833`]. Cause: measles likeliest (ages, spring, serial
-  deaths), whooping cough possible, influenza of Apr–May 1833 coincides but killed mainly adults; cholera and smallpox
-  unlikely [U inference, `creighton-epidemics`, `norfolk-annals`]. Second Alfred b. 14 Sep; Sarah (Wilson) bur.
+  six children under 8, 18 Mar–30 May [V `freereg-thornham-1833`]. Cause unsettled: influenza reported "at Lynn and
+  the surrounding villages" 9 May 1833 and severe at Cley by 22 May [V-OCR `norfolk-newspapers-influenza-1833`], but
+  it killed mainly adults; burial pattern (ages, serial deaths, Brancaster from mid-March) points to measles or
+  whooping cough [U inference, `creighton-epidemics`]; cholera and smallpox unlikely [`norfolk-annals`]. Second Alfred b. 14 Sep; Sarah (Wilson) bur.
   Thornham 26 Oct 1833 aged 42, the day of his baptism [V FreeREG transcript]. **1834** Martin m. Eliza Hull at Thornham, 13 Nov [V]; at Titchwell by 1841 [V census].
 - **1835** Law Simms dies [R letter].
 - **1851** Martin Dodman farming 300 acres at Titchwell, 35 labourers [V census]. **1854** Martin buried at Titchwell,

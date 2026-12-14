@@ -57,16 +57,26 @@ the east, had the same spring sickness a few weeks earlier: between 18 March and
 six children, five of them under two, and no adults[^freereg-thornham-1833].
 
 The spring wave fell in the weeks of the great influenza of April and May 1833, which swept
-England and nearly doubled the burials in London for a month[^creighton-epidemics]. That influenza
-killed mainly adults, though, and was seen to strike a household all at once. At Thornham the dead
-were almost all small children, and the three Dodmans died one after another, which is how an
-infection with an incubation of a week or more passes through a nursery. The ages fit measles best.
-In London in 1845, more than nine in ten measles deaths were of children under five, against about
-two in three for scarlet fever and smallpox; measles killed mostly through the pneumonia that
-followed it, and its epidemics raised the deaths of the spring months[^creighton-epidemics].
-Whooping cough is the other candidate. Measles is the likeliest cause, but it is an inference
-from the pattern of burials, and no record found names the disease. Influenza, alone or opening the
-way to pneumonia, cannot be ruled out.
+England and nearly doubled the burials in London for a month[^creighton-epidemics]. It reached
+this corner of Norfolk at the same moment as the Dodman deaths. On 9 May the *Norwich Mercury*'s
+Lynn correspondent reported influenza prevalent at Lynn "and the surrounding villages", and by
+22 May it had "visited Clay in a very severe form"[^norfolk-newspapers-influenza-1833]. It is
+therefore the one disease known to have been in the district then.
+
+It does not fit the burials well, though. That influenza killed mainly adults and was seen to
+strike a household all at once. At Thornham the dead were almost all small children, and the three
+Dodmans died one after another, which is how an infection with an incubation of a week or more
+passes through a nursery. Brancaster's children had begun dying in mid-March, before any report of
+influenza in Norfolk. The ages fit measles best. In London in 1845, more than nine in ten measles deaths
+were of children under five, against about two in three for scarlet fever and smallpox. Measles
+killed mostly through the pneumonia that followed it, and its epidemics raised the deaths of the
+spring months[^creighton-epidemics]. Whooping cough is the other candidate. No newspaper report of
+measles or whooping cough on this coast has been found[^norfolk-newspapers-influenza-1833].
+
+The cause cannot yet be settled between these. The pattern of burials points to measles, or a
+similar disease of childhood, which may have run alongside the influenza or been made worse by it.
+The newspapers place influenza in the district that May, but not at Thornham, and not among
+children.
 
 Two other explanations can be set aside with more confidence. Asiatic cholera had reached Norwich
 and a few Norfolk villages in 1832 and was over by that November[^norfolk-annals]; it killed
@@ -153,7 +163,7 @@ policing for the Excise.
 **Open.** The rest of the will (its date, the residue, the grant of probate) is on the next folio
 of PROB 11/2192. The baptisms of the daughters Sarah and Harriet are not yet in hand, and Sarah
 Wilson's burial is known only from the FreeREG transcript, not the image. The transcript
-dates Abraham's burial 22 May, the image reading 28 May. The cause of the 1833 deaths would most
-likely be found in the *Norwich Mercury* or *Norfolk Chronicle* for May 1833, which may report
-sickness at Thornham, or in a doctor's or overseer's accounts for the parish at the Norfolk Record
-Office.
+dates Abraham's burial 22 May, the image reading 28 May. The 11 May 1833 *Norwich Mercury*
+report needs reading on the scan rather than the OCR, and the May death columns of the Norwich
+papers have not yet been read page by page. The cause may also be in a doctor's or overseer's
+accounts for the parish at the Norfolk Record Office.
