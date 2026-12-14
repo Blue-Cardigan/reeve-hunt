@@ -65,7 +65,7 @@ therefore the one disease known to have been in the district then.
 
 It does not fit the burials well, though. That influenza killed mainly adults and was seen to
 strike a household all at once. At Thornham the dead were almost all small children, and the three
-Dodmans did not fall ill together: Alfred was buried first and his two younger siblings a
+Dodmans did not die together: Alfred was buried first and his two younger siblings a
 fortnight after him, which is how an infection with an incubation of a week or two passes
 through a nursery. Brancaster's children had begun dying in mid-March, before any report of
 influenza in Norfolk. The ages fit measles best. In London in 1845, more than nine in ten measles deaths
