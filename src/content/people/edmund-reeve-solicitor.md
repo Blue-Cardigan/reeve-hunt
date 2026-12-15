@@ -72,7 +72,7 @@ firm of Mills and Reeve"*[^norwich-mercury-1911].
 
 Money passed through him in quantity. His wife's aunt **[[ann-focking|Mrs Focking]]** died
 leaving, on the family's own conversion, something like £11M in present-day terms, split between
-Edmund and two Dodman uncles; Josephine left him about £1.1M more[^family-research]. The probate calendar has Ann's estate at
+Edmund and two Dodman uncles; Josephine left him about £1.6M more[^family-research]. The probate calendar has Ann's estate at
 £71,584 in 1907, with Edmund one of her executors, and Josephine's at £20,294 in
 1923[^probate-calendar]. Josephine died at Old Catton in November 1923. In 1927, at Ipswich, he remarried, to **[[muriel-reeve|Muriel
 Rands]]**[^freebmd-index], and died on **16 March 1944**[^photo-captions][^adolphus-life-story], at Sutton Lodge on the

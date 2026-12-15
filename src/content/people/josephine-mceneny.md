@@ -56,8 +56,8 @@ her mother and her Dodman aunts[^jennifer-correspondence-2026]. Her mother, who 
 wedding, is in the glass.
 
 She died at Old Catton on **25 November 1923** and was buried at [[titchwell|Titchwell]] among the
-Dodmans[^adolphus-life-story]. She left **£20,294** to her husband, about £1.1M in present-day
-terms[^probate-calendar][^family-research].
+Dodmans[^adolphus-life-story]. She left **£20,294** to her husband, about £1.6M in today's prices; the family's own figure
+was £1.1M[^probate-calendar][^family-research].
 
 ### Her father, not her husband
 

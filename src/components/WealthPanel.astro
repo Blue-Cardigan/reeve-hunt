@@ -1,0 +1,187 @@
+---
+/**
+ * What this person was worth: recorded figures and our estimates, each in the money of the
+ * day and in today's prices, with the reasoning and sources beside it. Data in
+ * src/data/wealth.ts; renders nothing for a person with no entry.
+ */
+import {
+  WEALTH,
+  METHOD_SOURCES,
+  formatThen,
+  formatToday,
+  today,
+  type Holding,
+} from '../data/wealth';
+
+interface Props {
+  slug: string;
+  /** The page's citation order, so a source keeps the number it has in the prose. */
+  cited: string[];
+}
+const { slug, cited } = Astro.props;
+const entry = WEALTH[slug];
+const num = (s: string) => cited.indexOf(s) + 1;
+
+const thenLabel = (h: Holding) =>
+  h.high !== undefined
+    ? `${formatThen(h.low)}–${formatThen(h.high)}`
+    : `${h.under ? 'under ' : ''}${formatThen(h.low)}`;
+
+const todayLabel = (low: number, high: number | undefined, year: number, under = false) =>
+  high !== undefined
+    ? `${formatToday(today(low, year))}–${formatToday(today(high, year))}`
+    : `${under ? 'under ' : ''}${formatToday(today(low, year))}`;
+---
+
+{
+  entry && (
+    <section class="wealth" id="wealth">
+      <h2>What they were worth</h2>
+      <p class="wealth__verdict">{entry.verdict}</p>
+
+      {entry.total && (
+        <p class="wealth__total">
+          <span class="wealth__total-label">Estimated total, {entry.total.year}</span>
+          <span class="wealth__total-then">
+            {formatThen(entry.total.low)}–{formatThen(entry.total.high)}
+          </span>
+          <span class="wealth__total-today">
+            about {todayLabel(entry.total.low, entry.total.high, entry.total.year)} in today’s prices
+          </span>
+        </p>
+      )}
+
+      <table class="wealth__table">
+        <thead>
+          <tr>
+            <th scope="col">Holding</th>
+            <th scope="col">Then</th>
+            <th scope="col">Today’s prices</th>
+          </tr>
+        </thead>
+        <tbody>
+          {entry.holdings.map((h) => (
+            <tr>
+              <td>
+                <span class="wealth__what">{h.what}</span>
+                <span class={`chip ${h.kind === 'estimate' ? 'chip--reported' : ''}`}>
+                  {h.kind === 'estimate' ? 'our estimate' : 'recorded'} · {h.year}
+                </span>
+                <span class="wealth__basis">
+                  {h.basis}
+                  {h.sources?.map((s) => (
+                    <a
+                      class="cite"
+                      href={`/sources/${s}`}
+                      data-cite={s}
+                      aria-describedby="cite-tip"
+                      role="doc-noteref"
+                    >
+                      {num(s)}
+                    </a>
+                  ))}
+                  {h.links?.map((l) => (
+                    <> <a href={l.url} rel="noopener">{l.label}</a>.</>
+                  ))}
+                </span>
+              </td>
+              <td class="wealth__num">{thenLabel(h)}</td>
+              <td class="wealth__num">{todayLabel(h.low, h.high, h.year, h.under)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <p class="wealth__method">
+        “Today’s prices” is what the sum would buy now, by the UK consumer price index. Against
+        average earnings, nineteenth-century sums come out five to fifteen times larger, which is
+        nearer to how rich someone looked to their neighbours. Probate values before 1898 cover
+        personal property only, with no land; after 1898 they still leave out settled land.{' '}
+        {METHOD_SOURCES.map((l, i) => (
+          <>
+            {i > 0 && '; '}
+            <a href={l.url} rel="noopener">{l.label}</a>
+          </>
+        ))}
+        .
+      </p>
+    </section>
+  )
+}
+
+<style>
+  .wealth {
+    margin: 2.5rem 0;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--rule);
+  }
+  .wealth__verdict {
+    font-size: 1.05em;
+  }
+  .wealth__total {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+    align-items: baseline;
+    background: var(--paper-sunk);
+    border-left: 3px solid var(--seal);
+    padding: 0.7rem 1rem;
+    font-family: var(--font-ui);
+    border-radius: 0 4px 4px 0;
+  }
+  .wealth__total-label {
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+    width: 100%;
+  }
+  .wealth__total-then {
+    font-weight: 600;
+    font-size: 1.2em;
+  }
+  .wealth__total-today {
+    color: var(--ink-soft);
+  }
+  .wealth__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    margin: 1.2rem 0;
+  }
+  .wealth__table th {
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 1px solid var(--rule);
+    padding: 0.4rem 0.5rem 0.4rem 0;
+  }
+  .wealth__table td {
+    vertical-align: top;
+    border-bottom: 1px solid var(--rule);
+    padding: 0.6rem 0.5rem 0.6rem 0;
+  }
+  .wealth__what {
+    display: block;
+    font-weight: 600;
+  }
+  .wealth__basis {
+    display: block;
+    color: var(--ink-soft);
+    margin-top: 0.3rem;
+    line-height: 1.45;
+  }
+  .wealth__num {
+    white-space: nowrap;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .wealth__method {
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+  @media (max-width: 560px) {
+    .wealth__num {
+      white-space: normal;
+    }
+  }
+</style>
