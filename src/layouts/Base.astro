@@ -5,8 +5,10 @@ interface Props {
   title: string;
   description?: string;
   tips?: Record<string, { t: string; s: string; k: string; c: boolean }>;
+  /** The wider page frame used by the three-column entry layout (layouts/Article.astro). */
+  wide?: boolean;
 }
-const { title, description, tips = {} } = Astro.props;
+const { title, description, tips = {}, wide = false } = Astro.props;
 
 /**
  * Every source's tooltip text is inlined once per page as JSON. It is a few kilobytes for
@@ -28,9 +30,9 @@ const { title, description, tips = {} } = Astro.props;
     <link rel="alternate icon" href="/favicon-32.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
-  <body>
+  <body id="top">
     <header class="site-head">
-      <div class="shell">
+      <div class:list={['shell', { 'shell--wide': wide }]}>
         <nav>
           <a class="brand" href="/">The Reeves</a>
           <a href="/#pedigree">Tree</a>
@@ -44,12 +46,12 @@ const { title, description, tips = {} } = Astro.props;
       </div>
     </header>
 
-    <main class="shell">
+    <main class:list={['shell', { 'shell--wide': wide }]}>
       <slot />
     </main>
 
     <footer class="site-foot">
-      <div class="shell">
+      <div class:list={['shell', { 'shell--wide': wide }]}>
         <p>
           A factual record of the Reeve family of Norfolk. Every claim is labelled{' '}
           <em>verified</em>, <em>reported</em> or <em>unproved</em>; see{' '}
@@ -160,6 +162,23 @@ const { title, description, tips = {} } = Astro.props;
         e.preventDefault();
         close();
         show(marker);
+      });
+
+      /**
+       * The "#" beside a heading or a record: follow it as normal (so the address bar shows
+       * the link), and also copy the full address, which is what someone clicking it wants.
+       */
+      document.addEventListener('click', (e) => {
+        const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a.anchor');
+        if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        const url = new URL(a.getAttribute('href')!, location.href).href;
+        navigator.clipboard?.writeText(url).then(
+          () => {
+            a.dataset.copied = '';
+            setTimeout(() => delete a.dataset.copied, 1600);
+          },
+          () => {}
+        );
       });
 
       document.addEventListener('keydown', (e) => {

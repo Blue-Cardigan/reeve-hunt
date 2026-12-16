@@ -1,0 +1,108 @@
+---
+/**
+ * The three-column page used for every entry: people, places, things and sources.
+ *
+ *   left    navigation: the page's own contents, then related pages
+ *   centre  the text
+ *   right   images, set beside the passage they belong to
+ *
+ * The right column is not a separate box. Images stay in the text's own flow and are floated
+ * out into a gutter beside it, so each one sits next to the paragraph it illustrates and
+ * nothing has to be kept in step by hand. Below the three-column width the navigation moves
+ * above the text as a collapsible contents box; on a phone the images drop back into the
+ * column in reading order.
+ */
+import Base from './Base.astro';
+
+export interface NavLink {
+  href: string;
+  text: string;
+  /** Indent one level, for ### under ##. */
+  sub?: boolean;
+  note?: string;
+}
+export interface NavGroup {
+  heading: string;
+  links: NavLink[];
+}
+
+interface Props {
+  title: string;
+  description?: string;
+  tips?: Record<string, { t: string; s: string; k: string; c: boolean }>;
+  contents: NavLink[];
+  related?: NavGroup[];
+  /** Float the record scans set into the prose out into the image column. */
+  floatRecords?: boolean;
+}
+
+const { title, description, tips, contents, related = [], floatRecords = false } = Astro.props;
+const groups = related.filter((g) => g.links.length > 0);
+const hasFigures = Astro.slots.has('figures');
+/** Keep the right-hand column only where something will sit in it. */
+const gutter = floatRecords || hasFigures;
+---
+
+<Base title={title} description={description} tips={tips} wide>
+  <div class:list={['page', { 'page--float-records': floatRecords, 'page--gutter': gutter }]}>
+    <header class="page-head masthead">
+      <slot name="head" />
+    </header>
+
+    <details class="page-nav" open>
+      <summary>Contents and related pages</summary>
+      <nav aria-label="On this page">
+        <h2 class="page-nav__h">Contents</h2>
+        <ol class="page-nav__list">
+          <li><a href="#top">(Top)</a></li>
+          {
+            contents.map((l) => (
+              <li class:list={{ sub: l.sub }}>
+                <a href={l.href}>{l.text}</a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+      {
+        groups.map((g) => (
+          <nav aria-label={g.heading}>
+            <h2 class="page-nav__h">{g.heading}</h2>
+            <ul class="page-nav__list">
+              {g.links.map((l) => (
+                <li>
+                  <a href={l.href}>{l.text}</a>
+                  {l.note && <span class="page-nav__note"> {l.note}</span>}
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+    </details>
+
+    <div class="page-main">
+      {hasFigures && (
+        <div class="page-figures">
+          <slot name="figures" />
+        </div>
+      )}
+      <slot />
+    </div>
+  </div>
+
+  <script is:inline>
+    // On a narrow screen the contents box starts closed so the text comes first. Without
+    // JavaScript it stays open, which costs some scrolling and nothing else.
+    (function () {
+      var d = document.querySelector('.page-nav');
+      var wide = matchMedia('(min-width: 80rem)');
+      if (!d) return;
+      if (!wide.matches) d.removeAttribute('open');
+      // In the three-column layout the box is the left column and must not stay shut.
+      wide.addEventListener('change', function (e) {
+        if (e.matches) d.setAttribute('open', '');
+      });
+    })();
+  </script>
+</Base>

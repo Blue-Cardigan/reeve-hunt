@@ -5,10 +5,31 @@ import remarkRecord from '../../plugins/remark-record.mjs';
 import { validateFrontmatter, type CollectionName } from './schemas';
 import { getSlugIndex, getSourceSlugs } from './content';
 
+export interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
 export interface RenderedEntry {
   html: string;
   citedSources: string[];
+  /** The ## and ### headings, in order, for the page's contents list. */
+  headings: Heading[];
   data: Record<string, any>;
+}
+
+/**
+ * A "#" link at the end of every ## and ### heading, so a reader can copy a link straight to
+ * a section. Done on the string after rendering because Astro assigns heading ids after all
+ * rehype plugins have run; the markup it emits for a heading is fixed, so this is safe.
+ */
+function addHeadingAnchors(html: string): string {
+  return html.replace(
+    /<h([23]) id="([^"]+)">([\s\S]*?)<\/h\1>/g,
+    (_, n, id, inner) =>
+      `<h${n} id="${id}">${inner}<a class="anchor" href="#${id}" aria-label="Link to this section">#</a></h${n}>`
+  );
 }
 
 /**
@@ -46,8 +67,9 @@ export async function renderEntry(
   const renderer = await processor.createRenderer({ syntaxHighlight: false });
   const result = await renderer.render(body, { frontmatter: data });
   return {
-    html: result.code,
+    html: addHeadingAnchors(result.code),
     citedSources: (result.metadata.frontmatter as any)?.citedSources ?? [],
+    headings: (result.metadata.headings ?? []).filter((h: Heading) => h.depth === 2 || h.depth === 3),
     data,
   };
 }

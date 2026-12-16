@@ -118,3 +118,41 @@ export async function getCounts(db: D1Database): Promise<Record<string, number>>
     .all<{ collection: string; n: number }>();
   return Object.fromEntries(results.map((r) => [r.collection, r.n]));
 }
+
+export interface Backlink {
+  collection: CollectionName;
+  slug: string;
+  label: string;
+}
+
+/**
+ * Pages that point at this one: a [[slug]] or [[slug|text]] cross-reference, or, for a source,
+ * a [^slug] citation. The left column lists them as related pages, the way an encyclopaedia's
+ * "what links here" does. One LIKE query; the regex afterwards drops near-misses such as
+ * [[slug-other]].
+ */
+export async function getBacklinks(
+  db: D1Database,
+  target: { collection: CollectionName; slug: string }
+): Promise<Backlink[]> {
+  const { slug } = target;
+  const isSource = target.collection === 'sources';
+  const { results } = await db
+    .prepare(
+      `SELECT collection, slug, frontmatter, body FROM content
+       WHERE collection != 'sources' AND NOT (collection = ? AND slug = ?) AND body LIKE ?
+       ORDER BY collection, slug`
+    )
+    .bind(target.collection, slug, isSource ? `%[^${slug}]%` : `%[[${slug}%`)
+    .all<{ collection: CollectionName; slug: string; frontmatter: string; body: string }>();
+
+  const esc = slug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const exact = isSource ? null : new RegExp(`\\[\\[\\s*${esc}\\s*(\\||\\]\\])`);
+  const out: Backlink[] = [];
+  for (const r of results) {
+    if (exact && !exact.test(r.body)) continue;
+    const fm = JSON.parse(r.frontmatter);
+    out.push({ collection: r.collection, slug: r.slug, label: fm.name ? (fm.qualifier ? `${fm.name}, ${fm.qualifier}` : fm.name) : (fm.title ?? r.slug) });
+  }
+  return out;
+}
