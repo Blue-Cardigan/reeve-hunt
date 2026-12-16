@@ -21,6 +21,7 @@ export const GAMES = {
   'torgau-escape': { title: 'Over the wire', better: 'low', min: 1, max: 999, format: '{n} moves' },
   'reeve-tetra': { title: 'Count the points', better: 'high', min: 0, max: 1500, format: '{n} points' },
   'dodman-will': { title: 'Read the will', better: 'high', min: 0, max: 2000, format: '{n} points' },
+  'marryat-hoist': { title: 'Read the hoist', better: 'high', min: 0, max: 1500, format: '{n} points' },
 } as const satisfies Record<string, GameDef>;
 
 export type GameId = keyof typeof GAMES;

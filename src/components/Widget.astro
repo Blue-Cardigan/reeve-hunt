@@ -16,6 +16,7 @@ import TorgauEscape from './widgets/TorgauEscape.astro';
 import ReeveTetra from './widgets/ReeveTetra.astro';
 import WhichMary from './widgets/WhichMary.astro';
 import DodmanWill from './widgets/DodmanWill.astro';
+import MarryatHoist from './widgets/MarryatHoist.astro';
 
 const REGISTRY = {
   'raven-boots': RavenBoots,
@@ -27,12 +28,13 @@ const REGISTRY = {
   'reeve-tetra': ReeveTetra,
   'which-mary': WhichMary,
   'dodman-will': DodmanWill,
+  'marryat-hoist': MarryatHoist,
 } as const;
 
 /**
  * Names the first set of panels used. Person pages render from D1, whose rows may still
  * carry these until the content is next seeded or edited, so they keep working. `null`
- * means the panel was retired with nothing in its place.
+ * would mean a panel retired with nothing in its place.
  */
 const RETIRED: Record<string, keyof typeof REGISTRY | null> = {
   'raven-tuesday': 'raven-boots',
@@ -42,7 +44,7 @@ const RETIRED: Record<string, keyof typeof REGISTRY | null> = {
   'money-in-money-out': 'torgau-escape',
   'reeve-tetrahedron': 'reeve-tetra',
   'two-marriages': 'which-mary',
-  'marryat-flags': null,
+  'marryat-flags': 'marryat-hoist',
 };
 
 interface Props {
