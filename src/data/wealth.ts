@@ -180,16 +180,16 @@ export const WEALTH: Record<string, WealthEntry> = {
 
   'martin-dodman': {
     verdict:
-      'Worth roughly £25,000 to £40,000 at his death, on the same order as the Reeves at the Hall and probably more liquid. £9,000 went out in cash legacies alone, and the land and buildings on top went to his son Martin.',
+      'Worth roughly £25,000 to £40,000 at his death, on the same order as the Reeves at the Hall and probably more liquid. £11,000 went out in cash legacies alone under the will and codicil, the land and buildings on top went to his son Martin, and the residue, steamboats included, was split a quarter to his first family and three quarters to his second.',
     total: { year: 1854, low: 25000, high: 40000 },
     holdings: [
       {
         what: 'Cash legacies in the will',
         year: 1854,
         kind: 'recorded',
-        low: 9000,
+        low: 11000,
         basis:
-          '£1,500 to Eliza, £2,000 each to John and Alfred, and £500 to each of seven daughters.',
+          'As changed by the codicil of April 1854: £1,500 to Eliza, £2,000 each to John (in trust) and Alfred, £1,000 each to five daughters and £500 to Maria, who had had £500 on her marriage. The 1852 will had given £9,000.',
         sources: ['dodman-records'],
       },
       {

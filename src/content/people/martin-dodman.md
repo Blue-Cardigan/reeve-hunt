@@ -45,7 +45,8 @@ Thornham had been at the centre of the smuggling war a generation earlier[^norfo
 and the family think the free trade is the likeliest source of the Dodman
 fortune[^jennifer-correspondence-2026]. On paper his trade was corn, coal and malt: at his death
 he owned a coal warehouse by Thornham harbour and a house, two maltings, granaries and nine
-cottages at Brancaster Staithe, and he leased a farm of about 350 acres at Thornham[^dodman-records].
+cottages at Brancaster Staithe, and he leased a farm of about 350 acres at Thornham. Among his
+goods the will lists stock in trade and **"Steam Boat Vessels"**: he was a shipowner as well[^dodman-records].
 
 In the spring of 1833 three of his children died within a fortnight: **Alfred**, aged five,
 buried on 13 May, and **Abraham**, three, and **Harriet**, two, buried together on 28
@@ -130,7 +131,9 @@ children with her. By 1841 they were at Titchwell. In 1851 he was farming 300 ac
 >
 > [The women's ages are hidden under the enumerator's tick marks.]
 
-He was buried at Titchwell on **7 April 1854**, aged 70 by the register[^dodman-records]. Many of
+On **6 April 1854** he signed a codicil to his will with a cross, "being unable through weakness
+in his hand to write his usual signature". He was buried at Titchwell on **7 April 1854**, aged
+70 by the register: if both dates are right, he died within hours of signing[^dodman-records]. Many of
 the family lie in the churchyard, and there is stained glass in the church connected to
 them[^jennifer-correspondence-2026].
 
@@ -140,16 +143,45 @@ them[^jennifer-correspondence-2026].
 
 ## His will
 
-He left £1,500 to Eliza with the Thornham lease and the household goods; £2,000 each to his sons
-John and Alfred; and £500 to each of his six surviving daughters by Sarah and to Catherine Eliza,
-his daughter by Eliza. Everything else of substance, the Titchwell land, the Brancaster Staithe
-maltings and the Thornham warehouse, went to his son Martin[^dodman-records].
+He made his will on **3 August 1852**, and changed it with a codicil on **6 April 1854**. It was
+proved in London on 8 June 1854 by his sons Martin and Alfred, his executors[^dodman-records].
+
+The will left Eliza £1,500, the Thornham lease and the household goods; John and Alfred £2,000
+each; and each of his six surviving daughters by Sarah, and Catherine Eliza, his daughter by
+Eliza, £500. The land and buildings, at Titchwell, Brancaster Staithe and Thornham harbour, went
+to his son Martin, who could also buy the farm stock at valuation. Everything else, the stock in
+trade, the farming stock, the steamboats and the money, was to be sold or invested: **a quarter
+for Sarah's children and three quarters for Eliza and hers**[^dodman-records].
 
 ![The opening of the will as registered in the Prerogative Court of Canterbury, PROB 11/2192, folio 337, with the legacies[^dodman-records]](/sources/dodman/will-337-a.jpg)
 
 > I Martin Dodman of Titchwell in the County of Norfolk Merchant and Farmer do hereby revoke all Wills and Testamentary dispositions by me at any time heretofore made and do declare this to be my last Will and Testament. I nominate and appoint my sons Martin Dodman and Alfred Dodman Executors of this my Will …
 >
 > I give the sum of One thousand and five hundred pounds unto my said Wife Eliza Dodman. I give the sum of Two thousand pounds [margin: unto my son John Dodman I give the like sum of two thousand pounds] unto my said son Alfred Dodman. I give the sum of Five hundred pounds unto each of my six daughters by my late Wife. And I give the sum of Five hundred pounds unto Catherine Eliza Dodman my daughter by my present Wife.
+
+![The residue, folio 338v: "my goods chattels stock in trade farming stock implements Steam Boat Vessels money securities for money"[^dodman-records]](/sources/dodman/will-338v-residue.jpg)
+
+The codicil, made the day before his burial, changed three things[^dodman-records]:
+
+- **John's money was taken out of his hands.** His £2,000 and his share of the residue were put
+  in trust. The trustees were to pay him the income, or spend it on his keep, "during his natural
+  life" at their "full and uncontrolled discretion"; he could not sell or borrow against it, and
+  after him it went to his children. It reads as a family's answer to a son who could not be
+  trusted with capital, and fits his later committal to the Bethel Hospital.
+- **The daughters were levelled up to £1,000 each.** Jane, Ann, Sarah, Caroline and Emily got
+  £1,000 each. Maria, by then Mrs Edward Davenport, got £500, because she had already had £500 on
+  her marriage. The two married daughters' money was for their "sole and separate use", out of
+  reach of their husbands.
+- **Catherine Eliza's £500 was revoked**, and she was left to share in her mother's three
+  quarters of the residue.
+
+![The codicil's new legacies to the daughters, folio 340v[^dodman-records]](/sources/dodman/will-340v-daughters.jpg)
+
+> … I give the sum of Nine hundred pounds to each of my five daughters Jane Dodman, Ann Dodman, Sarah Dodman, Caroline Beaufor [?] and Emily Dodman, And I give the sum of Five hundred pounds unto my daughter Maria the wife of Edward Davenport (having already advanced to her Five hundred pounds on her marriage) …
+
+![The codicil signed with his mark, and the grant of probate, folio 341[^dodman-records]](/sources/dodman/will-341-head.jpg)
+
+> … this sixth day of April in the year One thousand eight hundred and fifty four. — The X Mark of Martin Dodman — Signed by the said Testator making his mark being unable through weakness in his hand to write his usual signature …
 
 ## Children
 
@@ -163,13 +195,14 @@ By Sarah Wilson, thirteen are known[^dodman-records][^jennifer-correspondence-20
 - **Martin** (1822), who inherited the Titchwell farm and never married. He died there in 1887
   and left most of his estate to his nephew John[^jennifer-correspondence-2026].
 - **Maria** (1823), who married Edward Davenport; no children.
-- **[[sarah-dodman|Sarah]]** (about 1824), who married Thomas Lipson De Pomeroy and then
+- **[[sarah-dodman|Sarah]]** (1824), who married Thomas Lipson De Pomeroy and then
   [[patrick-mceneny|Patrick McEneny]], and was Josephine's mother.
-- **Caroline** (1825), named as Caroline Beauvaise in the Titchwell church inscription. She died
-  unmarried in the Tyrol, leaving a small sum to her sisters Jane and Ann.
+- **Caroline** (1825), named as Caroline Beauvaise in the Titchwell church inscription. She was
+  married by April 1854, when the codicil calls her Caroline Beaufor [?][^dodman-records]. She died
+  in the Tyrol, leaving a small sum to her sisters Jane and Ann.
 - **Emily** (1826), who died in London, probably unmarried.
 - **Frederic** (1827). No death record has been found, and he may have emigrated.
-- **Alfred** (1828–33), **Abraham** (1830–33) and **Harriet** (about 1831–33), who died as small
+- **Alfred** (1828–33), **Abraham** (1830–33) and **Harriet** (1831–33), who died as small
   children.
 - **Alfred** (1833–1908), engineer and ironfounder at King's Lynn[^norfolk-archaeology-dodman].
   He married Mary Elizabeth Slator and they had no children. He lost most of his money in a
@@ -209,9 +242,9 @@ policing for the Excise.
 
 ---
 
-**Open.** The rest of the will (its date, the residue, the grant of probate) is on the next folio
-of PROB 11/2192. The baptisms of the daughters Sarah and Harriet are not yet in hand, and Sarah
-Wilson's burial is known only from the FreeREG transcript, not the image. The 11 May 1833 *Norwich Mercury*
-report needs reading on the scan rather than the OCR, and the May death columns of the Norwich
-papers have not yet been read page by page. The cause may also be in a doctor's or overseer's
-accounts for the parish at the Norfolk Record Office.
+**Open.** The death certificate (Docking, 1854, 4b 202) would settle whether he really died on
+the day he signed the codicil. Caroline's husband is not yet identified. Sarah Wilson's burial is
+known only from the FreeREG transcript, not the image. The 11 May 1833 *Norwich Mercury* report
+needs reading on the scan rather than the OCR, and the May death columns of the Norwich papers
+have not yet been read page by page. The cause of the 1833 deaths may also be in a doctor's or
+overseer's accounts for the parish at the Norfolk Record Office.
