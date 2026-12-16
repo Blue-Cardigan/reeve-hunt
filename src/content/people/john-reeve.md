@@ -6,7 +6,7 @@ dates: 1928–2017
 born: 1928
 died: 2017
 trade: Mathematician
-place: Reading; King's College London
+place: Reading; King's College London; UEA, Norwich; Reepham
 kinship: spine
 generation: 1
 father: adolphus-reeve
@@ -30,18 +30,30 @@ His full name was **John Edmund Reeve**, which is why the papers are signed
 **J. E. Reeve**[^photo-captions]. He was born on **16 August 1928**[^reeve-headstone] in north London, registered in the Hampstead
 district[^freebmd-index] (Finchley, according to the family[^adolphus-life-story]), the elder
 of **[[adolphus-reeve|Adolphus Edmund Reeve]]** and **[[mary-durell-barnes|Mary Durell Barnes]]**'s
-two sons. He was already boarding at **St Andrew's** prep school when his brother
-**[[peter-reeve|Peter]]** was sent there at six[^peter-obituary]. Their father died of
-tuberculosis in 1941 and the family moved to the Brancaster cottage, without running water or
-electricity, that both brothers grew up in[^peter-obituary].
+two sons. His early years were spent at Eastbourne and Bexhill[^lms-obituary-2017], and he was
+already boarding at **St Andrew's**, Eastbourne, when his brother **[[peter-reeve|Peter]]** was
+sent there at six[^peter-obituary][^lms-obituary-2017]. At the start of the war the family moved
+to the Brancaster cottage, without running water or electricity, that both brothers grew up in;
+their father died of tuberculosis in 1941[^peter-obituary]. John went on to **Canford**, as Peter
+did after him, and won a scholarship to **King's College London**[^lms-obituary-2017].
 
 ![John and Peter Reeve as small children, in an undated studio print of about 1933. Which boy is which is read from their ages, John being three years the elder: John sits on the right, Peter on the left](/portraits/john-and-peter-reeve-c1933.jpg)
 
-A portrait of him in gown and hood is signed *"John"* and dated **19 March
-1954**[^photo-captions]. Peter, who kept the print, said it was taken when John completed his
-doctorate at King's College London, aged 25[^adolphus-life-story]. He was at the **University of Reading** when
-his first major paper appeared in 1957[^reeve-plms-1957], and moved from there to **King's
-College London**, where he had taken his own doctorate under Bernard Scott.
+He was elected to the **London Mathematical Society** in December 1952, at
+24[^lms-obituary-2017]. A portrait of him in gown and hood is signed *"John"* and dated **19
+March 1954**[^photo-captions]. Peter, who kept the print, said it was taken when John completed
+his doctorate at King's, aged 25[^adolphus-life-story]. The records say otherwise. His
+research degree was an **MSc**, with a thesis in 1953 supervised by **Bernard
+Scott**[^lms-obituary-2017], and King's College's own calendars list him as *"John Edmund Reeve,
+M.Sc."* as late as 1968, beside colleagues printed with their Ph.D.s; the college's report of
+his move to East Anglia calls him *"Mr Reeve"*[^kcl-calendars-reeve]. The gown is a master's.
+He had no doctorate when he left King's, and nothing found suggests he took one later. He
+supervised doctorates all the same.
+
+His first lecturing post was at the **University of Reading**, from **1955**, and he was there
+when his best-known paper appeared in 1957[^lms-obituary-2017][^reeve-plms-1957]. In **1961** he
+went back to King's, where he now shared an office with Scott[^lms-obituary-2017]; by 1963 he
+was a **Senior Lecturer**[^kcl-calendars-reeve].
 
 ## The tetrahedra
 
@@ -60,12 +72,36 @@ page[^reeve-tetrahedra-wiki].
 
 ## King's College
 
-At King's he supervised at least two doctoral students, **Peter Giblin** (1968) and **Roger Fenn**
-(1969), whose own academic descendants now number in the dozens[^math-genealogy]. Fenn left the
+At King's he set up a new **topology group** in the department[^lms-obituary-2017]. He
+supervised at least two doctoral students, **Peter Giblin** (1968) and **Roger Fenn**
+(1969), whose own academic descendants now number in the dozens[^math-genealogy]; the obituary
+adds Gwilym Edmunds and Alan Ball[^lms-obituary-2017]. Fenn left the
 only first-hand description of him at work: Reeve ran a **topology seminar** for his own and other
 students, and because geometric topology was then uncommon in London he arranged for Colin Rourke
 to come and lecture the seminar on it[^fenn-rourke-memoir]. He had noticed what his
 students could not get in London, and went and fetched it.
+
+The lattice polyhedra were a small part of his output. Most of his papers, from 1958 to 1974,
+are algebraic geometry: intersection theory on singular surfaces, quadric cones, and the
+singular points of curves and surfaces[^zbmath-reeve]. The work on singularities of complex
+plane curves, done with John Tyrrell of King's, was cited by John Milnor in *Singular Points of
+Complex Hypersurfaces* (1968)[^lms-obituary-2017]. He
+also served the Society: on its Council from 1966 to 1973, and as the founding editor of the
+*Bulletin of the London Mathematical Society*, from its first volume in 1968 to
+1972[^lms-obituary-2017]. He used to say he never believed anything until he could draw a picture
+of it[^lms-obituary-2017].
+
+## East Anglia
+
+In **1967** he was appointed to a **Readership at the University of East Anglia**, then four
+years old, and moved with Rachel and their four sons into the **Old Rectory at
+[[reepham|Reepham]]**[^lms-obituary-2017]. It was a big Victorian house, built for the rector of
+Reepham with Kerdiston in 1864, Grade II listed, with seven bedrooms and about nine acres of
+walled garden, meadow and woodland[^old-rectory-reepham]. He taught at UEA for twenty-one years,
+and when he retired in **1988** the university marked it with a one-day meeting at which
+**Michael Atiyah** and **Roger Penrose** spoke[^lms-obituary-2017]. He went on teaching after
+retirement, sat on the committee of the Norfolk branch of the Mathematical Association, and gave
+talks in schools[^lms-obituary-2017].
 
 ## Family
 
@@ -73,14 +109,18 @@ He married **[[rachel-harman-reeve|Rachel Harman]]**, whose maiden name Peter ga
 **Reid**[^adolphus-life-story]; the date has not been found. Their four
 sons, in birth order, were **[[dominic-reeve|Dominic]]**, **[[david-reeve|David]]**,
 **[[duncan-reeve|Duncan]]** and **[[douglas-reeve|Douglas]]**. Rachel died in **1977**, aged 48,
-and he did not remarry until late in life, to **[[susan-reeve|Susan]]**[^reeve-headstone][^edp-john-reeve-2017].
+and he did not remarry until late in life, to **[[susan-reeve|Susan]]**, whom he met at local
+bridge clubs[^reeve-headstone][^edp-john-reeve-2017][^lms-obituary-2017]. Bridge and **croquet**
+were what he did outside mathematics; he chaired the **Hunstanton Croquet Club** for some years
+and played in tournaments[^lms-obituary-2017].
 
-He lived for fifty years at the **Old Rectory, Reepham**. In February 2017 he fell at its front
+He lived for fifty years at the Old Rectory. In February 2017 he fell at its front
 door, and he died two days later in Addenbrooke's Hospital, Cambridge, on **16 February 2017**,
 aged 88[^adolphus-life-story][^reeve-headstone]. His funeral was held at **St Mary's Church,
 [[reepham|Reepham]]**[^edp-john-reeve-2017], the town three generations of the family had already
 passed through: **[[edmund-reeve-doctor|Edmund Reeve]]**, his great-grandfather, had been the
-district's medical officer there. He and Rachel share a headstone, cut after his death, that
+district's medical officer there. He left Susan, his four sons and thirteen
+grandchildren[^lms-obituary-2017]. He and Rachel share a headstone, cut after his death, that
 supplied both their dates[^reeve-headstone].
 
 ![The headstone of Rachel and John Reeve[^reeve-headstone]](/sources/reeve-headstone-rachel-john.jpg)
@@ -92,6 +132,12 @@ supplied both their dates[^reeve-headstone].
 > BORN 16th AUGUST 1928 DIED 16th FEBRUARY 2017
 > Also later in life dearest husband of SUE and much loved by her family
 
+He left a will, proved at the Newcastle upon Tyne registry on **21 June
+2017**[^probate-index-2017-2019]. The Old Rectory was sold in **October 2019** for
+**£890,000**[^old-rectory-reepham]. The buyers then rewired, replumbed and re-roofed it, and sold
+it again in 2023 for £1.91 million[^old-rectory-reepham], so the 2019 figure is the house as he
+left it. What that means for his estate is set out under *What they were worth*, below.
+
 He kept one of the three gold sovereigns his father had carried through his escape attempts as a
 prisoner of war in 1914–18[^times-letter-1996].
 
@@ -100,7 +146,9 @@ Reeves at all.
 
 ---
 
-**Open.** No marriage date for Rachel, whose maiden name rests on one email; no record of when he
-married Susan; and no cause given for Rachel's death at 48. His birth is now in the GRO index
-(Hampstead, September quarter 1928, mother's maiden name Barnes)[^freebmd-index]; the certificate
-would give the address and his father's occupation.
+**Open.** No marriage date for Rachel,
+whose maiden name rests on one email and one index entry; no record of when he married Susan; and
+no cause given for Rachel's death at 48. The value of his estate is on the 2017 grant, which can
+be ordered from the probate service with its number[^probate-index-2017-2019], along with the
+will. His birth is in the GRO index (Hampstead, September quarter 1928, mother's maiden name
+Barnes)[^freebmd-index]; the certificate would give the address and his father's occupation.

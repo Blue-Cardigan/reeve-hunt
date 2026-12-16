@@ -94,6 +94,23 @@ the Reeve name to H. Simms Norman Adams[^kellys-norfolk-brancaster], and later A
 there within living memory[^adolphus-life-story]. Titchwell
 church is filled with stained glass commemorating that side[^family-research].
 
+## Made again
+
+The two boys from the cottage did not inherit a fortune, and one of them made something like it
+back. [[john-reeve|John]] became a university mathematician, and in 1967, on his appointment to a
+readership at the University of East Anglia, he moved his family into the **Old Rectory at
+[[reepham|Reepham]]**, a listed Victorian rectory on about nine acres[^lms-obituary-2017]
+[^old-rectory-reepham]. He lived there for fifty years. Unrenovated, it sold for **£890,000** in
+2019, two and a half years after his death[^old-rectory-reepham], which puts his estate at
+something like £850,000 to £1.05 million, or £1.2M to £1.4M in today's prices: about what his
+grandfather Adolphus had left in 1941. The sworn figure is on his grant of
+probate[^probate-index-2017-2019].
+
+Muriel died in March 1966 leaving £22,251, with something for John and
+Peter[^probate-calendar][^family-research], and John bought the Old Rectory the next year. Whether
+her legacy helped pay for it is not recorded; an academic's salary in 1967 would hardly have run
+to a seven-bedroom rectory without some capital behind it, but that is an inference.
+
 ## What would settle it
 
 The calendar gives the last two steps as well. Edmund's widow Muriel left £22,251 in 1966, and
