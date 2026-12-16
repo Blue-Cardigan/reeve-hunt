@@ -38,6 +38,8 @@ export const PRICE_INDEX: Record<number, number> = {
   1944: 57.6,
   1966: 24,
   1974: 13.5,
+  2017: 1.37,
+  2019: 1.3,
 };
 
 export const METHOD_SOURCES: WealthLink[] = [
@@ -377,6 +379,39 @@ export const WEALTH: Record<string, WealthEntry> = {
         low: 4787,
         basis: 'Probate Ipswich, February 1975.',
         sources: ['probate-calendar'],
+      },
+    ],
+  },
+  'john-reeve': {
+    verdict:
+      'Worth something like £850,000 to £1.05 million when he died in 2017, nearly all of it the Old Rectory: roughly £1.2M to £1.4M in today’s prices. Measured in prices, that is about what his grandfather Adolphus left in 1941, and the mathematician rebuilt it from a salary, one generation after his mother died with under £5,000. The figure is our estimate; the grant of probate carries the sworn value.',
+    total: { year: 2017, low: 850000, high: 1050000 },
+    holdings: [
+      {
+        what: 'The Old Rectory, Reepham: seven bedrooms, about 8.8 acres',
+        year: 2017,
+        kind: 'estimate',
+        low: 800000,
+        high: 850000,
+        basis:
+          'Sold in October 2019 for £890,000, unrenovated. House prices in Broadland rose 7.5 per cent between February 2017 and October 2019, which puts the house at about £830,000 on the day he died. He had owned it since 1967, long before his second marriage; if he later put it into joint names with Susan, half was hers and his estate was smaller by that much.',
+        sources: ['old-rectory-reepham'],
+        links: [
+          {
+            label: 'UK House Price Index, Broadland, February 2017 to October 2019',
+            url: 'https://landregistry.data.gov.uk/app/ukhpi/browse?from=2017-02-01&location=http%3A%2F%2Flandregistry.data.gov.uk%2Fid%2Fregion%2Fbroadland&to=2019-10-01&lang=en',
+          },
+        ],
+      },
+      {
+        what: 'Savings, investments and contents',
+        year: 2017,
+        kind: 'estimate',
+        low: 50000,
+        high: 200000,
+        basis:
+          'Not recorded; inferred. A university teacher for 33 years, retired since 1988, lived largely on a pension that died with him, so the cash left over is likely to be modest beside the house. The grant of probate (number 5142121) gives the true gross and net figures.',
+        sources: ['probate-index-2017-2019', 'lms-obituary-2017'],
       },
     ],
   },

@@ -20,3 +20,14 @@ export function resolveAsset(fmPath?: string): ImageMetadata | undefined {
   if (!meta) console.warn(`[assets] no built asset for "${fmPath}"`);
   return meta;
 }
+
+/**
+ * The small copy of a portrait made by scripts/portrait-thumbs.mjs, for the tree's hover
+ * cards. Falls back to the full image if the thumbnail has not been generated yet, so a new
+ * portrait shows up straight away, just heavier.
+ */
+export function resolveThumb(fmPath?: string): ImageMetadata | undefined {
+  if (!fmPath) return undefined;
+  const base = fmPath.split('/').pop()!.replace(/\.\w+$/, '.jpg');
+  return byBasename.get(`thumb-${base}`) ?? resolveAsset(fmPath);
+}
