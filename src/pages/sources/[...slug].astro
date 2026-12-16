@@ -1,9 +1,9 @@
 ---
 import { DB } from '../../lib/bindings';
-import { getEntry, getSourceTips } from '../../lib/content';
+import { getEntry, getSourceTips, getBacklinks } from '../../lib/content';
 import { renderEntry } from '../../lib/render';
 import { notFound } from '../../lib/http';
-import Base from '../../layouts/Base.astro';
+import Article, { type NavLink, type NavGroup } from '../../layouts/Article.astro';
 
 const db = DB;
 
@@ -12,7 +12,7 @@ if (!slug) return notFound(Astro);
 const source = await getEntry(db, 'sources', slug);
 if (!source) return notFound(Astro);
 
-const { html } = await renderEntry(db, 'sources', slug, {
+const { html, headings } = await renderEntry(db, 'sources', slug, {
   frontmatter: source.data,
   body: source.body,
 });
@@ -27,76 +27,128 @@ const KIND_LABEL: Record<string, string> = {
 };
 
 const isImage = source.data.scan && /\.(jpe?g|png|webp)$/i.test(source.data.scan);
+const isPdf = source.data.scan && !isImage;
+
+const contents: NavLink[] = [
+  ...headings.map((h) => ({ href: `#${h.slug}`, text: h.text, sub: h.depth === 3 })),
+  ...(isPdf ? [{ href: '#document', text: 'The document' }] : []),
+  { href: '#about-this-source', text: 'About this source' },
+];
+const citing = await getBacklinks(db, { collection: 'sources', slug });
+const related: NavGroup[] = [
+  {
+    heading: 'Cited on',
+    links: citing.map((b) => ({ href: `/${b.collection}/${b.slug}`, text: b.label })),
+  },
+  { heading: 'See also', links: [{ href: '/sources', text: 'All sources' }] },
+];
 ---
 
-<Base title={`${source.data.title} · Sources`} description={source.data.short} tips={await getSourceTips(db)}>
-  <article>
-    <header class="masthead">
-      {Astro.locals.user && (
-        <a class="app-editlink" href={`/edit/sources/${slug}`}>Edit this page</a>
-      )}
-      <span class="qualifier">{KIND_LABEL[source.data.kind] ?? source.data.kind}</span>
-      <h1 style="font-size:var(--step-2)">{source.data.title}</h1>
-      <p class="dates">
-        {source.data.date && <><b>{source.data.date}</b> · </>}
-        <span class={`chip chip--${source.data.checked ? 'verified' : 'reported'}`}>
-          {source.data.checked ? 'checked against the source' : 'not independently checked'}
-        </span>
+<Article
+  title={`${source.data.title} · Sources`}
+  description={source.data.short}
+  tips={await getSourceTips(db)}
+  contents={contents}
+  related={related}
+>
+  <Fragment slot="head">
+    {Astro.locals.user && (
+      <a class="app-editlink" href={`/edit/sources/${slug}`}>Edit this page</a>
+    )}
+    <h1 class="source-title">{source.data.title}</h1>
+    {source.data.date && (
+      <p class="dates"><b>{source.data.date}</b></p>
+    )}
+  </Fragment>
+
+  {isImage && (
+    <figure slot="figures" id="document">
+      <a href={source.data.scan}>
+        <img src={source.data.scan} alt={source.data.title} loading="lazy" />
+      </a>
+      <figcaption>
+        Held in this archive. <a href={source.data.scan}>Open the original</a>.{' '}
+        <a class="anchor" href="#document" aria-label="Link to this document">#</a>
+      </figcaption>
+    </figure>
+  )}
+
+  <p class="lede">{source.data.short}</p>
+
+  <div class="prose" set:html={html} />
+
+  {isPdf && (
+    <figure id="document">
+      {
+        /*
+         * PDFs are embedded rather than linked. A source page whose whole job is to show
+         * you the document should show you the document; sending the reader to a download
+         * is the thing the two-tap citation was built to avoid.
+         *
+         * <object> rather than <iframe> so the fallback inside it renders natively on the
+         * browsers that decline to display PDFs inline — iOS Safari in particular, where
+         * an <iframe> to a PDF shows a blank box and no way out of it.
+         */
+      }
+      <object data={source.data.scan} type="application/pdf" class="scan-pdf">
+        <div class="scan-fallback">
+          <p>Your browser will not display this PDF inline.</p>
+          <p><a href={source.data.scan}>Open “{source.data.title}” (PDF) →</a></p>
+        </div>
+      </object>
+      <figcaption>
+        Held in this archive. <a href={source.data.scan}>Open the original</a>.{' '}
+        <a class="anchor" href="#document" aria-label="Link to this document">#</a>
+      </figcaption>
+    </figure>
+  )}
+
+  {source.data.url && (
+    <p><a href={source.data.url} rel="noopener">Read it at the source →</a></p>
+  )}
+
+  {source.data.kind === 'family-papers' && (
+    <aside class="note">
+      <p>
+        <strong>This is the family's own account of itself.</strong> Much of it has held up
+        where it has been checked, but it is not an independent record and nothing resting
+        solely on it should be stated as established fact.
       </p>
-    </header>
+    </aside>
+  )}
 
-    <p style="font-size:var(--step-1);line-height:1.45;color:var(--ink-soft)">
-      {source.data.short}
-    </p>
-
-    <div class="prose" set:html={html} />
-
-    {source.data.scan && (
-      <figure class="wide">
-        {isImage ? (
-          <a href={source.data.scan}>
-            <img src={source.data.scan} alt={source.data.title} loading="lazy" />
-          </a>
-        ) : (
-          /*
-           * PDFs are embedded rather than linked. A source page whose whole job is to show
-           * you the document should show you the document; sending the reader to a download
-           * is the thing the two-tap citation was built to avoid.
-           *
-           * <object> rather than <iframe> so the fallback inside it renders natively on the
-           * browsers that decline to display PDFs inline — iOS Safari in particular, where
-           * an <iframe> to a PDF shows a blank box and no way out of it.
-           */
-          <object data={source.data.scan} type="application/pdf" class="scan-pdf">
-            <div class="scan-fallback">
-              <p>Your browser will not display this PDF inline.</p>
-              <p><a href={source.data.scan}>Open “{source.data.title}” (PDF) →</a></p>
-            </div>
-          </object>
-        )}
-        <figcaption>
-          Held in this archive. <a href={source.data.scan}>Open the original →</a>
-        </figcaption>
-      </figure>
+  <section class="connections" id="about-this-source">
+    <h2>About this source</h2>
+    <div class="connection">
+      <span class="rel">Type</span>
+      <span>{KIND_LABEL[source.data.kind] ?? source.data.kind}</span>
+    </div>
+    {source.data.date && (
+      <div class="connection">
+        <span class="rel">Date</span>
+        <span>{source.data.date}</span>
+      </div>
     )}
-
-    {source.data.url && (
-      <p><a href={source.data.url} rel="noopener">Read it at the source →</a></p>
-    )}
-
-    {source.data.kind === 'family-papers' && (
-      <aside class="note">
-        <p>
-          <strong>This is the family's own account of itself.</strong> Much of it has held up
-          where it has been checked, but it is not an independent record and nothing resting
-          solely on it should be stated as established fact.
-        </p>
-      </aside>
-    )}
-  </article>
-</Base>
+    <div class="connection">
+      <span class="rel">Checked</span>
+      <span>
+        {source.data.checked
+          ? 'Read against the original for this record.'
+          : 'Not independently checked.'}
+      </span>
+    </div>
+  </section>
+</Article>
 
 <style>
+  .source-title {
+    font-size: var(--step-2);
+  }
+  .lede {
+    font-size: var(--step-1);
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
   .scan-pdf {
     display: block;
     width: 100%;

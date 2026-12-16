@@ -2,9 +2,9 @@
  * A record, not a brochure.
  *
  * The visual argument: this is paper. Warm ground, dark ink, one accent (an oxidised
- * red-brown taken from wax seals) used only for things you can act on. Serif for reading
- * because these are 350-word essays, not UI. A single grotesque for labels and dates so the
- * apparatus never competes with the prose.
+ * red-brown taken from wax seals) used only for things you can act on. The serif is kept for
+ * the title and headings, where it marks the page as a record; the reading text is set in the
+ * reader's own system sans, the face an encyclopaedia uses, so the long pages read plainly.
  *
  * Certainty is carried in the type, not only in the words: verified facts are plain, reported
  * ones sit behind an attributed voice, and anything unproved is marked with a broken rule.
@@ -27,9 +27,16 @@
     --accent-verified: #4a6b52;
     --accent-unproved: #8a7433;
 
-    --font-body: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia,
+    --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia,
       serif;
+    --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+      sans-serif;
     --font-ui: ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+
+    /* The three-column entry layout (layouts/Article.astro). */
+    --nav-col: 13.5rem;
+    --img-col: 17rem;
+    --col-gap: 2.25rem;
 
     /*
      * The reading column. Widened in steps rather than fluidly, because a measure that
@@ -42,7 +49,7 @@
      */
     --measure: 34rem;
     --step--1: clamp(0.82rem, 0.79rem + 0.14vw, 0.9rem);
-    --step-0: clamp(1.03rem, 0.99rem + 0.2vw, 1.15rem);
+    --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.08rem);
     --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
     --step-2: clamp(1.55rem, 1.35rem + 1vw, 2.1rem);
     --step-3: clamp(1.95rem, 1.6rem + 1.7vw, 3rem);
@@ -104,6 +111,7 @@
   h1,
   h2,
   h3 {
+    font-family: var(--font-display);
     line-height: 1.15;
     text-wrap: balance;
     font-weight: 600;
@@ -117,6 +125,8 @@
   h2 {
     font-size: var(--step-1);
     margin-block: 2.4em 0.6em;
+    padding-bottom: 0.25em;
+    border-bottom: 1px solid var(--rule);
   }
   h3 {
     font-size: var(--step-0);
@@ -195,6 +205,60 @@
     padding-inline: clamp(1.1rem, 5vw, 2rem);
   }
 
+  .shell--wide {
+    max-width: 84rem;
+  }
+
+  /* ---- Three-column entry page ---------------------------------------
+   *
+   * Phone: title, contents box (closed), text with images in reading order.
+   * 60rem+: images float out into a right-hand gutter beside the passage they illustrate.
+   * 80rem+: the contents box becomes a sticky left column.
+   */
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'head' 'nav' 'main';
+  }
+  .page-head {
+    grid-area: head;
+  }
+  .page-nav {
+    grid-area: nav;
+  }
+  .page-main {
+    grid-area: main;
+    display: flow-root;
+    min-width: 0;
+  }
+
+  @media (min-width: 60rem) {
+    .page--gutter .page-main {
+      padding-right: calc(var(--img-col) + var(--col-gap));
+    }
+    /* No images to set beside it: hold the text to a reading width instead. */
+    .page:not(.page--gutter) .page-main,
+    .page:not(.page--gutter) .page-head {
+      max-width: 52rem;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .page {
+      grid-template-columns: var(--nav-col) minmax(0, 1fr);
+      grid-template-areas: 'nav head' 'nav main';
+      grid-template-rows: auto 1fr;
+      column-gap: var(--col-gap);
+    }
+    .page-nav {
+      position: sticky;
+      top: 1rem;
+      align-self: start;
+      max-height: calc(100vh - 2rem);
+      overflow-y: auto;
+    }
+  }
+
   /* Full-bleed children inside a measure-constrained column. */
   .bleed {
     width: 100%;
@@ -222,7 +286,7 @@
     color: var(--ink);
   }
   .site-head .brand {
-    font-family: var(--font-body);
+    font-family: var(--font-display);
     font-size: var(--step-0);
     color: var(--ink);
     margin-right: auto;
@@ -262,6 +326,141 @@
   .masthead .dates b {
     color: var(--ink-soft);
     font-weight: 500;
+  }
+
+  .masthead .dates .kind {
+    text-transform: capitalize;
+  }
+  .page-head.masthead {
+    margin-bottom: 1.6rem;
+  }
+  .page-head.masthead > :last-child {
+    margin-bottom: 0;
+  }
+
+  /* ---- Left column: contents and related pages ------------------------ */
+  .page-nav {
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    line-height: 1.4;
+    background: var(--paper-sunk);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.6rem 0.9rem;
+    margin-bottom: 1.8rem;
+  }
+  .page-nav > summary {
+    cursor: pointer;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+  .page-nav[open] > summary {
+    margin-bottom: 0.4rem;
+  }
+  .page-nav nav + nav {
+    margin-top: 1.1rem;
+  }
+  .page-nav__h {
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    font-weight: 600;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.08em;
+    color: var(--ink-faint);
+    margin: 0 0 0.35rem;
+    padding: 0 0 0.25rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .page-nav__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .page-nav__list li {
+    padding-block: 0.18rem;
+  }
+  .page-nav__list li.sub {
+    padding-left: 0.9rem;
+  }
+  .page-nav__list a {
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+  .page-nav__list a:hover {
+    color: var(--seal);
+    text-decoration: underline;
+  }
+  .page-nav__note {
+    color: var(--ink-faint);
+  }
+  @media (min-width: 40rem) and (max-width: 79.99rem) {
+    .page-nav[open] {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+      gap: 0 1.6rem;
+    }
+    .page-nav[open] > summary {
+      grid-column: 1 / -1;
+    }
+    .page-nav nav + nav {
+      margin-top: 0;
+    }
+  }
+  @media (min-width: 80rem) {
+    .page-nav {
+      background: none;
+      border: 0;
+      border-radius: 0;
+      padding: 0.2rem 0 0;
+      margin: 0;
+    }
+    .page-nav > summary {
+      display: none;
+    }
+  }
+
+  /* ---- Links to a heading, a record or a document --------------------- */
+  .anchor {
+    font-family: var(--font-ui);
+    font-size: 0.8em;
+    font-weight: 400;
+    color: var(--ink-faint);
+    text-decoration: none;
+    margin-left: 0.4em;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+  }
+  h2:hover > .anchor,
+  h3:hover > .anchor,
+  figure:hover .anchor,
+  .anchor:focus-visible,
+  .anchor[data-copied] {
+    opacity: 1;
+  }
+  .anchor:hover {
+    color: var(--seal);
+  }
+  .anchor[data-copied]::after {
+    content: ' link copied';
+    font-size: 0.85em;
+    color: var(--accent-verified);
+  }
+  /* Touch screens have no hover: keep the link faintly visible. */
+  @media (hover: none) {
+    .anchor {
+      opacity: 0.55;
+    }
+  }
+  [id] {
+    scroll-margin-top: 1.2rem;
+  }
+  h2:target,
+  h3:target,
+  figure:target,
+  li:target {
+    background: var(--seal-tint);
+    box-shadow: 0 0 0 0.4rem var(--seal-tint);
+    border-radius: 2px;
   }
 
   /* ---- Cross-reference --------------------------------------------- */
@@ -682,6 +881,27 @@
 }
 
 @layer utilities {
+  /*
+   * The image column. In the utilities layer so it beats the figure margins set in
+   * components; see .page in the layout layer for the column itself.
+   */
+  .page-figures figure {
+    margin-top: 0;
+  }
+  @media (min-width: 60rem) {
+    /* A census transcription is a table, which needs the text column's width. */
+    .page-figures,
+    .page--float-records .prose figure.record:not(:has(table)) {
+      float: right;
+      clear: right;
+      width: var(--img-col);
+      margin: 0.3rem calc(-1 * (var(--img-col) + var(--col-gap))) 1.6rem 0;
+    }
+    .page-figures figure {
+      margin: 0;
+    }
+  }
+
   /*
    * Break out of the reading measure.
    *

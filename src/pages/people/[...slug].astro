@@ -1,10 +1,10 @@
 ---
 import { DB } from '../../lib/bindings';
-import { getEntry, getAll, getSourceTips, type ContentRow } from '../../lib/content';
+import { getEntry, getAll, getSourceTips, getBacklinks, type ContentRow } from '../../lib/content';
 import { renderEntry } from '../../lib/render';
 import { resolveAsset } from '../../lib/assets';
 import { notFound } from '../../lib/http';
-import Base from '../../layouts/Base.astro';
+import Article, { type NavLink, type NavGroup } from '../../layouts/Article.astro';
 import SourceList from '../../components/SourceList.astro';
 import Widget from '../../components/Widget.astro';
 import WealthPanel from '../../components/WealthPanel.astro';
@@ -17,7 +17,7 @@ if (!slug) return notFound(Astro);
 const person = await getEntry(db, 'people', slug);
 if (!person) return notFound(Astro);
 
-const { html, citedSources } = await renderEntry(db, 'people', slug, {
+const { html, citedSources, headings } = await renderEntry(db, 'people', slug, {
   frontmatter: person.data,
   body: person.body,
 });
@@ -84,29 +84,63 @@ const relations: Array<[string, ContentRow[]]> = [
   [siblings.length > 1 ? 'Siblings' : 'Sibling', siblings],
   [children.length > 1 ? 'Children' : 'Child', children],
 ];
+
+const contents: NavLink[] = [
+  ...headings.map((h) => ({ href: `#${h.slug}`, text: h.text, sub: h.depth === 3 })),
+  ...(WEALTH[slug] ? [{ href: '#wealth', text: 'What they were worth' }] : []),
+  ...(cited.length ? [{ href: '#sources', text: 'Sources' }] : []),
+  { href: '#connections', text: 'In the pedigree' },
+];
+
+const KIN: Record<string, string> = {
+  Father: 'father',
+  Mother: 'mother',
+  Married: 'spouse',
+  Sibling: 'sibling',
+  Siblings: 'sibling',
+  Child: 'child',
+  Children: 'child',
+};
+const family: NavLink[] = relations.flatMap(([rel, people]) =>
+  people.map((p) => ({ href: `/people/${p.slug}`, text: p.data.name, note: KIN[rel] }))
+);
+const familySlugs = new Set(family.map((l) => l.href));
+const backlinks = (await getBacklinks(db, { collection: 'people', slug })).filter(
+  (b) => !familySlugs.has(`/${b.collection}/${b.slug}`)
+);
+const related: NavGroup[] = [
+  { heading: 'Family', links: family },
+  {
+    heading: 'Pages that mention them',
+    links: backlinks.map((b) => ({ href: `/${b.collection}/${b.slug}`, text: b.label })),
+  },
+  { heading: 'See also', links: [{ href: `/#node-${person.slug}`, text: 'The whole pedigree' }] },
+];
 ---
 
-<Base
+<Article
   title={`${label(person)} · The Reeves`}
   description={person.data.summary}
   tips={await getSourceTips(db)}
+  contents={contents}
+  related={related}
+  floatRecords
 >
-  <article>
-    <header class="masthead">
-      {Astro.locals.user && (
-        <a class="app-editlink" href={`/edit/people/${slug}`}>Edit this page</a>
-      )}
-      <h1>{person.data.name}</h1>
-      <p class="dates">
-        <b>{person.data.dates}</b>
-        {person.data.trade && <> · {person.data.trade}</>}
-        {person.data.place && <> · {person.data.place}</>}
-      </p>
-    </header>
+  <Fragment slot="head">
+    {Astro.locals.user && (
+      <a class="app-editlink" href={`/edit/people/${slug}`}>Edit this page</a>
+    )}
+    <h1>{person.data.name}</h1>
+    <p class="dates">
+      <b>{person.data.dates}</b>
+      {person.data.trade && <> · {person.data.trade}</>}
+      {person.data.place && <> · {person.data.place}</>}
+    </p>
+  </Fragment>
 
     {
       portrait && (
-        <figure>
+        <figure slot="figures">
           <img
             src={portrait.src}
             width={portrait.width}
@@ -132,7 +166,7 @@ const relations: Array<[string, ContentRow[]]> = [
 
     <SourceList slugs={cited} />
 
-    <section class="connections">
+    <section class="connections" id="connections">
       <h2>In the pedigree</h2>
       {
         /*
@@ -167,5 +201,4 @@ const relations: Array<[string, ContentRow[]]> = [
         <span><a href={`/#node-${person.slug}`}>See the whole pedigree</a></span>
       </div>
     </section>
-  </article>
-</Base>
+</Article>

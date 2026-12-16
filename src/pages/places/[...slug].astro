@@ -1,10 +1,10 @@
 ---
 import { DB } from '../../lib/bindings';
-import { getEntry, getAll, getSourceTips } from '../../lib/content';
+import { getEntry, getAll, getSourceTips, getBacklinks } from '../../lib/content';
 import { renderEntry } from '../../lib/render';
 import { resolveAsset } from '../../lib/assets';
 import { notFound } from '../../lib/http';
-import Base from '../../layouts/Base.astro';
+import Article, { type NavLink, type NavGroup } from '../../layouts/Article.astro';
 import SourceList from '../../components/SourceList.astro';
 
 const db = DB;
@@ -14,7 +14,7 @@ if (!slug) return notFound(Astro);
 const entry = await getEntry(db, 'places', slug);
 if (!entry) return notFound(Astro);
 
-const { html, citedSources } = await renderEntry(db, 'places', slug, {
+const { html, citedSources, headings } = await renderEntry(db, 'places', slug, {
   frontmatter: entry.data,
   body: entry.body,
 });
@@ -26,26 +26,50 @@ const related = people.filter((p) =>
 );
 
 const image = resolveAsset(entry.data.image);
+
+const contents: NavLink[] = [
+  ...headings.map((h) => ({ href: `#${h.slug}`, text: h.text, sub: h.depth === 3 })),
+  ...(cited.length ? [{ href: '#sources', text: 'Sources' }] : []),
+  ...(related.length ? [{ href: '#people', text: 'People' }] : []),
+];
+const peopleLinks = new Set(related.map((p) => `/people/${p.slug}`));
+const backlinks = (await getBacklinks(db, { collection: 'places', slug })).filter(
+  (b) => !peopleLinks.has(`/${b.collection}/${b.slug}`)
+);
+const nav: NavGroup[] = [
+  {
+    heading: 'People',
+    links: related.map((p) => ({ href: `/people/${p.slug}`, text: p.data.name })),
+  },
+  {
+    heading: 'Pages that mention it',
+    links: backlinks.map((b) => ({ href: `/${b.collection}/${b.slug}`, text: b.label })),
+  },
+];
 ---
 
-<Base title={`${entry.data.name} · The Reeves`} description={entry.data.summary} tips={await getSourceTips(db)}>
-  <article>
-    <header class="masthead">
-      {Astro.locals.user && (
-        <a class="app-editlink" href={`/edit/places/${slug}`}>Edit this page</a>
-      )}
-      <span class="qualifier">
-        {'kind' in entry.data ? entry.data.kind : entry.data.county}
-      </span>
-      <h1>{entry.data.name}</h1>
-      <p class="dates">
-        {'dates' in entry.data && entry.data.dates ? <b>{entry.data.dates}</b> : null}
-        {'county' in entry.data ? <b>{entry.data.county}</b> : null}
-      </p>
-    </header>
+<Article
+  title={`${entry.data.name} · The Reeves`}
+  description={entry.data.summary}
+  tips={await getSourceTips(db)}
+  contents={contents}
+  related={nav}
+  floatRecords
+>
+  <Fragment slot="head">
+    {Astro.locals.user && (
+      <a class="app-editlink" href={`/edit/places/${slug}`}>Edit this page</a>
+    )}
+    <h1>{entry.data.name}</h1>
+    <p class="dates">
+      {'kind' in entry.data ? <span class="kind">{entry.data.kind}</span> : null}
+      {'dates' in entry.data && entry.data.dates ? <> · <b>{entry.data.dates}</b></> : null}
+      {'county' in entry.data ? <b>{entry.data.county}</b> : null}
+    </p>
+  </Fragment>
 
     {image && (
-      <figure>
+      <figure slot="figures">
         <img
           src={image.src}
           width={image.width}
@@ -61,7 +85,7 @@ const image = resolveAsset(entry.data.image);
     <SourceList slugs={cited} />
 
     {related.length > 0 && (
-      <section class="connections">
+      <section class="connections" id="people">
         <h2>People</h2>
         {related.map((p) => (
           <div class="connection">
@@ -71,5 +95,4 @@ const image = resolveAsset(entry.data.image);
         ))}
       </section>
     )}
-  </article>
-</Base>
+</Article>

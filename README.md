@@ -50,6 +50,12 @@ He was shot on 28 February 1786[^raven-annals].                  ← citation
   > July 23. Ann, born 11 July. Martin & Sarah late Wilson Dodman.
   ```
 
+  Each record gets an id from its caption, so it can be linked to directly
+  (`/people/martin-dodman#the-titchwell-burial-register-1854-no-109`), as can every `##` and
+  `###` heading; hovering either shows a `#` that copies the link. On person, place and thing
+  pages the record floats into the right-hand image column beside its passage, unless its
+  transcription is a table.
+
   Put the image under `public/sources/`, cropped to the entry. Only record images belong there:
   the repository is public, so no correspondence.
 
