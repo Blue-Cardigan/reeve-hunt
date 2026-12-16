@@ -1,0 +1,269 @@
+---
+/**
+ * John Raven: the footprints in the snow.
+ *
+ * The one thing this panel teaches is how the killer was found: a track with a distinctive
+ * pattern of nails, kept by the snow, led from the hedge to the stable where Shilling had
+ * slept. The game makes the reader do the matching, and a print is the mirror image of the
+ * sole that made it, which is the trick that makes it a puzzle rather than spot-the-same.
+ */
+import GameScores from '../games/GameScores.astro';
+---
+
+<div class="widget" data-widget="raven-boots">
+  <div class="widget-head">
+    <h2>Match the boot</h2>
+    <span class="widget-sub">snow on the Creake road, 28 February 1786</span>
+  </div>
+  <div class="widget-body">
+    <p>
+      The man who shot John Raven ran off across the fields, and the snow kept his track: a boot
+      with a distinctive pattern of nails. Find the sole that made each print before the snow
+      melts. A print is the sole <em>reversed</em>.
+    </p>
+
+    <div class="game-hud" aria-live="off">
+      <span>Matched <b data-k="score">0</b></span>
+      <span>Snow left <b data-k="time">45</b>s</span>
+      <span class="push game-keys">keys <kbd>1</kbd>–<kbd>4</kbd></span>
+    </div>
+
+    <div class="game-stage rb-stage" tabindex="0">
+      <div class="rb-board">
+        <figure class="rb-print">
+          <svg viewBox="0 0 70 150" data-k="print" aria-label="The print in the snow"></svg>
+          <figcaption class="muted">The print</figcaption>
+        </figure>
+        <div class="rb-soles" data-k="soles" role="group" aria-label="Boots to choose from"></div>
+      </div>
+      <div class="game-overlay" data-k="overlay">
+        <p class="game-title">The track to the Hare Inn</p>
+        <p class="muted" data-k="blurb">45 seconds. A wrong boot costs three.</p>
+        <button type="button" class="is-on game-big" data-k="start">Follow the track</button>
+      </div>
+    </div>
+
+    <p class="game-reveal" data-k="reveal" hidden>
+      In 1786 the track ran from the hedge, where a powder horn and a coat lay, across the fields to
+      the stable of the Hare Inn at Docking, where John Shilling had slept. With an ostler who saw
+      him in the yard and the shot in his pocket, it hanged him on 25 March. Nothing in it
+      explained why he did it.
+    </p>
+
+    <GameScores game="raven-boots" />
+  </div>
+  <div class="widget-foot">
+    Bernard Phillips, <em>John Raven's Death</em>, Annals of Crime (c.1986). The nail patterns
+    here are invented; the 1786 pattern was not recorded.
+  </div>
+</div>
+
+<style is:global>
+  .rb-board {
+    display: grid;
+    grid-template-columns: minmax(5rem, 8rem) 1fr;
+    gap: 1rem;
+    padding: 0.9rem;
+    align-items: center;
+    min-height: 15rem;
+  }
+  .rb-print {
+    margin: 0;
+    text-align: center;
+  }
+  .rb-print svg {
+    background: color-mix(in srgb, #dfe8ef 70%, var(--paper));
+    border-radius: 4px;
+  }
+  .rb-soles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(3.6rem, 1fr));
+    gap: 0.5rem;
+  }
+  .rb-soles button {
+    padding: 0.3rem 0.2rem 0.2rem !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+  }
+  .rb-soles button svg {
+    max-width: 4.2rem;
+  }
+  @media (max-width: 30rem) {
+    .rb-board {
+      grid-template-columns: 1fr;
+    }
+    .rb-print svg {
+      max-width: 5.5rem;
+      margin: 0 auto;
+    }
+  }
+</style>
+
+<script>
+  import { initScores, offerScore } from '../../scripts/game-scores';
+
+  const root = document.querySelector<HTMLElement>('[data-widget="raven-boots"]');
+  if (root) {
+    const $ = (k: string) => root.querySelector<HTMLElement>(`[data-k="${k}"]`)!;
+    initScores(root);
+
+    // Nail positions on a 3 × 9 grid inside the sole; x is mirrored for the print.
+    const COLS = [22, 35, 48];
+    const ROWS = [18, 31, 44, 57, 70, 92, 105, 118, 131];
+    const ALL = COLS.flatMap((_, c) => ROWS.map((_, r) => `${c},${r}`));
+    // A left boot: the outline is deliberately lopsided so the mirroring shows.
+    const SOLE =
+      'M30 6 C46 4 58 14 58 34 C58 52 54 66 52 78 L50 86 C54 98 56 112 54 128 C52 140 44 146 34 146 C24 146 16 140 15 128 C14 110 18 96 20 86 L18 78 C14 64 10 48 12 30 C14 14 20 7 30 6 Z';
+
+    const NS = 'http://www.w3.org/2000/svg';
+    function draw(svg: SVGSVGElement, nails: string[], mirror: boolean, snow: boolean) {
+      svg.replaceChildren();
+      const g = document.createElementNS(NS, 'g');
+      if (mirror) g.setAttribute('transform', 'translate(70 0) scale(-1 1)');
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', SOLE);
+      p.setAttribute('fill', snow ? '#b9c7d3' : 'var(--ink-soft)');
+      p.setAttribute('opacity', snow ? '0.75' : '0.9');
+      g.append(p);
+      for (const n of nails) {
+        const [c, r] = n.split(',').map(Number);
+        const dot = document.createElementNS(NS, 'circle');
+        dot.setAttribute('cx', String(COLS[c]));
+        dot.setAttribute('cy', String(ROWS[r]));
+        dot.setAttribute('r', '3.6');
+        dot.setAttribute('fill', snow ? '#4d5d6b' : '#e7dcc6');
+        g.append(dot);
+      }
+      svg.append(g);
+    }
+
+    const shuffle = <T,>(a: T[]) => {
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
+    const key = (n: string[]) => [...n].sort().join('|');
+    const mirrorSet = (n: string[]) => n.map((s) => s.replace(/^(\d)/, (c) => String(2 - Number(c))));
+
+    function variant(base: string[], moves: number) {
+      const out = [...base];
+      for (let i = 0; i < moves; i++) {
+        const empty = ALL.filter((p) => !out.includes(p));
+        out[Math.floor(Math.random() * out.length)] = empty[Math.floor(Math.random() * empty.length)];
+      }
+      return out;
+    }
+
+    let score = 0;
+    let deadline = 0;
+    let timer = 0;
+    let answer = 0;
+    let busy = false;
+    let playing = false;
+
+    function round() {
+      busy = false;
+      const options = score < 3 ? 3 : 4;
+      const moves = score < 5 ? 2 : 1;
+      let sole: string[];
+      do sole = shuffle([...ALL]).slice(0, 9 + Math.floor(Math.random() * 3));
+      while (key(sole) === key(mirrorSet(sole)));
+      const seen = new Set([key(sole)]);
+      const decoys: string[][] = [];
+      // From the fourth print on, one decoy is the print itself, not reversed: the trap.
+      if (score >= 3 && !seen.has(key(mirrorSet(sole)))) {
+        decoys.push(mirrorSet(sole));
+        seen.add(key(mirrorSet(sole)));
+      }
+      while (decoys.length < options - 1) {
+        const v = variant(sole, moves);
+        if (!seen.has(key(v))) {
+          seen.add(key(v));
+          decoys.push(v);
+        }
+      }
+      const hadFocus = root!.contains(document.activeElement);
+      const all = shuffle([sole, ...decoys]);
+      answer = all.indexOf(sole);
+      draw($('print') as unknown as SVGSVGElement, sole, true, true);
+      const wrap = $('soles');
+      wrap.replaceChildren();
+      all.forEach((nails, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', `Boot ${i + 1}`);
+        const svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('viewBox', '0 0 70 150');
+        draw(svg, nails, false, false);
+        const k = document.createElement('kbd');
+        k.textContent = String(i + 1);
+        b.append(svg, k);
+        b.addEventListener('click', () => pick(i));
+        wrap.append(b);
+      });
+      if (hadFocus && !root!.contains(document.activeElement))
+        root!.querySelector<HTMLElement>('.rb-stage')!.focus({ preventScroll: true });
+    }
+
+    function pick(i: number) {
+      if (!playing || busy) return;
+      const btns = [...$('soles').querySelectorAll('button')];
+      if (i >= btns.length) return;
+      busy = true;
+      if (i === answer) {
+        score++;
+        $('score').textContent = String(score);
+        btns[i].classList.add('is-right');
+        setTimeout(round, 350);
+      } else {
+        deadline -= 3000;
+        btns[i].classList.add('is-wrong');
+        btns[answer].classList.add('is-right');
+        setTimeout(round, 900);
+      }
+    }
+
+    function tick() {
+      const left = Math.max(0, Math.ceil((deadline - performance.now()) / 1000));
+      $('time').textContent = String(left);
+      if (left <= 0) return end();
+      timer = requestAnimationFrame(tick);
+    }
+
+    function start() {
+      score = 0;
+      $('score').textContent = '0';
+      deadline = performance.now() + 45000;
+      playing = true;
+      $('overlay').hidden = true;
+      $('reveal').hidden = true;
+      round();
+      root!.querySelector<HTMLElement>('.rb-stage')!.focus({ preventScroll: true });
+      timer = requestAnimationFrame(tick);
+    }
+
+    function end() {
+      playing = false;
+      cancelAnimationFrame(timer);
+      $('overlay').hidden = false;
+      root!.querySelector('[data-k="overlay"] .game-title')!.textContent = 'The snow has melted';
+      $('blurb').textContent = `You matched ${score} print${score === 1 ? '' : 's'}.`;
+      $('start').textContent = 'Try again';
+      $('reveal').hidden = false;
+      offerScore(root!, score, `You matched ${score} print${score === 1 ? '' : 's'} before the thaw.`);
+    }
+
+    $('start').addEventListener('click', start);
+    root.addEventListener('keydown', (e) => {
+      const k = (e as KeyboardEvent).key;
+      if (/^[1-4]$/.test(k)) {
+        e.preventDefault();
+        pick(Number(k) - 1);
+      }
+    });
+  }
+</script>

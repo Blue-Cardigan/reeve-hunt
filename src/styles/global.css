@@ -880,6 +880,219 @@
   }
 }
 
+@layer components {
+  /* ---- Minigames ----------------------------------------------------
+   * Shared parts for the panels that are games: a stage with a start/end overlay, a heads-up
+   * row, big choice buttons that work as tap targets, a d-pad for touch, and the scoreboard.
+   */
+  .widget .game-hud {
+    display: flex;
+    gap: 0.4rem 1rem;
+    flex-wrap: wrap;
+    align-items: baseline;
+    margin-bottom: 0.6rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-soft);
+  }
+  .widget .game-hud b {
+    color: var(--ink);
+  }
+  .widget .game-hud .push {
+    margin-left: auto;
+  }
+  .widget .game-stage {
+    position: relative;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--paper);
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .widget .game-stage:focus-visible {
+    outline: 2px solid var(--seal);
+    outline-offset: 2px;
+  }
+  .widget .game-stage canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .widget .game-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    padding: 1rem;
+    text-align: center;
+    background: color-mix(in srgb, var(--paper-raised) 92%, transparent);
+    z-index: 2;
+  }
+  .widget .game-overlay[hidden] {
+    display: none;
+  }
+  .widget .game-overlay p {
+    margin: 0;
+    max-width: 30rem;
+  }
+  .widget .game-overlay .game-title {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    color: var(--ink);
+  }
+  .widget .game-big {
+    font-size: var(--step-0);
+    padding: 0.55em 1.3em;
+  }
+  .widget .game-choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: 0.5rem;
+  }
+  .widget .game-choices button {
+    min-height: 2.9rem;
+    text-align: left;
+    display: flex;
+    gap: 0.55rem;
+    align-items: center;
+  }
+  .widget .game-choices button kbd,
+  .widget kbd {
+    font: inherit;
+    font-size: 0.78em;
+    min-width: 1.5em;
+    padding: 0 0.3em;
+    border: 1px solid var(--rule);
+    border-bottom-width: 2px;
+    border-radius: 3px;
+    color: var(--ink-faint);
+    text-align: center;
+    background: var(--paper-raised);
+  }
+  .widget button.is-right {
+    background: var(--accent-verified);
+    border-color: var(--accent-verified);
+    color: var(--paper);
+  }
+  .widget button.is-wrong {
+    background: var(--seal-tint);
+    border-color: var(--seal);
+    color: var(--seal);
+  }
+  .widget button:disabled {
+    cursor: default;
+  }
+  .widget .game-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 3.1rem);
+    grid-template-rows: repeat(2, 3.1rem);
+    gap: 0.3rem;
+    justify-content: center;
+    margin-top: 0.7rem;
+  }
+  .widget .game-pad button {
+    padding: 0;
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+  .widget .game-pad [data-dir='up'] {
+    grid-column: 2;
+  }
+  .widget .game-pad [data-dir='left'] {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .widget .game-pad [data-dir='down'] {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .widget .game-pad [data-dir='right'] {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .widget .game-pad.touch-only {
+      display: none;
+    }
+  }
+  .widget .game-keys {
+    color: var(--ink-faint);
+  }
+  @media (hover: none) {
+    .widget .game-keys {
+      display: none;
+    }
+  }
+  .widget .game-reveal {
+    margin-top: 0.9rem;
+    padding: 0.7rem 0.9rem;
+    border-left: 3px solid var(--seal);
+    background: var(--seal-tint);
+    border-radius: 0 4px 4px 0;
+    color: var(--ink);
+  }
+  .widget .game-reveal[hidden] {
+    display: none;
+  }
+
+  .widget .game-scores {
+    margin-top: 0.9rem;
+  }
+  .widget .gs-save {
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--paper);
+    margin-bottom: 0.6rem;
+  }
+  .widget .gs-save[hidden] {
+    display: none;
+  }
+  .widget .gs-result {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .widget .gs-name {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    flex: 1 1 10rem;
+    color: var(--ink-faint);
+  }
+  .widget .gs-name input {
+    font: inherit;
+    padding: 0.4em 0.5em;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--paper-raised);
+    color: var(--ink);
+  }
+  .widget .gs-save .row {
+    align-items: flex-end;
+  }
+  .widget .gs-board summary {
+    cursor: pointer;
+    color: var(--ink-soft);
+  }
+  .widget .gs-list {
+    margin: 0.5rem 0 0;
+    padding-left: 1.6rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .widget .gs-list li span {
+    display: inline-block;
+    min-width: 10rem;
+  }
+  .widget .gs-list li.is-mine {
+    color: var(--seal);
+    font-weight: 600;
+  }
+}
+
 @layer utilities {
   /*
    * The image column. In the utilities layer so it beats the figure margins set in

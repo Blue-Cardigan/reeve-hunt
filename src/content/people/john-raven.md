@@ -10,7 +10,7 @@ kinship: spine
 generation: 7
 spouses: []
 placement: verified
-widget: raven-tuesday
+widget: raven-boots
 summary: Shot on the Creake road; named his killer before he died
 birthOrder: 1
 ---

@@ -1,43 +1,62 @@
 ---
 /**
- * Dispatcher for the per-ancestor widgets.
+ * Dispatcher for the person-page panels.
  *
- * Static imports rather than a dynamic `import()` so that an unknown widget name is caught
- * at build time by the map lookup below, and so nothing ships that no page references.
+ * Each panel teaches one thing about one person, and most are minigames that save scores
+ * (see src/data/games.ts and src/pages/api/scores.ts). Static imports rather than a dynamic
+ * `import()` so that an unknown widget name is caught by the map lookup below, and so nothing
+ * ships that no page references.
  */
-import RavenTuesday from './widgets/RavenTuesday.astro';
-import SimmsSeizures from './widgets/SimmsSeizures.astro';
-import WreckRule from './widgets/WreckRule.astro';
-import ReephamRound from './widgets/ReephamRound.astro';
-import TramThatNeverCame from './widgets/TramThatNeverCame.astro';
-import MoneyInMoneyOut from './widgets/MoneyInMoneyOut.astro';
-import ReeveTetrahedron from './widgets/ReeveTetrahedron.astro';
-import TwoMarriages from './widgets/TwoMarriages.astro';
-import MarryatFlags from './widgets/MarryatFlags.astro';
+import RavenBoots from './widgets/RavenBoots.astro';
+import SimmsCoast from './widgets/SimmsCoast.astro';
+import WreckWitness from './widgets/WreckWitness.astro';
+import ReephamRounds from './widgets/ReephamRounds.astro';
+import ProbateLadder from './widgets/ProbateLadder.astro';
+import TorgauEscape from './widgets/TorgauEscape.astro';
+import ReeveTetra from './widgets/ReeveTetra.astro';
+import WhichMary from './widgets/WhichMary.astro';
+import DodmanWill from './widgets/DodmanWill.astro';
 
 const REGISTRY = {
-  'raven-tuesday': RavenTuesday,
-  'simms-seizures': SimmsSeizures,
-  'wreck-rule': WreckRule,
-  'reepham-round': ReephamRound,
-  'tram-that-never-came': TramThatNeverCame,
-  'money-in-money-out': MoneyInMoneyOut,
-  'reeve-tetrahedron': ReeveTetrahedron,
-  'two-marriages': TwoMarriages,
-  'marryat-flags': MarryatFlags,
+  'raven-boots': RavenBoots,
+  'simms-coast': SimmsCoast,
+  'wreck-witness': WreckWitness,
+  'reepham-round': ReephamRounds,
+  'probate-ladder': ProbateLadder,
+  'torgau-escape': TorgauEscape,
+  'reeve-tetra': ReeveTetra,
+  'which-mary': WhichMary,
+  'dodman-will': DodmanWill,
 } as const;
+
+/**
+ * Names the first set of panels used. Person pages render from D1, whose rows may still
+ * carry these until the content is next seeded or edited, so they keep working. `null`
+ * means the panel was retired with nothing in its place.
+ */
+const RETIRED: Record<string, keyof typeof REGISTRY | null> = {
+  'raven-tuesday': 'raven-boots',
+  'simms-seizures': 'simms-coast',
+  'wreck-rule': 'wreck-witness',
+  'tram-that-never-came': 'probate-ladder',
+  'money-in-money-out': 'torgau-escape',
+  'reeve-tetrahedron': 'reeve-tetra',
+  'two-marriages': 'which-mary',
+  'marryat-flags': null,
+};
 
 interface Props {
   name: string;
 }
 const { name } = Astro.props;
-const Component = REGISTRY[name as keyof typeof REGISTRY];
+const key = name in RETIRED ? RETIRED[name] : (name as keyof typeof REGISTRY);
+const Component = key ? REGISTRY[key] : null;
 
-if (!Component) {
+if (key && !Component) {
   throw new Error(
     `Unknown widget "${name}". Add it to src/components/widgets/ and register it in Widget.astro.`
   );
 }
 ---
 
-<Component />
+{Component && <Component />}

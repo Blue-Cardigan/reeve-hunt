@@ -16,7 +16,7 @@ placement: verified
 portrait: ../../assets/people/edmund-reeve-solicitor-1924.jpg
 portraitCaption: Edmund Reeve of Norwich, photographed in 1924, aged about 63.
 portraitSource: photo-captions
-widget: tram-that-never-came
+widget: probate-ladder
 summary: Founded Mills & Reeve to do the legal work for trams that never ran
 birthOrder: 1
 ---

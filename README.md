@@ -15,7 +15,7 @@ npm install && npm run dev
 | `src/content/things/` | Objects, institutions, events and ideas — the crest, the wreck, the tetrahedra. |
 | `src/content/places/` | Brancaster, Titchwell, Reepham, Norwich, Burnham. |
 | `src/content/sources/` | The citation register. Every `[^slug]` in prose resolves to one of these. |
-| `src/components/widgets/` | One bespoke panel per direct ancestor. Registered in `Widget.astro`. |
+| `src/components/widgets/` | One panel per person, each teaching one thing about them; most are minigames. Registered in `Widget.astro`. Games that save scores are listed in `src/data/games.ts`; scores live in the D1 `game_scores` table behind `/api/scores`. |
 | `public/sources/` | Scans and PDFs, served as citation targets and embedded inline. |
 | `public/portraits/` | Family photographs and portraits set into a biography's prose, beyond the one `portrait` a person page carries in its masthead. Note the licence in the caption for anything not from the family's own prints. |
 | `reference/` | The upstream D60 puzzle-hunt record this was built from, kept for provenance; `reference/replicas/` holds modern replicas of the scanned documents and `reference/transcripts/` the December 2026 research notes. The scans themselves are in `public/sources/`. |

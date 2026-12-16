@@ -1,0 +1,223 @@
+---
+/**
+ * Joseph Newman Reeve: where "Cutfinger" comes from.
+ *
+ * The single thing worth carrying away: in the 1833 record, fingers being cut off for rings
+ * comes up once, in Joseph's own explanation of why he took charge of the bodies. The family
+ * remembered him by it. A who-said-it quiz over the real lines of the inquiry and trial puts
+ * the reader in front of that line without telling them in advance.
+ */
+import GameScores from '../games/GameScores.astro';
+
+const SPEAKERS = {
+  joseph: 'Joseph Reeve himself',
+  large: 'Charles Large, Brancaster seaman',
+  west: "Hannah West, Mrs Pyne's maid",
+  coast: 'The coastguard commander',
+  judge: 'Baron Vaughan, the judge',
+} as const;
+
+// Lines as quoted on this page from the Annals of Crime series and the coastguard report.
+// `gist` marks a paraphrase of evidence rather than a quotation.
+const LINES = [
+  { q: 'Give me that bag.', who: 'joseph', note: 'Said on the deck, as a reticule was fished out of the flooded cabin. A witness reported it.' },
+  { q: 'I saw Newman Reeve take a ribbon from the body of the stout lady.', who: 'large', note: 'Evidence at the Docking inquiry, October 1833.' },
+  { q: 'Her mistress sailed with thousands of pounds in jewellery and cash, in one padlocked chest.', who: 'west', gist: true, note: 'Only a silver snuff box was ever found.' },
+  { q: '…to protect them from revolting indignities such as having their fingers cut off to get the rings off them.', who: 'joseph', note: "His own explanation of why he took charge of the bodies. It is the only place fingers come into the record." },
+  { q: 'The ear was red and bleeding.', who: 'large', gist: true, note: 'Of the drop earring he said Reeve took from a dead woman.' },
+  { q: '…from a mistaken idea of his authority.', who: 'coast', note: 'The confidential report to Lord Melbourne, which called it a disgraceful occurrence.' },
+  { q: 'I can’t recollect.', who: 'large', note: 'Under cross-examination by Sir James Scarlett at the assizes, March 1834.' },
+  { q: '…without the slightest stain upon him.', who: 'judge', note: 'Stopping the case. The jury returned not guilty, to applause.' },
+  { q: 'My father-in-law, Mr Law Simms, Lord of the Manor of Brancaster.', who: 'joseph', note: 'Why he was on the beach at all: as the lord’s representative, with rights of wreck.' },
+] as const;
+---
+
+<div class="widget" data-widget="wreck-witness" data-lines={JSON.stringify(LINES)} data-speakers={JSON.stringify(SPEAKERS)}>
+  <div class="widget-head">
+    <h2>Who said it?</h2>
+    <span class="widget-sub">the Earl of Wemyss inquiry and trial, 1833–34</span>
+  </div>
+  <div class="widget-body">
+    <p>
+      Nine lines from the inquiry at Docking and the trial at Norwich. For each, pick who said it.
+      Faster answers score more.
+    </p>
+
+    <div class="game-hud">
+      <span>Line <b data-k="n">1</b> of {LINES.length}</span>
+      <span>Score <b data-k="score">0</b></span>
+      <span class="push game-keys">keys <kbd>1</kbd>–<kbd>4</kbd></span>
+    </div>
+
+    <div class="game-stage ww-stage" tabindex="0">
+      <div class="ww-card">
+        <blockquote data-k="quote">&nbsp;</blockquote>
+        <div class="ww-timer"><span data-k="bar"></span></div>
+        <div class="game-choices" data-k="choices"></div>
+        <p class="muted ww-note" data-k="note">&nbsp;</p>
+      </div>
+      <div class="game-overlay" data-k="overlay">
+        <p class="game-title" data-k="title">The Docking inquiry</p>
+        <p class="muted" data-k="blurb">Ten seconds a line.</p>
+        <button type="button" class="is-on game-big" data-k="start">Hear the evidence</button>
+      </div>
+    </div>
+
+    <p class="game-reveal" data-k="reveal" hidden>
+      The words "fingers cut off" come into the 1833 evidence once, and Joseph said them, to
+      explain why he would not leave the bodies to anyone else. He was acquitted. The family
+      remembered him as <strong>Cutfinger</strong>, and kept a newspaper cutting with that headline
+      for a hundred years.
+    </p>
+
+    <GameScores game="wreck-witness" />
+  </div>
+  <div class="widget-foot">
+    Bernard Phillips, <em>Annals of Crime</em> (c.1983), from the depositions; the coastguard
+    report to Lord Melbourne. Two lines marked ≈ are the substance of evidence, not its words.
+  </div>
+</div>
+
+<style is:global>
+  .ww-card {
+    padding: 1rem;
+    min-height: 17rem;
+  }
+  .ww-card blockquote {
+    margin: 0 0 0.8rem;
+    font-family: var(--font-display);
+    font-size: var(--step-0);
+    line-height: 1.4;
+    min-height: 3.2em;
+  }
+  .ww-timer {
+    height: 3px;
+    background: var(--rule);
+    margin-bottom: 0.8rem;
+  }
+  .ww-timer span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: var(--seal);
+    transform-origin: left;
+  }
+  .ww-note {
+    margin-top: 0.7rem !important;
+    min-height: 2.6em;
+  }
+</style>
+
+<script>
+  import { initScores, offerScore, sample } from '../../scripts/game-scores';
+
+  const root = document.querySelector<HTMLElement>('[data-widget="wreck-witness"]');
+  if (root) {
+    const $ = (k: string) => root.querySelector<HTMLElement>(`[data-k="${k}"]`)!;
+    initScores(root);
+    const LINES: { q: string; who: string; note: string; gist?: boolean }[] = JSON.parse(root.dataset.lines!);
+    const SPEAKERS: Record<string, string> = JSON.parse(root.dataset.speakers!);
+    const LIMIT = 10000;
+
+    let i = 0;
+    let score = 0;
+    let shownAt = 0;
+    let raf = 0;
+    let options: string[] = [];
+    let answered = true;
+    let playing = false;
+
+    function show() {
+      const line = LINES[i];
+      answered = false;
+      $('n').textContent = String(i + 1);
+      $('quote').textContent = (line.gist ? '≈ ' : '“') + line.q + (line.gist ? '' : '”');
+      $('note').innerHTML = '&nbsp;';
+      const others = sample(Object.keys(SPEAKERS).filter((k) => k !== line.who), 3);
+      options = sample([line.who, ...others], 4);
+      const box = $('choices');
+      box.replaceChildren();
+      options.forEach((who, n) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        const k = document.createElement('kbd');
+        k.textContent = String(n + 1);
+        b.append(k, SPEAKERS[who]);
+        b.addEventListener('click', () => answer(n));
+        box.append(b);
+      });
+      shownAt = performance.now();
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(tick);
+    }
+
+    function tick(now: number) {
+      const left = Math.max(0, 1 - (now - shownAt) / LIMIT);
+      $('bar').style.transform = `scaleX(${left})`;
+      if (left <= 0 && !answered) return answer(-1);
+      if (!answered) raf = requestAnimationFrame(tick);
+    }
+
+    function answer(n: number) {
+      if (!playing || answered) return;
+      if (n >= options.length) return;
+      answered = true;
+      cancelAnimationFrame(raf);
+      const line = LINES[i];
+      const btns = [...$('choices').querySelectorAll('button')];
+      btns.forEach((b) => (b.disabled = true));
+      const right = options.indexOf(line.who);
+      btns[right].classList.add('is-right');
+      if (n === right) {
+        const left = Math.max(0, LIMIT - (performance.now() - shownAt));
+        score += 50 + Math.round((left / LIMIT) * 50);
+        $('score').textContent = String(score);
+      } else if (n >= 0) btns[n].classList.add('is-wrong');
+      $('note').textContent = line.note;
+      const next = document.createElement('button');
+      next.type = 'button';
+      next.className = 'is-on';
+      next.textContent = i + 1 < LINES.length ? 'Next line →' : 'See the verdict';
+      next.addEventListener('click', advance);
+      $('note').append(' ', next);
+      next.focus({ preventScroll: true });
+    }
+
+    function advance() {
+      i++;
+      if (i < LINES.length) {
+        show();
+        root!.querySelector<HTMLElement>('.ww-stage')!.focus({ preventScroll: true });
+      } else end();
+    }
+
+    function start() {
+      i = 0;
+      score = 0;
+      playing = true;
+      $('score').textContent = '0';
+      $('overlay').hidden = true;
+      $('reveal').hidden = true;
+      show();
+      root!.querySelector<HTMLElement>('.ww-stage')!.focus({ preventScroll: true });
+    }
+
+    function end() {
+      playing = false;
+      $('title').textContent = 'Not guilty';
+      $('blurb').textContent = `You scored ${score} of a possible ${LINES.length * 100}.`;
+      $('start').textContent = 'Hear it again';
+      $('overlay').hidden = false;
+      $('reveal').hidden = false;
+      offerScore(root!, score, `You scored ${score} points.`);
+    }
+
+    $('start').addEventListener('click', start);
+    root.addEventListener('keydown', (e) => {
+      if (/^[1-4]$/.test(e.key) && playing && !answered) {
+        e.preventDefault();
+        answer(Number(e.key) - 1);
+      }
+    });
+  }
+</script>

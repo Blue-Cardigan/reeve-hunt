@@ -1,0 +1,303 @@
+---
+/**
+ * Edmund Reeve, Poor Law medical officer: the round.
+ *
+ * What the job was, made physical: a district of villages ridden on horseback, every day,
+ * for a fixed stipend. The puzzle is a short travelling-doctor problem on the real map around
+ * Reepham (coordinates from Wikidata); the score rewards a short route found quickly.
+ */
+import GameScores from '../games/GameScores.astro';
+
+// lon, lat (Wikidata P625)
+const VILLAGES: [string, number, number][] = [
+  ['Reepham', 1.112, 52.762],
+  ['Salle', 1.12557, 52.7796],
+  ['Cawston', 1.167, 52.767],
+  ['Booton', 1.125439, 52.761],
+  ['Kerdiston', 1.077778, 52.777778],
+  ['Wood Dalling', 1.097361, 52.800089],
+  ['Heydon', 1.13589, 52.80632],
+  ['Themelthorpe', 1.046219, 52.772711],
+  ['Foulsham', 1.010569, 52.78055],
+  ['Guestwick', 1.057261, 52.801],
+  ['Great Witchingham', 1.1092, 52.7307],
+  ['Swannington', 1.159289, 52.728839],
+  ['Alderford', 1.143483, 52.7256],
+  ['Haveringland', 1.193739, 52.739831],
+  ['Brandiston', 1.15685, 52.751139],
+  ['Bawdeswell', 1.029842, 52.746619],
+  ['Sparham', 1.066881, 52.734569],
+  ['Hackford', 1.081, 52.758],
+];
+const K = 2100;
+const COS = Math.cos((52.77 * Math.PI) / 180);
+const pts = VILLAGES.map(([name, lon, lat]) => ({
+  name,
+  lon,
+  lat,
+  x: +((lon - 0.985) * COS * K).toFixed(1),
+  y: +((52.835 - lat) * K).toFixed(1),
+}));
+---
+
+<div class="widget" data-widget="reepham-round" data-pts={JSON.stringify(pts)}>
+  <div class="widget-head">
+    <h2>The doctor's round</h2>
+    <span class="widget-sub">the villages around Reepham, 1870s</span>
+  </div>
+  <div class="widget-body">
+    <p>
+      A Poor Law medical officer rode his district every day, and the Union paid him the same
+      however many were ill. Plan three days of calls from Reepham: tap the villages in the order
+      you'll ride them, and get home by the shortest way you can.
+    </p>
+
+    <div class="game-hud">
+      <span>Day <b data-k="day">1</b> of 3</span>
+      <span>Ridden <b data-k="miles">0.0</b> miles</span>
+      <span>Score <b data-k="score">0</b></span>
+      <span class="push game-keys">keys <kbd>1</kbd>–<kbd>6</kbd>, <kbd>⌫</kbd> undo</span>
+    </div>
+
+    <div class="game-stage" tabindex="0" data-k="stage">
+      <svg viewBox="0 0 300 245" data-k="map" aria-label="Map of villages around Reepham"></svg>
+      <div class="game-overlay" data-k="overlay">
+        <p class="game-title" data-k="title">Saddle up</p>
+        <p class="muted" data-k="blurb">Four calls, then five, then six. Short routes and quick decisions score best.</p>
+        <button type="button" class="is-on game-big" data-k="start">Start the first day</button>
+      </div>
+    </div>
+    <div class="row" style="margin-top:.6rem">
+      <button type="button" data-k="undo">Undo</button>
+      <span class="muted" data-k="msg"></span>
+    </div>
+
+    <p class="game-reveal" data-k="reveal" hidden></p>
+
+    <GameScores game="reepham-round" />
+  </div>
+  <div class="widget-foot">
+    Distances are as the crow flies; the lanes were longer. Which parishes made up the 5th district
+    of the Aylsham Union is not recorded here, so these are simply the villages around Reepham.
+  </div>
+</div>
+
+<style is:global>
+  [data-widget='reepham-round'] svg text {
+    font-family: var(--font-ui);
+    font-size: 6.5px;
+    fill: var(--ink-soft);
+    pointer-events: none;
+  }
+  [data-widget='reepham-round'] .call {
+    cursor: pointer;
+  }
+  [data-widget='reepham-round'] .call text.num {
+    fill: var(--paper);
+    font-weight: 700;
+    font-size: 6.5px;
+  }
+  [data-widget='reepham-round'] svg text.faint {
+    font-size: 5.5px;
+    opacity: 0.6;
+  }
+</style>
+
+<script>
+  import { initScores, offerScore, sample } from '../../scripts/game-scores';
+
+  const root = document.querySelector<HTMLElement>('[data-widget="reepham-round"]');
+  if (root) {
+    const $ = (k: string) => root.querySelector<HTMLElement>(`[data-k="${k}"]`)!;
+    initScores(root);
+    type P = { name: string; lon: number; lat: number; x: number; y: number };
+    const PTS: P[] = JSON.parse(root.dataset.pts!);
+    const HOME = PTS[0];
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = $('map') as unknown as SVGSVGElement;
+
+    const R = 3958.8;
+    function miles(a: P, b: P) {
+      const r = Math.PI / 180;
+      const dLat = (b.lat - a.lat) * r;
+      const dLon = (b.lon - a.lon) * r;
+      const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(h));
+    }
+    const routeLen = (r: P[]) => {
+      let d = 0;
+      let at = HOME;
+      for (const p of r) {
+        d += miles(at, p);
+        at = p;
+      }
+      return d + miles(at, HOME);
+    };
+    function best(calls: P[]): number {
+      let min = Infinity;
+      const perm = (rest: P[], acc: P[]) => {
+        if (!rest.length) return void (min = Math.min(min, routeLen(acc)));
+        rest.forEach((p, i) => perm([...rest.slice(0, i), ...rest.slice(i + 1)], [...acc, p]));
+      };
+      perm(calls, []);
+      return min;
+    }
+
+    let day = 0;
+    let score = 0;
+    let totalMiles = 0;
+    let calls: P[] = [];
+    let route: P[] = [];
+    let dayStart = 0;
+    let playing = false;
+
+    function el(tag: string, attrs: Record<string, string | number>) {
+      const e = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
+      return e;
+    }
+
+    function draw() {
+      svg.replaceChildren();
+      // The route so far
+      const path = [HOME, ...route, ...(route.length === calls.length && calls.length ? [HOME] : [])];
+      if (path.length > 1) {
+        svg.append(
+          el('polyline', {
+            points: path.map((p) => `${p.x},${p.y}`).join(' '),
+            fill: 'none',
+            stroke: 'var(--seal)',
+            'stroke-width': 1.8,
+            'stroke-dasharray': '4 2',
+          })
+        );
+      }
+      for (const p of PTS) {
+        const ci = calls.indexOf(p);
+        const isHome = p === HOME;
+        const g = el('g', {});
+        if (ci >= 0) {
+          const visited = route.includes(p);
+          g.setAttribute('class', 'call');
+          g.append(el('circle', { cx: p.x, cy: p.y, r: 6, fill: visited ? 'var(--ink-faint)' : 'var(--seal)' }));
+          const n = el('text', { x: p.x, y: p.y + 2.3, 'text-anchor': 'middle', class: 'num' });
+          n.textContent = String(ci + 1);
+          g.append(n);
+          g.addEventListener('click', () => visit(ci));
+        } else {
+          g.append(
+            el('circle', {
+              cx: p.x,
+              cy: p.y,
+              r: isHome ? 5 : 2,
+              fill: isHome ? 'var(--accent-verified)' : 'var(--ink-faint)',
+            })
+          );
+        }
+        const t = el('text', { x: p.x + (ci >= 0 ? 8 : 4), y: p.y + 2.2 });
+        t.textContent = isHome ? 'Reepham (home)' : p.name;
+        if (isHome) {
+          t.setAttribute('x', String(p.x - 7));
+          t.setAttribute('text-anchor', 'end');
+        }
+        if (ci < 0 && !isHome) t.setAttribute('class', 'faint');
+        g.append(t);
+        svg.append(g);
+      }
+      const d = path.reduce((a, p, i) => (i ? a + miles(path[i - 1], p) : a), 0);
+      $('miles').textContent = d.toFixed(1);
+    }
+
+    function newDay() {
+      const n = 4 + day;
+      calls = sample(PTS.slice(1), n);
+      route = [];
+      dayStart = performance.now();
+      $('day').textContent = String(day + 1);
+      $('msg').textContent = `${n} calls today.`;
+      draw();
+    }
+
+    function visit(ci: number) {
+      if (!playing) return;
+      const p = calls[ci];
+      if (!p || route.includes(p)) return;
+      route.push(p);
+      draw();
+      if (route.length === calls.length) finishDay();
+    }
+
+    function finishDay() {
+      playing = false;
+      const mine = routeLen(route);
+      const opt = best(calls);
+      const over = Math.max(0, mine - opt);
+      const secs = (performance.now() - dayStart) / 1000;
+      const routePts = Math.max(0, Math.round(100 - over * 25));
+      const speedPts = Math.max(0, Math.round(50 - secs * 2));
+      score += routePts + speedPts;
+      totalMiles += mine;
+      $('score').textContent = String(score);
+      const verdict = over < 0.05 ? 'the shortest way round' : `${over.toFixed(1)} miles longer than the shortest`;
+      $('msg').textContent = `${mine.toFixed(1)} miles, ${verdict}. +${routePts + speedPts}`;
+      setTimeout(() => {
+        day++;
+        if (day < 3) {
+          $('title').textContent = `Day ${day} done: ${mine.toFixed(1)} miles`;
+          $('blurb').textContent = `That was ${verdict}.`;
+          $('start').textContent = `Start day ${day + 1}`;
+          $('overlay').hidden = false;
+        } else end();
+      }, 900);
+    }
+
+    function end() {
+      $('title').textContent = `Three days, ${totalMiles.toFixed(0)} miles`;
+      $('blurb').textContent = `You scored ${score}.`;
+      $('start').textContent = 'Ride again';
+      $('overlay').hidden = false;
+      const r = $('reveal');
+      r.textContent = `You rode about ${totalMiles.toFixed(0)} miles as the crow flies, which is more by lane. Edmund Reeve did this kind of round every day from Reepham, in winter too, as the medical officer for the 5th district of the Aylsham Union. The Union paid him a fixed sum whatever the caseload, and in many unions the doctor bought the drugs himself. It was reckoned the worst job in medicine.`;
+      r.hidden = false;
+      day = 0;
+      offerScore(root!, score, `Three days' rounds: ${score} points.`);
+      score = 0;
+      totalMiles = 0;
+    }
+
+    function begin() {
+      if (day === 0) {
+        score = 0;
+        totalMiles = 0;
+        $('score').textContent = '0';
+        $('reveal').hidden = true;
+      }
+      $('overlay').hidden = true;
+      playing = true;
+      newDay();
+      $('stage').focus({ preventScroll: true });
+    }
+
+    $('start').addEventListener('click', begin);
+    $('undo').addEventListener('click', () => {
+      if (playing && route.length) {
+        route.pop();
+        draw();
+      }
+    });
+    root.addEventListener('keydown', (e) => {
+      if (!playing) return;
+      if (/^[1-9]$/.test(e.key)) {
+        e.preventDefault();
+        visit(Number(e.key) - 1);
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        if (route.length) {
+          route.pop();
+          draw();
+        }
+      }
+    });
+    draw();
+  }
+</script>

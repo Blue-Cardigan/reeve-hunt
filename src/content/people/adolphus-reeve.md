@@ -16,7 +16,7 @@ portrait: ../../assets/people/adolphus-reeve.jpg
 portraitCaption: Adolphus Edmund Reeve, 3 July 1890 – 28 October 1941, photographed after the
   First World War as a lieutenant of the Norfolk Regiment.
 portraitSource: photo-captions
-widget: money-in-money-out
+widget: torgau-escape
 summary: Captured at Mons in 1914; the fortune was gone by 1941
 birthOrder: 1
 ---

@@ -1,0 +1,237 @@
+---
+/**
+ * Stephen Reeve: which wife the line comes through.
+ *
+ * Stephen's place in the record is a fork. His first wife, Mary Davie, is the one the family's
+ * famous Marryat cousinship attaches to; his second, Mary Newman, is the one this line
+ * descends from. The panel has the reader climb the line from John Reeve up to Stephen, one
+ * parent at a time, and make that last choice themselves. Each wrong answer says who the
+ * person was, so the decoys teach the family too. Not scored: it is a short walk, not a race.
+ */
+const STEPS = [
+  {
+    who: 'John Reeve, the mathematician (1928–2017)', ask: 'Who was his father?',
+    right: { name: 'Adolphus Reeve', slug: 'adolphus-reeve' },
+    wrong: [
+      { name: 'Peter Reeve', why: 'His younger brother.' },
+      { name: 'Louis Goris', why: "His mother's first husband, a Belgian, who divorced her in 1926." },
+    ],
+  },
+  {
+    who: 'Adolphus Reeve (1890–1941)', ask: 'Who was his father?',
+    right: { name: 'Edmund Reeve, the solicitor', slug: 'edmund-reeve-solicitor' },
+    wrong: [
+      { name: 'Henry Adolphus Focking', why: 'His great-uncle by marriage, a London banker. Adolphus was named after him.' },
+      { name: 'Simms Reeve', why: 'His great-uncle, of Brancaster Hall.' },
+    ],
+  },
+  {
+    who: 'Edmund Reeve, the solicitor (1861–1944)', ask: 'Who was his father?',
+    right: { name: 'Dr Edmund Reeve of Reepham', slug: 'edmund-reeve-doctor' },
+    wrong: [
+      { name: 'Patrick McEneny', why: 'His father-in-law, Josephine’s father.' },
+      { name: 'Simms Reeve', why: 'His uncle, who wrote him the 1912 letter about the family.' },
+    ],
+  },
+  {
+    who: 'Dr Edmund Reeve (1829–1892)', ask: 'Who was his father?',
+    right: { name: 'Joseph Newman Reeve', slug: 'joseph-newman-reeve' },
+    wrong: [
+      { name: 'Law Simms', why: 'His grandfather, on his mother’s side.' },
+      { name: 'John Sewell', why: 'His father-in-law, a Swaffham farmer.' },
+    ],
+  },
+  {
+    who: 'Joseph Newman Reeve (1783–1862)', ask: 'Who was his father?',
+    right: { name: 'Stephen Reeve', slug: 'stephen-reeve' },
+    wrong: [
+      { name: 'Edmund Reeve, Sheriff of Norwich', why: 'His uncle, Stephen’s brother, who left him property in Norwich.' },
+      { name: 'John Reeve, surgeon', why: 'His half-brother, Stephen’s son by his first wife.' },
+    ],
+  },
+  {
+    who: 'Joseph Newman Reeve (1783–1862)', ask: 'And his mother? Stephen married twice.',
+    right: { name: 'Mary Newman', slug: 'mary-newman' },
+    wrong: [
+      {
+        name: 'Mary Davie',
+        why: 'Stephen’s first wife, married 1765 and dead by 1771. Her son was John the surgeon. She is the "relative and cousin of Captain Marryat" in the 1912 letter, so the Marryat link belongs to her side, not this line.',
+      },
+    ],
+  },
+];
+---
+
+<div class="widget" data-widget="which-mary" data-steps={JSON.stringify(STEPS)}>
+  <div class="widget-head">
+    <h2>Climb the line</h2>
+    <span class="widget-sub">from John Reeve to Stephen, one parent at a time</span>
+  </div>
+  <div class="widget-body">
+    <p>
+      Start with John Reeve the mathematician and climb back to Stephen, choosing a parent at each
+      step. The last choice is the one that matters.
+    </p>
+    <div class="wm-grid">
+      <ol class="wm-chain" data-k="chain" aria-label="The line so far"></ol>
+      <div>
+        <p class="wm-who" data-k="who"></p>
+        <p class="wm-ask" data-k="ask"></p>
+        <div class="game-choices" data-k="choices"></div>
+        <p class="muted" data-k="msg" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="game-reveal" data-k="reveal" hidden>
+      <p>
+        Mary Newman, a Norwich apothecary's daughter, married Stephen at Halesworth in 1771 as his
+        second wife. Every Reeve on this site descends from her. The family's proudest connection,
+        that Stephen's wife was <em>"a relative and cousin of Captain Marryat R.N. the novelist"</em>,
+        belongs to the first wife, Mary Davie, so the novelist was never kin by blood.
+      </p>
+      <button type="button" data-k="again">Climb again</button>
+    </div>
+  </div>
+  <div class="widget-foot">
+    Simms Reeve's letter of 1912; parish registers of Debenham (1765) and Halesworth (1771).
+  </div>
+</div>
+
+<style is:global>
+  .wm-grid {
+    display: grid;
+    grid-template-columns: minmax(9rem, 13rem) 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  .wm-chain {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 0.9rem;
+    border-left: 2px solid var(--seal);
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.35rem;
+    min-height: 2rem;
+  }
+  .wm-chain li {
+    position: relative;
+  }
+  .wm-chain li::before {
+    content: '';
+    position: absolute;
+    left: -1.25rem;
+    top: 0.45em;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--seal);
+  }
+  .wm-who {
+    font-family: var(--font-display);
+    font-size: var(--step-0);
+    color: var(--ink);
+  }
+  .wm-ask {
+    font-weight: 600;
+  }
+  @media (max-width: 30rem) {
+    .wm-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  import { sample } from '../../scripts/game-scores';
+
+  const root = document.querySelector<HTMLElement>('[data-widget="which-mary"]');
+  if (root) {
+    const $ = (k: string) => root.querySelector<HTMLElement>(`[data-k="${k}"]`)!;
+    type Step = { who: string; ask: string; right: { name: string; slug: string }; wrong: { name: string; why: string }[] };
+    const STEPS: Step[] = JSON.parse(root.dataset.steps!);
+    let i = 0;
+
+    function addLink(name: string, slug?: string) {
+      const li = document.createElement('li');
+      if (slug) {
+        const a = document.createElement('a');
+        a.href = `/people/${slug}`;
+        a.textContent = name;
+        li.append(a);
+      } else li.textContent = name;
+      $('chain').append(li);
+    }
+
+    function show() {
+      const hadFocus = root!.contains(document.activeElement);
+      const s = STEPS[i];
+      $('who').textContent = s.who;
+      $('ask').textContent = s.ask;
+      $('msg').textContent = '';
+      const opts = sample([{ name: s.right.name, why: '' }, ...s.wrong], s.wrong.length + 1);
+      const box = $('choices');
+      box.replaceChildren();
+      opts.forEach((o, n) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        const k = document.createElement('kbd');
+        k.textContent = String(n + 1);
+        b.append(k, o.name);
+        b.addEventListener('click', () => choose(b, o));
+        box.append(b);
+      });
+      if (hadFocus) (box.firstElementChild as HTMLElement | null)?.focus({ preventScroll: true });
+    }
+
+    function choose(b: HTMLButtonElement, o: { name: string; why: string }) {
+      if (b.disabled) return;
+      const s = STEPS[i];
+      if (o.name !== s.right.name) {
+        b.classList.add('is-wrong');
+        b.disabled = true;
+        $('msg').textContent = `Not ${o.name}. ${o.why}`;
+        return;
+      }
+      if (i < STEPS.length - 1) addLink(s.right.name, s.right.slug);
+      else {
+        $('chain').lastElementChild!.textContent = '';
+        const a = document.createElement('a');
+        a.href = '/people/stephen-reeve';
+        a.textContent = 'Stephen Reeve';
+        $('chain').lastElementChild!.append(a, ' & ');
+        const m = document.createElement('a');
+        m.href = '/people/mary-newman';
+        m.textContent = 'Mary Newman';
+        $('chain').lastElementChild!.append(m);
+      }
+      i++;
+      if (i < STEPS.length) show();
+      else {
+        $('who').textContent = '';
+        $('ask').textContent = '';
+        $('choices').replaceChildren();
+        $('msg').textContent = '';
+        $('reveal').hidden = false;
+      }
+    }
+
+    function reset() {
+      i = 0;
+      $('chain').replaceChildren();
+      addLink('John Reeve', 'john-reeve');
+      $('reveal').hidden = true;
+      show();
+    }
+
+    root.addEventListener('keydown', (e) => {
+      if (!/^[1-3]$/.test(e.key)) return;
+      const b = $('choices').querySelectorAll('button')[Number(e.key) - 1] as HTMLButtonElement | undefined;
+      if (b) {
+        e.preventDefault();
+        b.click();
+      }
+    });
+    $('again').addEventListener('click', reset);
+    reset();
+  }
+</script>
