@@ -12,7 +12,7 @@
  * plugin runs before remark-cite) and are stripped from the img alt attribute.
  *
  * Each figure gets an id made from its caption (or, with no caption, its file name), and a
- * "#" link in the caption, so a single record can be linked to directly:
+ * link icon in the caption, so a single record can be linked to directly:
  * /people/martin-dodman#the-titchwell-burial-register-1854-no-109.
  *
  * An image inside running text is left alone. Pure: no options, no I/O, so the build and
@@ -81,9 +81,7 @@ function walk(parent, used) {
     let id = base;
     for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
     used.add(id);
-    const anchor = el('a', { className: ['anchor'], href: `#${id}`, ariaLabel: 'Link to this record' }, [
-      { type: 'text', value: '#' },
-    ]);
+    const anchor = el('a', { className: ['anchor'], href: `#${id}`, ariaLabel: 'Link to this record' }, []);
 
     const children = [
       el('a', { className: ['record-scan'], href: img.url }, [
