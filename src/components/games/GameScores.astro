@@ -1,0 +1,33 @@
+---
+/**
+ * The save-your-score form and leaderboard that sit under every minigame. A game calls
+ * offerScore() from src/scripts/game-scores.ts when a round ends; this markup stays hidden
+ * until then, except the "Best scores" list, which loads when first opened.
+ */
+import { GAMES, type GameId } from '../../data/games';
+
+interface Props {
+  game: GameId;
+}
+const { game } = Astro.props;
+const def = GAMES[game];
+---
+
+<div class="game-scores" data-scores={game} data-format={def.format} data-better={def.better}>
+  <form class="gs-save" hidden>
+    <p class="gs-result" aria-live="polite"></p>
+    <div class="row">
+      <label class="gs-name">
+        <span>Name for the board</span>
+        <input name="name" maxlength="24" autocomplete="nickname" required />
+      </label>
+      <button type="submit" class="is-on">Save score</button>
+      <button type="button" class="gs-skip">Not this time</button>
+    </div>
+    <p class="gs-status muted" aria-live="polite"></p>
+  </form>
+  <details class="gs-board">
+    <summary>Best scores</summary>
+    <ol class="gs-list"><li class="muted">Loading…</li></ol>
+  </details>
+</div>

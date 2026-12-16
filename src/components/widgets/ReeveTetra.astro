@@ -1,0 +1,398 @@
+---
+/**
+ * John Reeve: discover the Reeve tetrahedron.
+ *
+ * The reader first learns, by playing, that in the plane you can get a shape's area just by
+ * counting grid points (Pick's theorem). Then the same game moves into three dimensions and
+ * hands them tetrahedra that always contain exactly four grid points while their volume keeps
+ * growing. The penny drops before the panel names it: that is John's 1957 result.
+ */
+import GameScores from '../games/GameScores.astro';
+
+// Lattice polygons for the flat rounds; areas and counts are worked out in the browser.
+const POLYS = [
+  [[0, 0], [4, 0], [4, 3], [0, 3]],
+  [[0, 0], [5, 1], [2, 4]],
+  [[1, 0], [5, 2], [3, 5], [0, 3]],
+  [[0, 1], [3, 0], [6, 2], [4, 5], [1, 4]],
+  [[0, 0], [6, 0], [3, 5]],
+  [[0, 2], [2, 0], [5, 1], [6, 4], [2, 5]],
+  [[1, 1], [6, 0], [4, 4]],
+];
+---
+
+<div class="widget" data-widget="reeve-tetra" data-polys={JSON.stringify(POLYS)}>
+  <div class="widget-head">
+    <h2>Count the points</h2>
+    <span class="widget-sub">a puzzle in two dimensions, then three</span>
+  </div>
+  <div class="widget-body">
+    <p>
+      Every corner of these shapes sits on a grid point. How big is each shape? You can work it
+      out by counting dots, if you can find the rule.
+    </p>
+
+    <div class="game-hud">
+      <span>Question <b data-k="n">1</b> of 10</span>
+      <span>Score <b data-k="score">0</b></span>
+      <span class="push game-keys">keys <kbd>1</kbd>–<kbd>4</kbd>; arrows turn the solid</span>
+    </div>
+
+    <div class="game-stage rt-stage" tabindex="0" data-k="stage">
+      <div class="rt-wrap">
+        <svg viewBox="0 0 280 240" data-k="svg" aria-label="The shape on its grid"></svg>
+        <div class="rt-side">
+          <p data-k="facts" class="rt-facts"></p>
+          <p data-k="q" class="rt-q"></p>
+          <div class="game-choices" data-k="choices"></div>
+          <p data-k="msg" class="muted rt-msg"></p>
+        </div>
+      </div>
+      <div class="game-overlay" data-k="overlay">
+        <p class="game-title" data-k="title">Dots and shapes</p>
+        <p class="muted" data-k="blurb">Ten questions. Quick, correct first answers score best.</p>
+        <button type="button" class="is-on game-big" data-k="start">Start counting</button>
+      </div>
+    </div>
+
+    <div class="game-reveal" data-k="reveal" hidden>
+      <p>
+        <strong>That was a Reeve tetrahedron.</strong> Its corners are (0,0,0), (1,0,0), (0,1,0)
+        and (1,1,<em>r</em>). However tall you make it, it touches exactly four grid points, its
+        own corners, while its volume <em>r</em>/6 grows without limit. So in three dimensions no
+        rule that only counts points can tell you the volume, the way Pick's rule
+        <em>A</em> = <em>I</em> + <em>B</em>/2 − 1 does in the plane.
+      </p>
+      <p>
+        John Reeve published this in 1957, in <em>On the volume of lattice polyhedra</em>. Then he
+        found a way round it: count the points on a finer grid as well, and a formula works again.
+      </p>
+    </div>
+
+    <GameScores game="reeve-tetra" />
+  </div>
+  <div class="widget-foot">
+    J. E. Reeve, "On the volume of lattice polyhedra", <em>Proc. London Math. Soc.</em> (3) 7 (1957).
+    Pick's theorem: G. Pick, 1899.
+  </div>
+</div>
+
+<style is:global>
+  .rt-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 0.8rem;
+    padding: 0.8rem;
+    min-height: 17rem;
+    align-items: start;
+  }
+  .rt-wrap svg {
+    touch-action: none;
+    cursor: grab;
+  }
+  .rt-facts {
+    color: var(--ink-soft);
+    min-height: 1.5em;
+  }
+  .rt-q {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .rt-side .game-choices {
+    grid-template-columns: 1fr 1fr;
+  }
+  .rt-side .game-choices button {
+    justify-content: flex-start;
+    font-variant-numeric: tabular-nums;
+  }
+  .rt-msg {
+    margin-top: 0.6rem !important;
+  }
+  @media (max-width: 34rem) {
+    .rt-wrap {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  import { initScores, offerScore, sample } from '../../scripts/game-scores';
+
+  const root = document.querySelector<HTMLElement>('[data-widget="reeve-tetra"]');
+  if (root) {
+    const $ = (k: string) => root.querySelector<HTMLElement>(`[data-k="${k}"]`)!;
+    initScores(root);
+    const POLYS: [number, number][][] = JSON.parse(root.dataset.polys!);
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = $('svg') as unknown as SVGSVGElement;
+
+    const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : Math.abs(a));
+    function polyFacts(p: [number, number][]) {
+      let twice = 0;
+      let B = 0;
+      p.forEach(([x, y], i) => {
+        const [x2, y2] = p[(i + 1) % p.length];
+        twice += x * y2 - x2 * y;
+        B += gcd(Math.abs(x2 - x), Math.abs(y2 - y));
+      });
+      const A = Math.abs(twice) / 2;
+      return { A, B, I: A - B / 2 + 1 };
+    }
+    function inside(p: [number, number][], x: number, y: number) {
+      let c = false;
+      for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+        const [xi, yi] = p[i];
+        const [xj, yj] = p[j];
+        if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c;
+      }
+      return c;
+    }
+    function onEdge(p: [number, number][], x: number, y: number) {
+      return p.some(([x1, y1], i) => {
+        const [x2, y2] = p[(i + 1) % p.length];
+        const cross = (x2 - x1) * (y - y1) - (y2 - y1) * (x - x1);
+        return cross === 0 && x >= Math.min(x1, x2) && x <= Math.max(x1, x2) && y >= Math.min(y1, y2) && y <= Math.max(y1, y2);
+      });
+    }
+    const half = (n: number) => (Number.isInteger(n) ? String(n) : `${Math.floor(n) || ''}½`);
+    const sixth = (r: number) => {
+      const g = gcd(r, 6);
+      const [a, b] = [r / g, 6 / g];
+      return b === 1 ? String(a) : `${a}/${b}`;
+    };
+
+    function el(tag: string, a: Record<string, string | number>) {
+      const e = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(a)) e.setAttribute(k, String(v));
+      return e;
+    }
+
+    // ---- questions ----
+    type Q = { kind: '2d'; poly: [number, number][]; showCounts: boolean } | { kind: '3d'; r: number; ask: 'points' | 'volume' };
+    let qs: Q[] = [];
+    let qi = 0;
+    let score = 0;
+    let shownAt = 0;
+    let firstTry = true;
+    let answer = 0;
+    let open = false;
+
+    function build() {
+      // The first shape is a plain rectangle, so its area can be had by counting squares.
+      const polys = [POLYS[0], ...sample(POLYS.slice(1), 3)];
+      const r2 = 2 + Math.floor(Math.random() * 3);
+      const r3 = 5 + Math.floor(Math.random() * 5);
+      qs = [
+        ...polys.map((poly, i) => ({ kind: '2d' as const, poly, showCounts: i < 2 })),
+        ...[1, r2, r3].flatMap((r) => [
+          { kind: '3d' as const, r, ask: 'points' as const },
+          { kind: '3d' as const, r, ask: 'volume' as const },
+        ]),
+      ];
+    }
+
+    function choices(right: string, wrong: string[]) {
+      const opts = [right, ...wrong.filter((w, i, a) => w !== right && a.indexOf(w) === i)].slice(0, 4);
+      const order = sample(opts, opts.length);
+      answer = order.indexOf(right);
+      const box = $('choices');
+      box.replaceChildren();
+      order.forEach((o, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        const k = document.createElement('kbd');
+        k.textContent = String(i + 1);
+        b.append(k, o);
+        b.addEventListener('click', () => pick(i));
+        box.append(b);
+      });
+    }
+
+    function draw2d(poly: [number, number][]) {
+      stop3d();
+      svg.replaceChildren();
+      const S = 36;
+      const ox = 32;
+      const oy = 212;
+      svg.append(el('polygon', { points: poly.map(([x, y]) => `${ox + x * S},${oy - y * S}`).join(' '), fill: 'var(--seal)', 'fill-opacity': 0.13, stroke: 'var(--seal)', 'stroke-width': 1.8 }));
+      for (let x = 0; x <= 6; x++)
+        for (let y = 0; y <= 5; y++) {
+          const edge = onEdge(poly, x, y);
+          const inn = !edge && inside(poly, x, y);
+          svg.append(el('circle', {
+            cx: ox + x * S, cy: oy - y * S, r: edge || inn ? 4 : 2,
+            fill: inn ? 'var(--seal)' : edge ? 'var(--paper)' : 'var(--ink-faint)',
+            stroke: edge ? 'var(--seal)' : 'none', 'stroke-width': 2,
+          }));
+        }
+    }
+
+    // ---- 3D ----
+    let yaw = 0.6;
+    let pitch = 0.45;
+    let spin = 0;
+    let curR = 1;
+    function draw3d() {
+      svg.replaceChildren();
+      const r = curR;
+      const sc = Math.min(80, 170 / (r * 0.75 + 1.2));
+      const P = (x: number, y: number, z: number) => {
+        const cx = x - 0.5;
+        const cy = y - 0.5;
+        const cz = z - r / 2;
+        const xr = cx * Math.cos(yaw) - cy * Math.sin(yaw);
+        const yr = cx * Math.sin(yaw) + cy * Math.cos(yaw);
+        return { X: 140 + xr * sc, Y: 120 - (cz * Math.cos(pitch) - yr * Math.sin(pitch)) * sc, d: yr };
+      };
+      const V = [P(0, 0, 0), P(1, 0, 0), P(0, 1, 0), P(1, 1, r)];
+      // grid points of the box around it
+      for (const x of [0, 1]) for (const y of [0, 1]) for (let z = 0; z <= r; z++) {
+        const p = P(x, y, z);
+        svg.append(el('circle', { cx: p.X, cy: p.Y, r: 2.2, fill: 'var(--ink-faint)', opacity: 0.6 }));
+      }
+      const faces = [[0, 1, 2], [0, 1, 3], [0, 2, 3], [1, 2, 3]];
+      for (const f of faces)
+        svg.append(el('polygon', { points: f.map((i) => `${V[i].X},${V[i].Y}`).join(' '), fill: 'var(--seal)', 'fill-opacity': 0.1, stroke: 'none' }));
+      for (const [a, b] of [[0, 1], [0, 2], [1, 2], [0, 3], [1, 3], [2, 3]])
+        svg.append(el('line', { x1: V[a].X, y1: V[a].Y, x2: V[b].X, y2: V[b].Y, stroke: 'var(--seal)', 'stroke-width': 1.6 }));
+      V.forEach((v) => svg.append(el('circle', { cx: v.X, cy: v.Y, r: 4.5, fill: 'var(--seal)' })));
+      const t = el('text', { x: V[3].X + 7, y: V[3].Y - 4, 'font-size': 10, fill: 'var(--ink-soft)', 'font-family': 'var(--font-ui)' });
+      t.textContent = `(1, 1, ${r})`;
+      svg.append(t);
+    }
+    function loop() {
+      yaw += 0.006;
+      draw3d();
+      spin = requestAnimationFrame(loop);
+    }
+    function stop3d() {
+      cancelAnimationFrame(spin);
+      spin = 0;
+    }
+
+    function show() {
+      const q = qs[qi];
+      open = true;
+      firstTry = true;
+      shownAt = performance.now();
+      $('n').textContent = String(qi + 1);
+      $('msg').textContent = '';
+      if (q.kind === '2d') {
+        const f = polyFacts(q.poly);
+        draw2d(q.poly);
+        $('facts').innerHTML = q.showCounts
+          ? `Filled dots inside: <b>${f.I}</b>. Ringed dots on the edge: <b>${f.B}</b>.`
+          : qi === 2
+            ? 'Now count them yourself.'
+            : 'Count the filled and the ringed dots.';
+        $('q').textContent = 'What is its area, in grid squares?';
+        choices(half(f.A), [half(f.I + f.B), half(f.I + f.B / 2), half(f.A + 1), half(f.A - 0.5), half(f.A + 2)]);
+      } else {
+        curR = q.r;
+        if (!spin) spin = requestAnimationFrame(loop);
+        if (q.ask === 'points') {
+          $('facts').innerHTML = qi === 4 ? 'Into three dimensions. The dots are grid points in and around the solid.' : `Same kind of solid, taller: the top corner is at height <b>${q.r}</b>.`;
+          $('q').textContent = 'How many grid points does it touch or contain, corners included?';
+          choices('4', ['5', String(q.r + 3), String(2 * q.r + 4), '6', '8']);
+        } else {
+          $('facts').innerHTML = 'Its base is a triangle of area ½ and its top corner is at height ' + q.r + '. Volume is base × height ÷ 3.';
+          $('q').textContent = 'What is its volume?';
+          choices(sixth(q.r), ['1/6', sixth(q.r * 2), sixth(q.r * 3), sixth(q.r + 1)]);
+        }
+      }
+    }
+
+    function pick(i: number) {
+      if (!open) return;
+      const btns = [...$('choices').querySelectorAll<HTMLButtonElement>('button')];
+      if (i >= btns.length || btns[i].disabled) return;
+      if (i !== answer) {
+        firstTry = false;
+        btns[i].classList.add('is-wrong');
+        btns[i].disabled = true;
+        const q = qs[qi];
+        $('msg').textContent = q.kind === '2d' && !q.showCounts && qi >= 2
+          ? 'Hint: take the dots inside, add half the dots on the edge, and subtract one.'
+          : 'Not that one. Try again.';
+        return;
+      }
+      open = false;
+      btns[i].classList.add('is-right');
+      btns.forEach((b) => (b.disabled = true));
+      if (firstTry) {
+        const secs = (performance.now() - shownAt) / 1000;
+        score += 100 + Math.max(0, Math.round(50 - secs * 2.5));
+        $('score').textContent = String(score);
+      }
+      const q = qs[qi];
+      let note = '';
+      if (q.kind === '2d' && qi === 0) note = 'Twelve squares. Keep an eye on the two counts of dots.';
+      else if (q.kind === '2d' && qi === 1) note = 'The rule (Pick, 1899): area = dots inside + half the dots on the edge − 1.';
+      else if (q.kind === '3d' && q.ask === 'points') note = qi === 4 ? 'Just its four corners.' : 'Still only its four corners.';
+      else if (q.kind === '3d' && q.ask === 'volume' && qi > 5) note = `Same four points as before, but a volume of ${sixth(q.r)}. Counting can't tell them apart.`;
+      $('msg').textContent = note;
+      const next = document.createElement('button');
+      next.type = 'button';
+      next.className = 'is-on';
+      next.textContent = qi + 1 < qs.length ? 'Next →' : 'Finish';
+      next.addEventListener('click', () => {
+        qi++;
+        if (qi < qs.length) {
+          show();
+          $('stage').focus({ preventScroll: true });
+        } else end();
+      });
+      $('msg').append(' ', next);
+      next.focus({ preventScroll: true });
+    }
+
+    function start() {
+      build();
+      qi = 0;
+      score = 0;
+      $('score').textContent = '0';
+      $('overlay').hidden = true;
+      $('reveal').hidden = true;
+      show();
+      $('stage').focus({ preventScroll: true });
+    }
+
+    function end() {
+      $('title').textContent = 'Four points, any volume';
+      $('blurb').textContent = `You scored ${score}.`;
+      $('start').textContent = 'Play again';
+      $('overlay').hidden = false;
+      $('reveal').hidden = false;
+      offerScore(root!, score, `You scored ${score} points.`);
+    }
+
+    $('start').addEventListener('click', start);
+    root.addEventListener('keydown', (e) => {
+      if (/^[1-4]$/.test(e.key) && open) {
+        e.preventDefault();
+        pick(Number(e.key) - 1);
+      } else if (spin && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
+        e.preventDefault();
+        if (e.key === 'ArrowLeft') yaw -= 0.2;
+        if (e.key === 'ArrowRight') yaw += 0.2;
+        if (e.key === 'ArrowUp') pitch = Math.min(1.3, pitch + 0.1);
+        if (e.key === 'ArrowDown') pitch = Math.max(-0.3, pitch - 0.1);
+      }
+    });
+    let drag: { x: number; y: number } | null = null;
+    svg.addEventListener('pointerdown', (e) => {
+      drag = { x: e.clientX, y: e.clientY };
+      svg.setPointerCapture(e.pointerId);
+    });
+    svg.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      yaw += (e.clientX - drag.x) * 0.012;
+      pitch = Math.max(-0.3, Math.min(1.3, pitch + (e.clientY - drag.y) * 0.01));
+      drag = { x: e.clientX, y: e.clientY };
+    });
+    svg.addEventListener('pointerup', () => (drag = null));
+    // A still picture behind the start screen
+    curR = 3;
+    draw3d();
+  }
+</script>

@@ -1,0 +1,247 @@
+---
+/**
+ * Edmund Reeve the solicitor: he married the money.
+ *
+ * Higher-or-lower over the family's probate values, in today's prices. What the reader comes
+ * away with is the shape of it: the two biggest estates in the record are Dodman money, and
+ * Edmund, a country doctor's son, married the heiress who carried it into the Reeve line.
+ * Figures come from src/data/wealth.ts so they stay in step with the "What they were worth"
+ * panels. The two "under £…" ceilings are left out because they cannot be ranked honestly.
+ */
+import GameScores from '../games/GameScores.astro';
+import { WEALTH, today, formatThen, formatToday } from '../../data/wealth';
+
+const WHO: Record<string, { name: string; who: string; side: 'dodman' | 'reeve' }> = {
+  'henry-adolphus-focking': { name: 'Henry Adolphus Focking', who: 'London banker; husband of Ann Dodman', side: 'dodman' },
+  'ann-focking': { name: 'Ann Focking, née Dodman', who: "Josephine's aunt, who raised her", side: 'dodman' },
+  'josephine-mceneny': { name: 'Josephine Reeve, née McEneny', who: "Edmund's wife; Ann Focking's niece and ward", side: 'dodman' },
+  'simms-reeve': { name: 'Simms Reeve', who: 'Of Brancaster Hall; Edmund\'s uncle (settled estate not counted)', side: 'reeve' },
+  'edmund-reeve-doctor': { name: 'Dr Edmund Reeve', who: "Poor Law doctor at Reepham; Edmund's father", side: 'reeve' },
+  'edmund-reeve-solicitor': { name: 'Edmund Reeve', who: 'The solicitor himself', side: 'reeve' },
+  'adolphus-reeve': { name: 'Adolphus Reeve', who: "Edmund's son", side: 'reeve' },
+  'muriel-reeve': { name: 'Muriel Reeve', who: "Edmund's second wife", side: 'reeve' },
+  'mary-durell-barnes': { name: 'Mary Durell Reeve', who: "Adolphus's widow", side: 'reeve' },
+};
+
+const cards = Object.entries(WHO).map(([slug, meta]) => {
+  const h = WEALTH[slug].holdings.find((x) => x.kind === 'recorded' && !x.under)!;
+  return {
+    ...meta,
+    slug,
+    year: h.year,
+    then: formatThen(h.low),
+    today: Math.round(today(h.low, h.year)),
+    todayText: formatToday(today(h.low, h.year)),
+  };
+});
+---
+
+<div class="widget" data-widget="probate-ladder" data-cards={JSON.stringify(cards)}>
+  <div class="widget-head">
+    <h2>Who left more?</h2>
+    <span class="widget-sub">probate values, in today's prices</span>
+  </div>
+  <div class="widget-body">
+    <p>
+      Nine estates from the probate calendar, converted to today's prices. Did the next person leave
+      more or less than the last? Keep the run going.
+    </p>
+
+    <div class="game-hud">
+      <span>Run <b data-k="streak">0</b></span>
+      <span>Best <b data-k="best">0</b></span>
+      <span class="push game-keys"><kbd>↑</kbd> more · <kbd>↓</kbd> less</span>
+    </div>
+
+    <div class="game-stage pl-stage" tabindex="0">
+      <div class="pl-pair">
+        <div class="pl-card" data-k="a"></div>
+        <div class="pl-card" data-k="b"></div>
+      </div>
+      <div class="row pl-buttons">
+        <button type="button" data-k="more">↑ Left more</button>
+        <button type="button" data-k="less">↓ Left less</button>
+      </div>
+      <div class="game-overlay" data-k="overlay">
+        <p class="game-title" data-k="title">Follow the money</p>
+        <p class="muted" data-k="blurb">One wrong guess ends the run.</p>
+        <button type="button" class="is-on game-big" data-k="start">Deal</button>
+      </div>
+    </div>
+
+    <p class="game-reveal" data-k="reveal" hidden>
+      The two largest estates here are Dodman money: Henry Focking's, and his widow Ann's, which
+      she grew by a third in 24 years. Ann raised her niece Josephine, and in 1889 Josephine
+      married Edmund, whose father the Reepham doctor left £4,581. The family say Ann left her
+      fortune to Edmund and two Dodman uncles. Most of what the Reeves had in the twentieth century
+      came in through that marriage.
+    </p>
+
+    <GameScores game="probate-ladder" />
+  </div>
+  <div class="widget-foot">
+    Principal Probate Registry calendar; converted by UK CPI (officialdata.org). Before 1898 the
+    figures leave out land, and settled land is never in them.
+  </div>
+</div>
+
+<style is:global>
+  .pl-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem;
+    padding: 0.9rem 0.9rem 0.5rem;
+  }
+  .pl-card {
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.7rem;
+    background: var(--paper-raised);
+    min-height: 9.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .pl-card .nm {
+    font-family: var(--font-display);
+    font-size: var(--step-0);
+    color: var(--ink);
+    line-height: 1.25;
+  }
+  .pl-card .val {
+    margin-top: auto;
+    font-size: var(--step-1);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .pl-card .side {
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.06em;
+    color: var(--ink-faint);
+  }
+  .pl-card.dodman .side {
+    color: var(--accent-unproved);
+  }
+  .pl-buttons {
+    padding: 0 0.9rem 0.9rem;
+    justify-content: center;
+  }
+  .pl-buttons button {
+    min-height: 2.8rem;
+    flex: 1 1 8rem;
+  }
+</style>
+
+<script>
+  import { initScores, offerScore } from '../../scripts/game-scores';
+
+  const root = document.querySelector<HTMLElement>('[data-widget="probate-ladder"]');
+  if (root) {
+    const $ = (k: string) => root.querySelector<HTMLElement>(`[data-k="${k}"]`)!;
+    initScores(root);
+    type C = { name: string; who: string; side: string; year: number; then: string; today: number; todayText: string };
+    const CARDS: C[] = JSON.parse(root.dataset.cards!);
+
+    let deck: C[] = [];
+    let a: C;
+    let b: C;
+    let streak = 0;
+    let best = 0;
+    let busy = true;
+
+    function draw(c: C) {
+      if (deck.length === 0) deck = [...CARDS].sort(() => Math.random() - 0.5);
+      let n = deck.pop()!;
+      if (n === c) {
+        deck.unshift(n);
+        n = deck.pop()!;
+      }
+      return n;
+    }
+
+    function card(el: HTMLElement, c: C, open: boolean) {
+      el.className = `pl-card ${c.side}`;
+      el.innerHTML = '';
+      const parts: [string, string][] = [
+        ['side', c.side === 'dodman' ? 'Dodman money' : 'Reeve side'],
+        ['nm', c.name],
+        ['muted', `${c.who}. Died ${c.year}.`],
+        ['val', open ? c.todayText : '?'],
+      ];
+      for (const [cls, text] of parts) {
+        const s = document.createElement('span');
+        s.className = cls;
+        s.textContent = text;
+        el.append(s);
+      }
+      if (open) {
+        const s = document.createElement('span');
+        s.className = 'muted';
+        s.textContent = `${c.then} in ${c.year}`;
+        el.append(s);
+      }
+    }
+
+    function show() {
+      card($('a'), a, true);
+      card($('b'), b, false);
+      busy = false;
+    }
+
+    function guess(more: boolean) {
+      if (busy) return;
+      busy = true;
+      card($('b'), b, true);
+      const right = more ? b.today > a.today : b.today < a.today;
+      const btn = more ? $('more') : $('less');
+      btn.classList.add(right ? 'is-right' : 'is-wrong');
+      setTimeout(() => {
+        btn.classList.remove('is-right', 'is-wrong');
+        if (right) {
+          streak++;
+          $('streak').textContent = String(streak);
+          a = b;
+          b = draw(a);
+          show();
+        } else end();
+      }, right ? 700 : 1300);
+    }
+
+    function start() {
+      streak = 0;
+      $('streak').textContent = '0';
+      deck = [];
+      a = draw(null as unknown as C);
+      b = draw(a);
+      $('overlay').hidden = true;
+      $('reveal').hidden = true;
+      show();
+      root!.querySelector<HTMLElement>('.pl-stage')!.focus({ preventScroll: true });
+    }
+
+    function end() {
+      best = Math.max(best, streak);
+      $('best').textContent = String(best);
+      $('title').textContent = `A run of ${streak}`;
+      $('blurb').textContent = `${b.name} left ${b.todayText}, against ${a.todayText}.`;
+      $('start').textContent = 'Deal again';
+      $('overlay').hidden = false;
+      $('reveal').hidden = false;
+      if (streak > 0) offerScore(root!, streak, `A run of ${streak} right.`);
+    }
+
+    $('start').addEventListener('click', start);
+    $('more').addEventListener('click', () => guess(true));
+    $('less').addEventListener('click', () => guess(false));
+    root.addEventListener('keydown', (e) => {
+      if (busy) return;
+      if (e.key === 'ArrowUp' || e.key.toLowerCase() === 'h') {
+        e.preventDefault();
+        guess(true);
+      } else if (e.key === 'ArrowDown' || e.key.toLowerCase() === 'l') {
+        e.preventDefault();
+        guess(false);
+      }
+    });
+  }
+</script>

@@ -10,6 +10,7 @@ generation: 5
 father: martin-dodman-elder
 spouses: []
 placement: verified
+widget: dodman-will
 summary: Nineteen children, 300 acres, and very few grandchildren
 birthOrder: 1
 ---

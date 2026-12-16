@@ -10,7 +10,7 @@ kinship: spine
 generation: 6
 spouses: []
 placement: verified
-widget: simms-seizures
+widget: simms-coast
 summary: Kentish orphan who rose in the Excise and built the Hall
 birthOrder: 1
 ---

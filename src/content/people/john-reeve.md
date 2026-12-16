@@ -18,7 +18,7 @@ portrait: ../../assets/people/john-reeve-graduation-1954.jpg
 portraitCaption: John Reeve in academic dress, signed "John" and dated 19 March
   1954. The gown and hood make this a graduation portrait.
 portraitSource: photo-captions
-widget: reeve-tetrahedron
+widget: reeve-tetra
 summary: Proved Pick's theorem has no 3D version, then built one anyway
 birthOrder: 1
 ---

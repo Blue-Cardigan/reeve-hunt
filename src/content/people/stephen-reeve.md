@@ -12,7 +12,7 @@ spouses: []
 father: edmund-reeve-castell
 mother: elizabeth-castell
 placement: verified
-widget: two-marriages
+widget: which-mary
 summary: A spendthrift whose two marriages split the family's story in half
 birthOrder: 1
 ---

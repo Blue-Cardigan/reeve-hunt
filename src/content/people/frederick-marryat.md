@@ -20,7 +20,7 @@ portrait: ../../assets/people/frederick-marryat-dixon.jpg
 portraitCaption: Captain Frederick Marryat, by Edward Dixon, c.1834–1839. National Maritime
   Museum, Greenwich, BHC2851. Public domain, via Wikimedia Commons.
 portraitSource: rmg-marryat-dixon
-widget: marryat-flags
+widget: marryat-hoist
 summary: Novelist and signals man; kin of a step-ancestor
 birthOrder: 1
 ---

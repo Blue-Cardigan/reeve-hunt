@@ -1,0 +1,326 @@
+---
+/**
+ * Law Simms: what an exciseman could earn, and what he had.
+ *
+ * One fact carries the panel. An officer on this coast had about £50 a year plus a share of
+ * what he seized; by 1805 Law Simms could lend a marquis and an earl £2,000. The game lets the
+ * reader work the beach for a year and then sets their best year against that loan.
+ */
+import GameScores from '../games/GameScores.astro';
+---
+
+<div class="widget" data-widget="simms-coast">
+  <div class="widget-head">
+    <h2>A year on the beach</h2>
+    <span class="widget-sub">north Norfolk, 1780s</span>
+  </div>
+  <div class="widget-body">
+    <p>
+      Luggers run tubs of gin and brandy onto the beach at night, and the tubmen carry them inland.
+      You are the excise officer. Ride onto a tub before it goes to seize it. Your pay is £50 a
+      year, plus a share of every tub seized.
+    </p>
+
+    <div class="game-hud">
+      <span>Month <b data-k="month">January</b></span>
+      <span>Seized <b data-k="tubs">0</b></span>
+      <span>Pay so far <b data-k="pay">£50</b></span>
+      <span class="push game-keys">arrows or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
+    </div>
+
+    <div class="game-stage" tabindex="0" data-k="stage">
+      <canvas width="600" height="300" data-k="canvas" aria-label="The beach at night"></canvas>
+      <div class="game-overlay" data-k="overlay">
+        <p class="game-title" data-k="title">Ride the coast</p>
+        <p class="muted" data-k="blurb">One year, one minute. On a phone, keep your finger where you want to ride.</p>
+        <button type="button" class="is-on game-big" data-k="start">Start the year</button>
+      </div>
+    </div>
+
+    <p class="game-reveal" data-k="reveal" hidden></p>
+
+    <GameScores game="simms-coast" />
+  </div>
+  <div class="widget-foot">
+    The £50 salary is Robert Burns's, as an excise officer in 1789. The £1 share per tub is
+    illustrative. The 1805 loan is Eton College Records ECR 53/054.
+  </div>
+</div>
+
+<script>
+  import { initScores, offerScore } from '../../scripts/game-scores';
+
+  const root = document.querySelector<HTMLElement>('[data-widget="simms-coast"]');
+  if (root) {
+    const $ = (k: string) => root.querySelector<HTMLElement>(`[data-k="${k}"]`)!;
+    initScores(root);
+    const canvas = $('canvas') as HTMLCanvasElement;
+    const ctx = canvas.getContext('2d')!;
+    const W = 600;
+    const H = 300;
+    const SHORE = 105;
+    const INLAND = 235;
+    const YEAR_MS = 60000;
+    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+    interface Boat { x: number; y: number; state: 'in' | 'out'; drop: number }
+    interface Tub { x: number; y: number; born: number; life: number; gone?: number; seized?: number }
+
+    let boats: Boat[] = [];
+    let tubs: Tub[] = [];
+    let me = { x: W / 2, y: 175 };
+    let target: { x: number; y: number } | null = null;
+    const keys = new Set<string>();
+    let t0 = 0;
+    let last = 0;
+    let nextBoat = 0;
+    let seized = 0;
+    let running = false;
+    let raf = 0;
+    // Sprites grow on a narrow screen so a tub stays big enough to see and reach with a finger.
+    let S = 1;
+    const resize = () => (S = Math.min(1.9, Math.max(1, 600 / (canvas.clientWidth || 600))));
+    new ResizeObserver(resize).observe(canvas);
+    const sprite = (x: number, y: number, f: () => void) => {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(S, S);
+      ctx.translate(-x, -y);
+      f();
+      ctx.restore();
+    };
+    const stars = Array.from({ length: 40 }, () => [Math.random() * W, Math.random() * 60]);
+
+    function spawnBoat(now: number, elapsed: number) {
+      boats.push({ x: 40 + Math.random() * (W - 80), y: -20, state: 'in', drop: 1 + Math.floor(Math.random() * (elapsed > 30000 ? 4 : 3)) });
+      const gap = 2100 - elapsed / 50;
+      nextBoat = now + gap * (0.6 + Math.random() * 0.8);
+    }
+
+    function step(now: number) {
+      const dt = Math.min(50, now - last);
+      last = now;
+      const elapsed = now - t0;
+      if (elapsed >= YEAR_MS) return end();
+      if (now >= nextBoat) spawnBoat(now, elapsed);
+
+      // Rider
+      const speed = 0.23 * dt;
+      let dx = 0;
+      let dy = 0;
+      if (keys.has('arrowleft') || keys.has('a')) dx -= 1;
+      if (keys.has('arrowright') || keys.has('d')) dx += 1;
+      if (keys.has('arrowup') || keys.has('w')) dy -= 1;
+      if (keys.has('arrowdown') || keys.has('s')) dy += 1;
+      if (!dx && !dy && target) {
+        const tx = target.x - me.x;
+        const ty = target.y - me.y;
+        const d = Math.hypot(tx, ty);
+        if (d > 4) {
+          dx = tx / d;
+          dy = ty / d;
+        }
+      } else if (dx && dy) {
+        dx *= Math.SQRT1_2;
+        dy *= Math.SQRT1_2;
+      }
+      me.x = Math.max(14, Math.min(W - 14, me.x + dx * speed));
+      me.y = Math.max(SHORE + 10, Math.min(INLAND - 6, me.y + dy * speed));
+
+      // Boats come in, drop tubs at the waterline, go out
+      for (const b of boats) {
+        if (b.state === 'in') {
+          b.y += dt * 0.07;
+          if (b.y >= SHORE - 14) {
+            b.state = 'out';
+            for (let i = 0; i < b.drop; i++) {
+              tubs.push({
+                x: Math.max(20, Math.min(W - 20, b.x + (i - (b.drop - 1) / 2) * 26)),
+                y: SHORE + 16 + Math.random() * 30,
+                born: now + i * 250,
+                life: 3300 - elapsed / 30,
+              });
+            }
+          }
+        } else b.y -= dt * 0.06;
+      }
+      boats = boats.filter((b) => b.y > -30);
+
+      // Tubs: seized if the rider reaches them; carried inland when their time is up
+      for (const t of tubs) {
+        if (t.gone || t.seized || now < t.born) continue;
+        if (Math.hypot(t.x - me.x, t.y - me.y) < 22 * S) {
+          t.seized = now;
+          seized++;
+          $('tubs').textContent = String(seized);
+          $('pay').textContent = `£${50 + seized}`;
+        } else if (now - t.born > t.life) t.gone = now;
+        else if (now - t.born > t.life * 0.55) t.y += dt * 0.05; // the tubmen start carrying it off
+      }
+      tubs = tubs.filter((t) => !(t.gone && now - t.gone > 600) && !(t.seized && now - t.seized > 500));
+
+      $('month').textContent = MONTHS[Math.min(11, Math.floor(elapsed / (YEAR_MS / 12)))];
+      draw(now);
+      raf = requestAnimationFrame(step);
+    }
+
+    function draw(now: number) {
+      ctx.fillStyle = '#18233a';
+      ctx.fillRect(0, 0, W, SHORE);
+      ctx.fillStyle = '#c9d3e6';
+      for (const [x, y] of stars) ctx.fillRect(x, y, 1.5, 1.5);
+      ctx.strokeStyle = 'rgba(200,215,240,0.25)';
+      for (let i = 0; i < 4; i++) {
+        ctx.beginPath();
+        const y = 70 + i * 9;
+        for (let x = 0; x <= W; x += 10) ctx.lineTo(x, y + Math.sin((x + now / 9 + i * 40) / 30) * 2);
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#6f6a5a';
+      ctx.fillRect(0, SHORE, W, INLAND - SHORE);
+      ctx.fillStyle = '#3c4433';
+      ctx.fillRect(0, INLAND, W, H - INLAND);
+      ctx.fillStyle = 'rgba(230,235,245,0.55)';
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 10) ctx.lineTo(x, SHORE + Math.sin((x + now / 6) / 25) * 2.5);
+      ctx.lineTo(W, SHORE - 6);
+      ctx.lineTo(0, SHORE - 6);
+      ctx.fill();
+
+      for (const b of boats) {
+        ctx.fillStyle = '#0d0f14';
+        ctx.beginPath();
+        ctx.moveTo(b.x - 16, b.y);
+        ctx.lineTo(b.x + 16, b.y);
+        ctx.lineTo(b.x + 11, b.y + 7);
+        ctx.lineTo(b.x - 11, b.y + 7);
+        ctx.fill();
+        ctx.fillRect(b.x - 1, b.y - 22, 2, 22);
+        ctx.fillStyle = '#2c3346';
+        ctx.beginPath();
+        ctx.moveTo(b.x + 1, b.y - 21);
+        ctx.lineTo(b.x + 13, b.y - 3);
+        ctx.lineTo(b.x + 1, b.y - 3);
+        ctx.fill();
+      }
+
+      for (const t of tubs) {
+        if (now < t.born) continue;
+        const fade = t.gone ? 1 - (now - t.gone) / 600 : t.seized ? 1 - (now - t.seized) / 500 : 1;
+        ctx.globalAlpha = Math.max(0, fade);
+        sprite(t.x, t.y, () => {
+        const carried = !t.seized && now - t.born > t.life * 0.55;
+        if (carried) {
+          ctx.fillStyle = '#1b1b1b';
+          ctx.fillRect(t.x + 8, t.y - 14, 5, 14);
+          ctx.beginPath();
+          ctx.arc(t.x + 10.5, t.y - 17, 3.5, 0, 7);
+          ctx.fill();
+        }
+        ctx.fillStyle = t.seized ? '#e3c66d' : '#8b5a2b';
+        ctx.beginPath();
+        ctx.ellipse(t.x, t.y, 7, 9, 0, 0, 7);
+        ctx.fill();
+        ctx.strokeStyle = '#2b1c0d';
+        ctx.beginPath();
+        ctx.moveTo(t.x - 7, t.y - 3);
+        ctx.lineTo(t.x + 7, t.y - 3);
+        ctx.moveTo(t.x - 7, t.y + 3);
+        ctx.lineTo(t.x + 7, t.y + 3);
+        ctx.stroke();
+        if (t.seized) {
+          ctx.fillStyle = '#f3e3a0';
+          ctx.font = '600 12px system-ui, sans-serif';
+          ctx.fillText('+£1', t.x - 10, t.y - 14 - (now - t.seized) / 25);
+        }
+        });
+        ctx.globalAlpha = 1;
+      }
+
+      sprite(me.x, me.y, () => {
+      // Lantern glow, then horse and rider
+      const g = ctx.createRadialGradient(me.x, me.y, 4, me.x, me.y, 60);
+      g.addColorStop(0, 'rgba(255,220,140,0.35)');
+      g.addColorStop(1, 'rgba(255,220,140,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(me.x - 60, me.y - 60, 120, 120);
+      ctx.fillStyle = '#2a1e14';
+      ctx.beginPath();
+      ctx.ellipse(me.x, me.y + 2, 13, 6, 0, 0, 7);
+      ctx.fill();
+      ctx.fillRect(me.x + 9, me.y - 8, 5, 10);
+      ctx.fillStyle = '#7a1f1a';
+      ctx.fillRect(me.x - 3, me.y - 13, 6, 11);
+      ctx.fillStyle = '#e8d2b0';
+      ctx.beginPath();
+      ctx.arc(me.x, me.y - 16, 3.2, 0, 7);
+      ctx.fill();
+      ctx.fillStyle = '#ffd77a';
+      ctx.fillRect(me.x + 5, me.y - 10, 3, 4);
+      });
+    }
+
+    function start() {
+      boats = [];
+      tubs = [];
+      me = { x: W / 2, y: 175 };
+      seized = 0;
+      $('tubs').textContent = '0';
+      $('pay').textContent = '£50';
+      $('overlay').hidden = true;
+      $('reveal').hidden = true;
+      $('stage').focus({ preventScroll: true });
+      t0 = last = performance.now();
+      nextBoat = t0 + 400;
+      running = true;
+      raf = requestAnimationFrame(step);
+    }
+
+    function end() {
+      running = false;
+      cancelAnimationFrame(raf);
+      target = null;
+      keys.clear();
+      const pay = 50 + seized;
+      const years = Math.ceil(2000 / pay);
+      $('title').textContent = `December: £${pay} for the year`;
+      $('blurb').textContent = `£50 salary and £${seized} in seizures.`;
+      $('start').textContent = 'Another year';
+      $('overlay').hidden = false;
+      const reveal = $('reveal');
+      reveal.textContent = `In April 1805 "Law Simms of Brancaster, gentleman" lent the Marquis Townshend and the Earl of Leicester £2,000 on a mortgage. At £${pay} a year, spending nothing at all, that is ${years} years of your work, and he had already bought or built Brancaster Hall. Where the money came from is not recorded.`;
+      reveal.hidden = false;
+      offerScore(root!, pay, `Your year on the beach paid £${pay}.`);
+    }
+
+    $('start').addEventListener('click', start);
+
+    const stage = $('stage');
+    stage.addEventListener('keydown', (e) => {
+      const k = e.key.toLowerCase();
+      if (['arrowleft', 'arrowright', 'arrowup', 'arrowdown', 'a', 'd', 'w', 's'].includes(k)) {
+        if (running) e.preventDefault();
+        keys.add(k);
+      }
+    });
+    stage.addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
+    stage.addEventListener('blur', () => keys.clear());
+    const toCanvas = (e: PointerEvent) => {
+      const r = canvas.getBoundingClientRect();
+      return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H };
+    };
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!running) return;
+      canvas.setPointerCapture(e.pointerId);
+      target = toCanvas(e);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (running && target) target = toCanvas(e);
+    });
+    const release = () => (target = null);
+    canvas.addEventListener('pointerup', release);
+    canvas.addEventListener('pointercancel', release);
+
+    draw(performance.now());
+  }
+</script>

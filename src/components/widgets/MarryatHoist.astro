@@ -1,0 +1,313 @@
+---
+/**
+ * Frederick Marryat: the flags are only numbers.
+ *
+ * His Code of Signals (1817) gave merchant ships ten numeral flags; a hoist spelled a number,
+ * and the number was looked up in the book. The panel has the reader decode the worked
+ * example printed in the 1820 edition (Plate 3, "Telegraphic Communication"), hoist by hoist,
+ * so the message assembles itself as they go.
+ *
+ * Flag designs are from Plate 1, "Flags and Pendants", as printed in the 1847 and 1856
+ * editions, checked against the 1820 and 1826 plates (which show 1–3, 5, 7–9 and 0 the same)
+ * and against a real numeral 1 of 1817–25 at the National Maritime Museum (AAA0614). No. 6 is
+ * not visible in the 1820s copies examined.
+ */
+import GameScores from '../games/GameScores.astro';
+
+// The worked example on Plate 3 of the 1820 edition, in its own order and wording.
+const MESSAGE = [
+  { n: '598', part: 4, text: 'I have intelligence to communicate' },
+  { n: '137', part: 2, text: 'Amelia' },
+  { n: '143', part: 3, text: 'of Bristol' },
+  { n: '483', part: 4, text: 'has been detained by' },
+  { n: '73', part: 1, text: 'H.M.S. Belvidera' },
+  { n: '51', part: 5, text: 'They had' },
+  { n: '1538', part: 6, text: 'concealed' },
+  { n: '819', part: 5, text: 'gunpowder' },
+  { n: '214', part: 6, text: 'on board' },
+];
+---
+
+<div class="widget" data-widget="marryat-hoist" data-message={JSON.stringify(MESSAGE)}>
+  <div class="widget-head">
+    <h2>Read the hoist</h2>
+    <span class="widget-sub">A Code of Signals for the Merchant Service, 1817</span>
+  </div>
+  <div class="widget-body">
+    <p>
+      Marryat's code gave a merchant ship ten numeral flags. A hoist spelled a number, and the
+      number was looked up in the book. Read each hoist, top to bottom, and type its number. The
+      message is the example printed in the 1820 edition.
+    </p>
+
+    <div class="game-hud">
+      <span>Hoist <b data-k="n">1</b> of {MESSAGE.length}</span>
+      <span>Score <b data-k="score">0</b></span>
+      <span class="push game-keys">type the digits; <kbd>⌫</kbd> to correct</span>
+    </div>
+
+    <div class="game-stage mh-stage" tabindex="0" data-k="stage">
+      <div class="mh-grid">
+        <div class="mh-mast">
+          <svg viewBox="0 0 90 230" data-k="hoist" aria-label="The flags on the halyard"></svg>
+        </div>
+        <div class="mh-side">
+          <p class="mh-entry" aria-live="polite">Number: <b data-k="entry">_</b></p>
+          <div class="mh-pad" data-k="pad" role="group" aria-label="Numeral flags"></div>
+          <p class="muted" data-k="msg">&nbsp;</p>
+        </div>
+      </div>
+      <p class="mh-message" data-k="message" aria-live="polite"></p>
+      <div class="game-overlay" data-k="overlay">
+        <p class="game-title" data-k="title">A signal from the offing</p>
+        <p class="muted" data-k="blurb">Nine hoists. The key to the flags is shown for the first three, then you're on your own (tap "Show key" if you must, at a cost).</p>
+        <button type="button" class="is-on game-big" data-k="start">Read the first hoist</button>
+      </div>
+    </div>
+
+    <div class="game-reveal" data-k="reveal" hidden>
+      <p>
+        Nothing in the flags said "gunpowder". They said 8, 1, 9, and a flag above them said which
+        part of the book to look in. Change the book and the same hoist means something else, which
+        is still how the International Code of Signals works. To keep the set to ten flags, the
+        code simply never used a number with the same figure twice: there is no 101 or 556.
+      </p>
+      <p>
+        Marryat was elected to the Royal Society for this in 1819. He is kin to the Reeves only
+        through Stephen Reeve's first wife, Mary Davie; this line descends from the second.
+      </p>
+    </div>
+
+    <GameScores game="marryat-hoist" />
+  </div>
+  <div class="widget-foot">
+    Marryat, <em>A Code of Signals for the Use of Vessels Employed in the Merchant Service</em>:
+    Plate 3 of the 1820 edition for the message; Plate 1 of the 1847 and 1856 editions for the
+    flags; National Maritime Museum flag AAA0614. The pendants that marked each part of the book
+    are left off the hoists here.
+  </div>
+</div>
+
+<style is:global>
+  .mh-grid {
+    display: grid;
+    grid-template-columns: minmax(5rem, 7.5rem) 1fr;
+    gap: 1rem;
+    padding: 0.9rem;
+    align-items: start;
+  }
+  .mh-entry {
+    font-size: var(--step-0);
+    color: var(--ink-soft);
+  }
+  .mh-entry b {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.15em;
+    color: var(--ink);
+  }
+  .mh-pad {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+  .mh-pad button {
+    padding: 0.25rem 0.15rem !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+  }
+  .mh-pad button svg {
+    width: 100%;
+    max-width: 2.4rem;
+  }
+  @media (max-width: 30rem) {
+    .mh-grid {
+      grid-template-columns: 4.5rem 1fr;
+      gap: 0.6rem;
+      padding: 0.7rem;
+    }
+  }
+  .mh-pad .mh-digit {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    min-height: 1.2em;
+  }
+  .mh-pad.is-hidden .mh-digit {
+    visibility: hidden;
+  }
+  .mh-message {
+    margin: 0 !important;
+    padding: 0 0.9rem 0.9rem;
+    font-family: var(--font-display);
+    font-size: var(--step-0);
+    color: var(--ink);
+    min-height: 1.5em;
+  }
+  .mh-message span {
+    color: var(--ink-faint);
+    font-family: var(--font-ui);
+    font-size: 0.75em;
+    margin-right: 0.15em;
+  }
+</style>
+
+<script>
+  import { initScores, offerScore } from '../../scripts/game-scores';
+
+  const root = document.querySelector<HTMLElement>('[data-widget="marryat-hoist"]');
+  if (root) {
+    const $ = (k: string) => root.querySelector<HTMLElement>(`[data-k="${k}"]`)!;
+    initScores(root);
+    const MESSAGE: { n: string; part: number; text: string }[] = JSON.parse(root.dataset.message!);
+    const NS = 'http://www.w3.org/2000/svg';
+    const C = { blue: '#1f3f8f', red: '#c0392b', yellow: '#e2b93b', white: '#fbf8f0' };
+
+    /** One numeral flag, drawn in a 60 × 40 box (swallowtails and the pennant cut into it). */
+    function flag(d: string): string {
+      const sw = 'M0 0H60L46 20L60 40H0Z'; // swallowtail outline
+      const r = (x: number, y: number, w: number, h: number, f: string) =>
+        `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+      const edge = '<path d="M0 0H60V40H0Z" fill="none" stroke="#0003"/>';
+      switch (d) {
+        case '1': return r(0, 0, 60, 40, C.white) + r(20, 12, 20, 16, C.blue) + edge;
+        case '2': return r(0, 0, 60, 40, C.blue) + r(0, 13.3, 60, 13.4, C.white) + edge;
+        case '3': return r(0, 0, 30, 40, C.white) + r(30, 0, 30, 40, C.red) + edge;
+        case '4': return `<clipPath id="mh-c4"><path d="${sw}"/></clipPath><g clip-path="url(#mh-c4)">${r(0, 0, 60, 40, C.blue)}${r(16, 0, 8, 40, C.white)}${r(0, 16, 60, 8, C.white)}</g><path d="${sw}" fill="none" stroke="#0003"/>`;
+        case '5': return `<path d="${sw}" fill="${C.red}" stroke="#0003"/>`;
+        case '6': return `<clipPath id="mh-c6"><path d="M0 0L60 20L0 40Z"/></clipPath><g clip-path="url(#mh-c6)">${r(0, 0, 60, 13.4, C.blue)}${r(0, 13.3, 60, 13.4, C.yellow)}${r(0, 26.6, 60, 13.4, C.red)}</g><path d="M0 0L60 20L0 40Z" fill="none" stroke="#0003"/>`;
+        case '7': return r(0, 0, 60, 40, C.red) + r(25, 0, 10, 40, C.yellow) + r(0, 15, 60, 10, C.yellow) + edge;
+        case '8': return r(0, 0, 60, 40, C.blue) + r(20, 12, 20, 16, C.yellow) + edge;
+        case '9': return r(0, 0, 30, 20, C.blue) + r(30, 0, 30, 20, C.yellow) + r(0, 20, 30, 20, C.yellow) + r(30, 20, 30, 20, C.blue) + edge;
+        case '0': return `<clipPath id="mh-c0"><path d="${sw}"/></clipPath><g clip-path="url(#mh-c0)">${r(0, 0, 30, 40, C.yellow)}${r(30, 0, 30, 40, C.blue)}</g><path d="${sw}" fill="none" stroke="#0003"/>`;
+      }
+      return '';
+    }
+
+    // The key: ten flag buttons
+    const pad = $('pad');
+    for (const d of ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0']) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.d = d;
+      b.setAttribute('aria-label', `Flag ${d}`);
+      b.innerHTML = `<svg viewBox="-2 -2 64 44">${flag(d)}</svg><span class="mh-digit">${d}</span>`;
+      b.addEventListener('click', () => type(d));
+      pad.append(b);
+    }
+    const keyToggle = document.createElement('button');
+    keyToggle.type = 'button';
+    keyToggle.textContent = 'Show key';
+    keyToggle.hidden = true;
+
+    let i = 0;
+    let entry = '';
+    let score = 0;
+    let shownAt = 0;
+    let mistakes = 0;
+    let peeked = false;
+    let playing = false;
+
+    function drawHoist(n: string) {
+      const svg = $('hoist');
+      const h = 18 + n.length * 50;
+      svg.setAttribute('viewBox', `0 0 90 ${Math.max(230, h + 10)}`);
+      let out = `<line x1="8" y1="0" x2="8" y2="${Math.max(230, h + 10)}" stroke="currentColor" stroke-opacity="0.5" stroke-width="2"/>`;
+      [...n].forEach((d, k) => {
+        out += `<g transform="translate(9 ${10 + k * 50})">${flag(d).replace(/mh-c(\d)/g, `mh-h${k}-$1`)}</g>`;
+      });
+      svg.innerHTML = out;
+    }
+
+    function show() {
+      const m = MESSAGE[i];
+      entry = '';
+      mistakes = 0;
+      peeked = false;
+      $('n').textContent = String(i + 1);
+      $('entry').textContent = '_'.repeat(m.n.length);
+      $('msg').innerHTML = '&nbsp;';
+      drawHoist(m.n);
+      const hide = i >= 3;
+      pad.classList.toggle('is-hidden', hide);
+      keyToggle.hidden = !hide;
+      if (hide) $('msg').replaceChildren(keyToggle);
+      shownAt = performance.now();
+    }
+
+    function type(d: string) {
+      if (!playing) return;
+      const m = MESSAGE[i];
+      if (entry.length >= m.n.length) return;
+      entry += d;
+      $('entry').textContent = entry + '_'.repeat(m.n.length - entry.length);
+      if (entry.length < m.n.length) return;
+      if (entry === m.n) {
+        const secs = (performance.now() - shownAt) / 1000;
+        const pts = Math.max(20, 100 + Math.max(0, Math.round(50 - secs * 3)) - mistakes * 25 - (peeked ? 30 : 0));
+        score += pts;
+        $('score').textContent = String(score);
+        const line = $('message');
+        const s = document.createElement('span');
+        s.textContent = m.n;
+        line.append(s, `${m.text}${i === 2 || i === 4 || i === MESSAGE.length - 1 ? '. ' : ' '}`);
+        playing = false;
+        setTimeout(() => {
+          i++;
+          playing = true;
+          if (i < MESSAGE.length) show();
+          else end();
+        }, 650);
+      } else {
+        mistakes++;
+        $('msg').textContent = `Not ${entry}. Look again, top flag first.`;
+        if (i >= 3) $('msg').append(' ', keyToggle);
+        entry = '';
+        setTimeout(() => playing && ($('entry').textContent = '_'.repeat(m.n.length)), 500);
+      }
+    }
+
+    keyToggle.addEventListener('click', () => {
+      peeked = true;
+      pad.classList.remove('is-hidden');
+      keyToggle.hidden = true;
+    });
+
+    function start() {
+      i = 0;
+      score = 0;
+      playing = true;
+      $('score').textContent = '0';
+      $('message').textContent = '';
+      $('overlay').hidden = true;
+      $('reveal').hidden = true;
+      show();
+      $('stage').focus({ preventScroll: true });
+    }
+
+    function end() {
+      playing = false;
+      $('title').textContent = 'Message received';
+      $('blurb').textContent = `You scored ${score}.`;
+      $('start').textContent = 'Read it again';
+      $('overlay').hidden = false;
+      $('reveal').hidden = false;
+      offerScore(root!, score, `You read the signal for ${score} points.`);
+    }
+
+    $('start').addEventListener('click', start);
+    root.addEventListener('keydown', (e) => {
+      if (!playing) return;
+      if (/^[0-9]$/.test(e.key)) {
+        e.preventDefault();
+        type(e.key);
+      } else if (e.key === 'Backspace' && entry) {
+        e.preventDefault();
+        entry = entry.slice(0, -1);
+        $('entry').textContent = entry + '_'.repeat(MESSAGE[i].n.length - entry.length);
+      }
+    });
+    // A still hoist behind the start screen
+    drawHoist('598');
+  }
+</script>

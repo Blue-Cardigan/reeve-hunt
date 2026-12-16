@@ -1,0 +1,196 @@
+---
+/**
+ * Martin Dodman: who got what.
+ *
+ * His will of 1852 split a fortune between two families: the children of his first wife
+ * Sarah, from whom this line descends, and his second wife Eliza and her children. The reader
+ * sorts the bequests and finds where Sarah, the ancestor, stood. Every bequest is from the
+ * registered will (PROB 11/2192), as transcribed on this page.
+ */
+import GameScores from '../games/GameScores.astro';
+
+const HEIRS = ['Martin, his son', "Sarah's other children", 'Eliza and her children'];
+const ITEMS = [
+  { what: 'The house and land at Titchwell', to: 0, why: 'Freehold and copyhold, with the farm he worked.' },
+  { what: 'Two maltings and nine cottages at Brancaster Staithe', to: 0, why: 'Bought from the trustees of Samuel Sharpe.' },
+  { what: 'The coal warehouse at Thornham harbour', to: 0, why: 'All the land and buildings went to one son.' },
+  { what: 'The right to buy the farm stock at a valuation', to: 0, why: 'So the farm could carry on whole.' },
+  { what: '£1,500', to: 2, why: 'To Eliza, his widow.' },
+  { what: 'The lease of the 350-acre farm at Thornham', to: 2, why: 'To Eliza.' },
+  { what: 'The household goods', to: 2, why: 'To Eliza.' },
+  { what: '£2,000 for each of two sons', to: 1, why: 'John and Alfred. The codicil put John’s in trust.' },
+  { what: '£500 for each of six daughters', to: 1, why: 'Raised to £1,000 each by the codicil, except Maria, who had had £500 when she married.' },
+  { what: '£500 for Catherine Eliza', to: 2, why: 'His daughter by Eliza. The codicil took this back and gave her a share of her mother’s part instead.' },
+  { what: 'A quarter of everything else: stock, steamboats and money', to: 1, why: 'The residue was sold and split.' },
+  { what: 'Three quarters of everything else', to: 2, why: 'The larger part of the residue went to the second family.' },
+];
+---
+
+<div class="widget" data-widget="dodman-will" data-items={JSON.stringify(ITEMS)} data-heirs={JSON.stringify(HEIRS)}>
+  <div class="widget-head">
+    <h2>Read the will</h2>
+    <span class="widget-sub">Martin Dodman, 3 August 1852</span>
+  </div>
+  <div class="widget-body">
+    <p>
+      Martin Dodman had two families: the children of his first wife Sarah, who died in 1833, and
+      his second wife Eliza and hers. Twelve bequests from his will. Who got each one?
+    </p>
+
+    <div class="game-hud">
+      <span>Bequest <b data-k="n">1</b> of {ITEMS.length}</span>
+      <span>Score <b data-k="score">0</b></span>
+      <span class="push game-keys">keys <kbd>1</kbd>–<kbd>3</kbd></span>
+    </div>
+
+    <div class="game-stage dw-stage" tabindex="0" data-k="stage">
+      <div class="dw-card">
+        <p class="dw-give">I give…</p>
+        <p class="dw-what" data-k="what">&nbsp;</p>
+        <div class="game-choices dw-heirs" data-k="choices"></div>
+        <p class="muted" data-k="msg">&nbsp;</p>
+      </div>
+      <div class="game-overlay" data-k="overlay">
+        <p class="game-title" data-k="title">The will is read</p>
+        <p class="muted" data-k="blurb">Quick, correct answers score best.</p>
+        <button type="button" class="is-on game-big" data-k="start">Open the will</button>
+      </div>
+    </div>
+
+    <div class="game-reveal" data-k="reveal" hidden>
+      <p>
+        The land and buildings went to one son, Martin. The second family took three quarters of
+        everything else. <a href="/people/sarah-dodman">Sarah</a>, the daughter this line descends
+        from, was one of the six daughters: £500, raised to £1,000 by the codicil he signed with a
+        cross on 6 April 1854, the day before his burial.
+      </p>
+      <p>
+        The Dodman money that did reach the Reeves came another way, through Sarah's sister Ann,
+        who married a London banker and raised Sarah's daughter Josephine as her heir.
+      </p>
+    </div>
+
+    <GameScores game="dodman-will" />
+  </div>
+  <div class="widget-foot">
+    The will and codicil, PROB 11/2192, folios 337–341, proved 8 June 1854.
+  </div>
+</div>
+
+<style is:global>
+  .dw-card {
+    padding: 1rem;
+    min-height: 15rem;
+  }
+  .dw-give {
+    margin: 0 !important;
+    color: var(--ink-faint);
+    font-family: var(--font-display);
+    font-style: italic;
+  }
+  .dw-what {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    line-height: 1.25;
+    color: var(--ink);
+    min-height: 2.6em;
+  }
+  .dw-heirs {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+  @media (max-width: 30rem) {
+    .dw-heirs {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>
+
+<script>
+  import { initScores, offerScore, sample } from '../../scripts/game-scores';
+
+  const root = document.querySelector<HTMLElement>('[data-widget="dodman-will"]');
+  if (root) {
+    const $ = (k: string) => root.querySelector<HTMLElement>(`[data-k="${k}"]`)!;
+    initScores(root);
+    type Item = { what: string; to: number; why: string };
+    const ITEMS: Item[] = JSON.parse(root.dataset.items!);
+    const HEIRS: string[] = JSON.parse(root.dataset.heirs!);
+    let order: Item[] = [];
+    let i = 0;
+    let score = 0;
+    let shownAt = 0;
+    let open = false;
+
+    const box = $('choices');
+    HEIRS.forEach((h, n) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      const k = document.createElement('kbd');
+      k.textContent = String(n + 1);
+      b.append(k, h);
+      b.addEventListener('click', () => pick(n));
+      box.append(b);
+    });
+    const btns = [...box.querySelectorAll<HTMLButtonElement>('button')];
+
+    function show() {
+      const it = order[i];
+      open = true;
+      btns.forEach((b) => {
+        b.classList.remove('is-right', 'is-wrong');
+        b.disabled = false;
+      });
+      $('n').textContent = String(i + 1);
+      $('what').textContent = it.what;
+      $('msg').innerHTML = '&nbsp;';
+      shownAt = performance.now();
+    }
+
+    function pick(n: number) {
+      if (!open) return;
+      open = false;
+      const it = order[i];
+      btns.forEach((b) => (b.disabled = true));
+      btns[it.to].classList.add('is-right');
+      if (n === it.to) {
+        const secs = (performance.now() - shownAt) / 1000;
+        score += 100 + Math.max(0, Math.round(50 - secs * 5));
+        $('score').textContent = String(score);
+      } else btns[n].classList.add('is-wrong');
+      $('msg').textContent = (n === it.to ? 'Yes. ' : `No: ${HEIRS[it.to]}. `) + it.why;
+      setTimeout(() => {
+        i++;
+        if (i < order.length) show();
+        else end();
+      }, n === it.to ? 1300 : 2600);
+    }
+
+    function start() {
+      order = sample(ITEMS, ITEMS.length);
+      i = 0;
+      score = 0;
+      $('score').textContent = '0';
+      $('overlay').hidden = true;
+      $('reveal').hidden = true;
+      show();
+      $('stage').focus({ preventScroll: true });
+    }
+
+    function end() {
+      $('title').textContent = 'Proved, 8 June 1854';
+      $('blurb').textContent = `You scored ${score}.`;
+      $('start').textContent = 'Read it again';
+      $('overlay').hidden = false;
+      $('reveal').hidden = false;
+      offerScore(root!, score, `You scored ${score} points.`);
+    }
+
+    $('start').addEventListener('click', start);
+    root.addEventListener('keydown', (e) => {
+      if (/^[1-3]$/.test(e.key) && open) {
+        e.preventDefault();
+        pick(Number(e.key) - 1);
+      }
+    });
+  }
+</script>

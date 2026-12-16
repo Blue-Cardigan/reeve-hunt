@@ -13,7 +13,7 @@ father: stephen-reeve
 mother: mary-newman
 spouses: []
 placement: verified
-widget: wreck-rule
+widget: wreck-witness
 summary: Tried at the assizes for robbing the drowned, and acquitted
 birthOrder: 2
 ---
