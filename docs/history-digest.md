@@ -189,7 +189,7 @@ Christopher (living).
   £21,248 3s 2d** to Mary and Peter Anthony Bainbridge [V], about £1.1–1.4M today. Peter: father scarred by the war,
   guilty to have survived [R].
 - **1944, 16 Mar** Edmund (solicitor) dies; buried Titchwell by Josephine [R].
-- **1952** John elected to the LMS [V `lms-obituary-2017`]. **1954, 19 Mar** gown-and-hood portrait; Peter said it marked a doctorate at King's [R], but the LMS obituary gives only an MSc under Bernard Scott [V]. **1957** "On the volume of
+- **1952** John elected to the LMS [V `lms-obituary-2017`]. **1954, 19 Mar** gown-and-hood portrait; Peter said it marked a doctorate at King's [R], but he held only an MSc (1953 thesis under Bernard Scott): KCL calendars list "John Edmund Reeve, M.Sc." to 1968 and call him "Mr Reeve" [V `kcl-calendars-reeve`, `lms-obituary-2017`]. Senior Lecturer at King's by 1963. **1957** "On the volume of
   lattice polyhedra", the Reeve tetrahedra: no Pick's theorem in 3D [V]. Supervised Peter Giblin (1968) and Roger Fenn
   (1969). Reading lecturer 1955, King's 1961 (founded topology group), Reader at UEA 1967–88; LMS Council 1966–73, founding
   editor of the *Bulletin* 1968–72; Milnor cited his singularity work (1968); chaired Hunstanton Croquet Club; met Susan through

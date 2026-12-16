@@ -42,13 +42,18 @@ did after him, and won a scholarship to **King's College London**[^lms-obituary-
 He was elected to the **London Mathematical Society** in December 1952, at
 24[^lms-obituary-2017]. A portrait of him in gown and hood is signed *"John"* and dated **19
 March 1954**[^photo-captions]. Peter, who kept the print, said it was taken when John completed
-his doctorate at King's, aged 25[^adolphus-life-story]. The Society's obituary, written by one of
-his own students, says only that **Bernard Scott** had been his **MSc** supervisor, and mentions
-no doctorate[^lms-obituary-2017], so the gown may be a master's.
+his doctorate at King's, aged 25[^adolphus-life-story]. The records say otherwise. His
+research degree was an **MSc**, with a thesis in 1953 supervised by **Bernard
+Scott**[^lms-obituary-2017], and King's College's own calendars list him as *"John Edmund Reeve,
+M.Sc."* as late as 1968, beside colleagues printed with their Ph.D.s; the college's report of
+his move to East Anglia calls him *"Mr Reeve"*[^kcl-calendars-reeve]. The gown is a master's.
+He had no doctorate when he left King's, and nothing found suggests he took one later. He
+supervised doctorates all the same.
 
 His first lecturing post was at the **University of Reading**, from **1955**, and he was there
 when his best-known paper appeared in 1957[^lms-obituary-2017][^reeve-plms-1957]. In **1961** he
-went back to King's, where he now shared an office with Scott[^lms-obituary-2017].
+went back to King's, where he now shared an office with Scott[^lms-obituary-2017]; by 1963 he
+was a **Senior Lecturer**[^kcl-calendars-reeve].
 
 ## The tetrahedra
 
@@ -141,8 +146,7 @@ Reeves at all.
 
 ---
 
-**Open.** Whether he took a doctorate: Peter said so, but the LMS obituary gives only an MSc under
-Scott, and the University of London's thesis lists would settle it. No marriage date for Rachel,
+**Open.** No marriage date for Rachel,
 whose maiden name rests on one email and one index entry; no record of when he married Susan; and
 no cause given for Rachel's death at 48. The value of his estate is on the 2017 grant, which can
 be ordered from the probate service with its number[^probate-index-2017-2019], along with the
