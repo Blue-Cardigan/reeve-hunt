@@ -50,6 +50,9 @@ The couple lived first at 25 Surrey Street, Norwich, where their only son
 **The Grange, Old Catton**, a 21-room house with a footman and five maids[^census-1911-old-catton].
 Peter remembered her as *"very artistic"*[^adolphus-life-story].
 
+When her mother died at Ilfracombe in July 1903, without a will, it was Josephine who took out
+administration of her estate of £966[^dodman-records].
+
 When her aunt Ann Focking died, much of the money came to Edmund, and it was probably out of that
 inheritance that Josephine commissioned a **stained-glass window in Titchwell church** in memory of
 her mother and her Dodman aunts[^jennifer-correspondence-2026]. Her mother, who had not been at her

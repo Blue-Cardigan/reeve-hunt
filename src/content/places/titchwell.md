@@ -11,7 +11,9 @@ Several threads of the family run through this small parish between Brancaster a
 **[[anne-browne|Anne Browne]]**, who married [[simms-reeve|Simms Reeve]] in 1854, was a daughter of
 William Browne of Titchwell[^umma-sandys]. **[[martin-dodman|Martin Dodman]]**, whose granddaughter
 [[josephine-mceneny|Josephine]] married into the direct line, moved here from Thornham after 1834
-and was farming 300 acres in 1851, with 35 labourers. He was buried here in 1854, and many of his
+and was farming 300 acres in 1851, with 35 labourers. A display in the church records that the house
+now called **Mulberry House** was once **Dodman West**; several other Dodman houses have gone,
+among them, presumably, a Dodman East, which may have been the main farmhouse[^jennifer-correspondence-2026]. He was buried here in 1854, and many of his
 family after him[^dodman-records][^jennifer-correspondence-2026]. According to her, the church has stained glass
 commemorating relatives on the Simms Reeve side, and Josephine commissioned a window there for her
 mother and aunts[^jennifer-correspondence-2026]. The last of the family's land here was inherited by
