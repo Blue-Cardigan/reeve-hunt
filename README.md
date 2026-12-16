@@ -52,7 +52,7 @@ He was shot on 28 February 1786[^raven-annals].                  ← citation
 
   Each record gets an id from its caption, so it can be linked to directly
   (`/people/martin-dodman#the-titchwell-burial-register-1854-no-109`), as can every `##` and
-  `###` heading; hovering either shows a `#` that copies the link. On person, place and thing
+  `###` heading; hovering either shows a link icon that copies the link. On person, place and thing
   pages the record floats into the right-hand image column beside its passage, unless its
   transcription is a table.
 

@@ -34,8 +34,10 @@ const { title, description, tips = {}, wide = false } = Astro.props;
     <header class="site-head">
       <div class:list={['shell', { 'shell--wide': wide }]}>
         <nav>
-          <a class="brand" href="/">The Reeves</a>
-          <a href="/#pedigree">Tree</a>
+          <a class="brand" href="/">
+            The Reeves <span class="brand-sub">1780–present</span>
+          </a>
+          <a href="/">Tree</a>
           <a href="/people">People</a>
           <a href="/things">Things &amp; places</a>
           <a href="/sources">Sources</a>
@@ -165,7 +167,7 @@ const { title, description, tips = {}, wide = false } = Astro.props;
       });
 
       /**
-       * The "#" beside a heading or a record: follow it as normal (so the address bar shows
+       * The link icon beside a heading or a record: follow it as normal (so the address bar shows
        * the link), and also copy the full address, which is what someone clicking it wants.
        */
       document.addEventListener('click', (e) => {

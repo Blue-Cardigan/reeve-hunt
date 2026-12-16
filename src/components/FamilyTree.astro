@@ -1,6 +1,7 @@
 ---
 import type { ContentRow } from '../lib/content';
 import { layoutPedigree } from '../lib/pedigree-layout';
+import { resolveThumb } from '../lib/assets';
 
 interface Props {
   people: ContentRow[];
@@ -79,6 +80,28 @@ const laneIds = layout.lanes.map((l) => l.id);
 const laneLabel = Object.fromEntries(layout.lanes.map((l) => [l.id, l.label]));
 
 const label = (p: (typeof people)[number]) => p.data.shortName ?? p.data.name;
+
+/**
+ * Hover cards: name, dates, the one-line summary and, where there is one, a small portrait.
+ * Inlined once as JSON (a few kilobytes) rather than as hidden markup in every node, so the
+ * nodes stay light and the card is one element moved about the page. Living people carry no
+ * portrait (the schema refuses one), so there is nothing to leak here.
+ */
+const tips = Object.fromEntries(
+  people.map((p) => {
+    const thumb = resolveThumb(p.data.portrait);
+    return [
+      p.slug,
+      {
+        n: p.data.name,
+        q: p.data.qualifier ?? null,
+        d: p.data.dates,
+        s: p.data.summary,
+        p: thumb ? thumb.src : null,
+      },
+    ];
+  })
+);
 ---
 
 <div class="tree-scroll" style={`--cols-outer:${layout.width.toFixed(3)}`}>
@@ -109,6 +132,7 @@ const label = (p: (typeof people)[number]) => p.data.shortName ?? p.data.name;
               data-node={p.slug}
               data-father={p.data.father}
               data-mother={p.data.mother}
+              aria-describedby="tree-tip"
             >
               <span class="tn-name">{label(p)}</span>
               <span class="tn-dates">{p.data.dates}</span>
@@ -122,6 +146,9 @@ const label = (p: (typeof people)[number]) => p.data.shortName ?? p.data.name;
   </ol>
 </div>
 </div>
+
+<div id="tree-tip" class="tree-tip" role="tooltip" hidden></div>
+<script type="application/json" id="tree-tip-data" set:html={JSON.stringify(tips)} />
 
 <p class="tree-key">
   <span><b class="k-descent"></b> the line of descent</span>
@@ -254,6 +281,64 @@ const label = (p: (typeof people)[number]) => p.data.shortName ?? p.data.name;
   .tree :global(.lane-1) { --lane: #8a6bb0; }
   .tree :global(.lane-2) { --lane: #4f8a5a; }
   .tree :global(.lane-3) { --lane: #b07a2a; }
+
+  /* ---- Hover card ---------------------------------------------------- */
+  .tree-tip {
+    position: fixed;
+    z-index: 20;
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    width: max-content;
+    max-width: min(20rem, calc(100vw - 1.5rem));
+    padding: 0.65rem 0.75rem;
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    box-shadow: 0 6px 22px rgb(0 0 0 / 0.12);
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    line-height: 1.4;
+    pointer-events: none;
+  }
+  .tree-tip[hidden] {
+    display: none;
+  }
+  .tree-tip :global(img) {
+    flex: none;
+    width: 4.2rem;
+    height: 5.2rem;
+    object-fit: cover;
+    object-position: 50% 20%;
+    border-radius: 3px;
+    background: var(--rule);
+  }
+  .tree-tip :global(.tt-name) {
+    display: block;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .tree-tip :global(.tt-dates) {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+  }
+  .tree-tip :global(.tt-sum) {
+    display: block;
+    margin-top: 0.3rem;
+    color: var(--ink-soft);
+  }
+  .tree-tip :global(.tt-go) {
+    display: none;
+    margin-top: 0.35rem;
+    font-size: 0.75rem;
+    color: var(--seal);
+  }
+  @media (hover: none) {
+    .tree-tip :global(.tt-go) {
+      display: block;
+    }
+  }
 
   .tree-key {
     display: flex;
@@ -410,5 +495,115 @@ const label = (p: (typeof people)[number]) => p.data.shortName ?? p.data.name;
       clearTimeout(t);
       t = window.setTimeout(draw, 120);
     });
+  }
+</script>
+
+<script>
+  /**
+   * Hover cards on the tree.
+   *
+   *   mouse          → card on hover, click goes straight to the entry
+   *   keyboard       → card on focus
+   *   touch          → first tap shows the card, second tap on the same person opens the entry
+   *
+   * The touch rule matches the citation markers, so the whole site has one convention for
+   * "tell me first, take me there second". Without JavaScript every node is a plain link.
+   */
+  type Tip = { n: string; q: string | null; d: string; s: string; p: string | null };
+  const card = document.getElementById('tree-tip');
+  const raw = document.getElementById('tree-tip-data')?.textContent;
+  const tree = document.getElementById('tree');
+
+  if (card && raw && tree) {
+    const DATA: Record<string, Tip> = JSON.parse(raw);
+    let current: HTMLElement | null = null;
+    let lastPointer = 'mouse';
+
+    const el = (tag: string, cls: string, text?: string) => {
+      const e = document.createElement(tag);
+      e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
+    };
+
+    const place = (node: HTMLElement) => {
+      const r = node.getBoundingClientRect();
+      const c = card.getBoundingClientRect();
+      const m = 10;
+      let left = r.left + r.width / 2 - c.width / 2;
+      left = Math.max(m, Math.min(left, window.innerWidth - c.width - m));
+      const below = window.innerHeight - r.bottom > c.height + m || r.top < c.height + m;
+      const top = below ? r.bottom + 8 : r.top - c.height - 8;
+      card.style.left = `${left}px`;
+      card.style.top = `${top}px`;
+    };
+
+    const show = (node: HTMLElement) => {
+      const d = DATA[node.dataset.node!];
+      if (!d) return;
+      if (current === node) return;
+      card.replaceChildren();
+      if (d.p) {
+        const img = document.createElement('img');
+        img.src = d.p;
+        img.alt = '';
+        img.decoding = 'async';
+        card.append(img);
+      }
+      const text = el('span', 'tt-text');
+      text.append(
+        el('span', 'tt-name', d.q ? `${d.n}, ${d.q}` : d.n),
+        el('span', 'tt-dates', d.d),
+        el('span', 'tt-sum', d.s),
+        el('span', 'tt-go', 'Tap again to open')
+      );
+      card.append(text);
+      card.hidden = false;
+      current = node;
+      place(node);
+    };
+
+    const hide = () => {
+      card.hidden = true;
+      current = null;
+    };
+
+    const nodeOf = (t: EventTarget | null): HTMLElement | null =>
+      t instanceof Element ? (t.closest('.tree-node') as HTMLElement | null) : null;
+
+    tree.addEventListener('pointerover', (e) => {
+      lastPointer = e.pointerType;
+      if (e.pointerType !== 'mouse') return;
+      const n = nodeOf(e.target);
+      if (n) show(n);
+    });
+    tree.addEventListener('pointerout', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const n = nodeOf(e.target);
+      if (n && !n.contains(e.relatedTarget as Node)) hide();
+    });
+    tree.addEventListener('pointerdown', (e) => (lastPointer = e.pointerType));
+    tree.addEventListener('focusin', (e) => {
+      const n = nodeOf(e.target);
+      if (n && lastPointer === 'mouse') show(n);
+    });
+    tree.addEventListener('focusout', () => lastPointer === 'mouse' && hide());
+
+    tree.addEventListener('click', (e) => {
+      if (lastPointer === 'mouse') return; // mouse: the card is already up, just go
+      const n = nodeOf(e.target);
+      if (!n) return;
+      if (current === n) return; // second tap: follow the link
+      e.preventDefault();
+      current = null;
+      show(n);
+    });
+    document.addEventListener('click', (e) => {
+      if (!nodeOf(e.target)) hide();
+    });
+    document.addEventListener('keydown', (e) => e.key === 'Escape' && hide());
+    tree.parentElement?.addEventListener('scroll', hide, { passive: true });
+    window.addEventListener('resize', hide);
+    window.addEventListener('scroll', () => current && place(current), { passive: true });
   }
 </script>

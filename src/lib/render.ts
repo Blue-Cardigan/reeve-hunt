@@ -20,7 +20,7 @@ export interface RenderedEntry {
 }
 
 /**
- * A "#" link at the end of every ## and ### heading, so a reader can copy a link straight to
+ * A link icon at the end of every ## and ### heading, so a reader can copy a link straight to
  * a section. Done on the string after rendering because Astro assigns heading ids after all
  * rehype plugins have run; the markup it emits for a heading is fixed, so this is safe.
  */
@@ -28,7 +28,7 @@ function addHeadingAnchors(html: string): string {
   return html.replace(
     /<h([23]) id="([^"]+)">([\s\S]*?)<\/h\1>/g,
     (_, n, id, inner) =>
-      `<h${n} id="${id}">${inner}<a class="anchor" href="#${id}" aria-label="Link to this section">#</a></h${n}>`
+      `<h${n} id="${id}">${inner}<a class="anchor" href="#${id}" aria-label="Link to this section"></a></h${n}>`
   );
 }
 
