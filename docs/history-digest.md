@@ -189,10 +189,14 @@ Christopher (living).
   £21,248 3s 2d** to Mary and Peter Anthony Bainbridge [V], about £1.1–1.4M today. Peter: father scarred by the war,
   guilty to have survived [R].
 - **1944, 16 Mar** Edmund (solicitor) dies; buried Titchwell by Josephine [R].
-- **1954, 19 Mar** John completes his doctorate at King's College London (under Bernard Scott). **1957** "On the volume of
+- **1952** John elected to the LMS [V `lms-obituary-2017`]. **1954, 19 Mar** gown-and-hood portrait; Peter said it marked a doctorate at King's [R], but the LMS obituary gives only an MSc under Bernard Scott [V]. **1957** "On the volume of
   lattice polyhedra", the Reeve tetrahedra: no Pick's theorem in 3D [V]. Supervised Peter Giblin (1968) and Roger Fenn
-  (1969). Lived 50 years at the Old Rectory, Reepham.
-- **1972** Peter m. Roswitha Burkle (King's Lynn). Peter: Canford, REME, Kenya tea planter, LSE, probation officer,
+  (1969). Reading lecturer 1955, King's 1961 (founded topology group), Reader at UEA 1967–88; LMS Council 1966–73, founding
+  editor of the *Bulletin* 1968–72; Milnor cited his singularity work (1968); chaired Hunstanton Croquet Club; met Susan through
+  bridge [V `lms-obituary-2017`]. Lived 50 years at the Old Rectory, Reepham (Grade II, 1864, ~8.8 acres), from 1967. Probate
+  Newcastle 21 Jun 2017 (will); house sold 18 Oct 2019 £890,000, resold 2023 £1.91M after renovation [V
+  `probate-index-2017-2019`, `old-rectory-reepham`]. Estate estimated £0.85–1.05M (2017), ~£1.2–1.4M today [U, estimate].
+- **1972** Peter m. Roswitha Burkle (King's Lynn). Headteacher, Rudolf Steiner School, Church Lane, Wroxham (registered 1981, closed 2007) [V `gias-wroxham-steiner`]. Died intestate: administration London 29 Oct 2019 [V `probate-index-2017-2019`]. Peter: Canford, REME, Kenya tea planter, LSE, probation officer,
   Steiner teacher; founded a Steiner school at Wroxham, ran it ~30 years [V obit]. RSPB buys Titchwell Marsh (1972–73); the
   family say Mary sold it the last of the Titchwell farm [R; seller not confirmed].
 - **1977** Rachel dies, aged 48. **2017, 16 Feb** John dies at Addenbrooke's two days after a fall at his front door

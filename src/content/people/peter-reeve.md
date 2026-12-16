@@ -62,13 +62,16 @@ His children are **[[jennifer-reeve|Jennifer]]**, **[[angelica-reeve|Angelica]]*
 school age, **Peter started his own school**. It grew, and moved into a Victorian former
 primary school building at **Wroxham**, set back on a hill over the river Bure, where it ran as
 a Steiner school for the next thirty years and where he spent the rest of his working
-life[^peter-obituary]. In 1996 he wrote to *The Times* about the three
+life[^peter-obituary]. The Department for Education's register has it as the **Rudolf Steiner
+School, Church Lane, Wroxham**, an independent school for children of 2 to 13, registered on 29
+May 1981 and closed on 9 July 2007, with **Mr P H Reeve** as its headteacher[^gias-wroxham-steiner]. In 1996 he wrote to *The Times* about the three
 gold sovereigns his father had carried, hidden in a razor strop, through three failed escapes from
 German prison camps, one of which had come down to him[^times-letter-1996]. In his last years he
 was assembling a fuller family tree and sending copies of photographs and certificates round the
 family by email[^adolphus-life-story]. He retired to Sheringham, kept his remarkable memory for his own
 schooldays, and died in the Norfolk and Norwich hospital on **14 January
-2019**[^peter-obituary].
+2019**[^peter-obituary]. He left no will: letters of administration were granted in London on
+29 October 2019[^probate-index-2017-2019].
 
 For most of the time this record was being assembled, none of that was in it. **Family history gets harder as it gets closer**: the 1786
 murder of [[john-raven|John Raven]] is documented down to the pattern of nails in a footprint,
@@ -132,8 +135,7 @@ answer, when his daughter found it, was that there had never been one.
 
 ---
 
-**Open.** The probate calendar is indexed by year of death, so with the death date it can
-now be searched under **2019**; an entry would give his address and what he
-left, and to whom. The birth and marriage certificates, orderable with the index
+**Open.** The 2019 grant of administration[^probate-index-2017-2019] would give his last address
+and the value of his estate; with no will, it passed under the intestacy rules. The birth and marriage certificates, orderable with the index
 references[^gro-birth-1931] [^gro-marriage-1972], would give the exact dates, the addresses,
 and his father's occupation as registered rather than as remembered.

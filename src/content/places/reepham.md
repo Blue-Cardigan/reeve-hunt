@@ -19,3 +19,11 @@ printed it[^norfolk-news-1889].
 
 Reepham's oddity is its churchyard: **three churches built in a single churchyard**, serving three
 parishes that met at that point. Two are still standing.
+
+Eighty years after the doctor, the family came back. In **1967** his great-grandson
+**[[john-reeve|John Reeve]]**, newly appointed a Reader in mathematics at the University of East
+Anglia, moved into the **Old Rectory** in Church Street with his wife and four
+sons[^lms-obituary-2017]. It was built in 1864 by Henry Goddard of Lincoln for the rector of
+Reepham with Kerdiston, in polychrome brick behind a listed boundary wall, and stands in about nine
+acres[^old-rectory-reepham]. John lived there until he died in 2017, and his funeral was held at
+St Mary's, one of the churches in the shared churchyard[^edp-john-reeve-2017].
