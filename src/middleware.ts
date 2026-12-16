@@ -1,4 +1,5 @@
-import { DB } from './lib/bindings';
+import { DB, MEDIA } from './lib/bindings';
+import { MEDIA_PATH, serveMedia } from './lib/media';
 import { defineMiddleware } from 'astro:middleware';
 import { getSessionUser, SESSION_COOKIE } from './lib/auth';
 
@@ -13,6 +14,10 @@ const PROTECTED = /^\/(drafts|edit|new|admin|account|api\/(preview|slugs))(\/|$)
 export const onRequest = defineMiddleware(async (context, next) => {
   const { url, cookies, locals } = context;
   const db = DB;
+
+  // Scans and photographs come from R2. Answered before the session lookup: they are public
+  // and carry nothing user-specific.
+  if (MEDIA_PATH.test(url.pathname)) return serveMedia(context.request, MEDIA);
 
   // Anonymous traffic pays no D1 cost: the session lookup happens only when a cookie exists.
   const token = cookies.get(SESSION_COOKIE)?.value;

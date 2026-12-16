@@ -36,3 +36,11 @@ worker-configuration.d.ts
 
 # local Worker secrets (see .dev.vars.example)
 .dev.vars
+
+# Content and evidence live outside git: D1 holds the text, R2 the scans.
+# content-snapshot/ is a working copy from `npm run content:export`; backups/ holds db:backup dumps.
+content-snapshot/
+backups/
+src/content/
+public/sources/
+public/portraits/

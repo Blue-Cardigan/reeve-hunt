@@ -27,6 +27,15 @@
     }
   ],
 
+  // Record scans, PDFs and photographs: served at their old /sources/… and /portraits/… paths
+  // by src/lib/media.ts. Kept out of git; add files with `npm run media:put`.
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "reeve-family-tree-media"
+    }
+  ],
+
   "observability": { "enabled": true, "head_sampling_rate": 1 },
 
   // Pinned deliberately. This is jethro.reeve@gmail.com's account — the one that holds the

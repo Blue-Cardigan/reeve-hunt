@@ -1,12 +1,9 @@
 ---
 export const prerender = true;
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
 // A record about missing evidence should not be smug about a missing page, but it can at
 // least be useful: offer the three indexes rather than a dead end.
-const people = await getCollection('people');
-const sources = await getCollection('sources');
 ---
 
 <Base title="Not found · The Reeves" description="No page at this address.">
@@ -21,9 +18,9 @@ const sources = await getCollection('sources');
 
   <ul class="ways">
     <li><a href="/">The pedigree</a>, everyone and how they connect</li>
-    <li><a href="/people">All {people.length} people</a>, nearest generation first</li>
+    <li><a href="/people">All the people</a>, nearest generation first</li>
     <li><a href="/things">Things &amp; places</a>, the crest, the wreck, the parishes</li>
-    <li><a href="/sources">All {sources.length} sources</a>, and how far each has been checked</li>
+    <li><a href="/sources">All the sources</a>, and how far each has been checked</li>
   </ul>
 </Base>
 

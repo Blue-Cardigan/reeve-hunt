@@ -33,9 +33,8 @@ function addHeadingAnchors(html: string): string {
 }
 
 /**
- * Request-time markdown rendering — the same unified pipeline the build uses for the git
- * snapshot, with the wiki-link index and known-source set drawn from D1 instead of the
- * filesystem. Single entry point shared by the public pages, draft previews and the editor's
+ * Request-time markdown rendering, with the wiki-link index and known-source set drawn
+ * from D1. Single entry point shared by the public pages, draft previews and the editor's
  * live-preview endpoint, so the emitted markup (a.cite/data-cite, a.xref) is identical
  * everywhere and Base.astro's tooltip contract holds.
  */

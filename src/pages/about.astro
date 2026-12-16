@@ -1,10 +1,11 @@
 ---
-export const prerender = true;
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { DB } from '../lib/bindings';
+import { getAll } from '../lib/content';
 
-const people = await getCollection('people');
-const sources = await getCollection('sources');
+// Rendered from D1 at request time, like every content page: the counts are the live ones.
+const people = await getAll(DB, 'people');
+const sources = await getAll(DB, 'sources');
 const checked = sources.filter((s) => s.data.checked).length;
 const unproved = people.filter((p) => p.data.placement !== 'verified');
 ---
@@ -96,7 +97,7 @@ const unproved = people.filter((p) => p.data.placement !== 'verified');
     {
       unproved.map((p) => (
         <li>
-          <a href={`/people/${p.id}`}>{p.data.name}</a>
+          <a href={`/people/${p.slug}`}>{p.data.name}</a>
           {p.data.qualifier && <>, {p.data.qualifier}</>} · {p.data.placement}
         </li>
       ))
