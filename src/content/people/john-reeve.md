@@ -47,7 +47,11 @@ research degree was an **MSc**, with a thesis in 1953 supervised by **Bernard
 Scott**[^lms-obituary-2017], and King's College's own calendars list him as *"John Edmund Reeve,
 M.Sc."* as late as 1968, beside colleagues printed with their Ph.D.s; the college's report of
 his move to East Anglia calls him *"Mr Reeve"*[^kcl-calendars-reeve]. The gown is a master's.
-He had no doctorate when he left King's, and nothing found suggests he took one later. He
+He had no doctorate when he left King's, and he never took one later: every printed staff
+directory of his UEA years, down to the *Commonwealth Universities Yearbook* of 1988, his
+retirement year, lists him as *"Reeve, J. E., MSc Lond. Reader"*, among colleagues printed with
+their PhDs[^reeve-staff-directories]. He was a Reader, never a Professor, though people often
+called him "Dr Reeve", and a book preface of 1959 thanks *"Dr. J. E. Reeve"* by name. He
 supervised doctorates all the same.
 
 His first lecturing post was at the **University of Reading**, from **1955**, and he was there
