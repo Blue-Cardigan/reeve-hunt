@@ -15,7 +15,7 @@ import { wrangler, MEDIA_BUCKET, contentType } from './lib.mjs';
  */
 
 const [src, dest] = process.argv.slice(2);
-if (!src || !dest || !/^(sources|portraits)\//.test(dest)) {
+if (!src || !dest || !/^(sources|portraits)(\/|$)/.test(dest)) {
   console.error('usage: npm run media:put -- <file-or-folder> <sources/…|portraits/…>');
   process.exit(1);
 }
