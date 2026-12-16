@@ -4,10 +4,10 @@ import { z as plainZod } from 'zod';
  * The single definition of every collection schema, parameterised over the zod instance and
  * the two context-dependent field kinds:
  *
- *   - src/content.config.ts passes astro's `z`, its `image()` helper and `reference()`, so
- *     the git-snapshot build keeps full image processing and reference validation;
- *   - the runtime/seed/export path passes plain zod with `image` and `ref` as strings, since
- *     frontmatter in D1 stores portraits as relative paths and references as bare slugs.
+ *   - the runtime, editor and content scripts pass plain zod with `image` and `ref` as
+ *     strings, since frontmatter in D1 stores portraits as relative paths and references as
+ *     bare slugs. (The factory shape predates content leaving the repo, when Astro's content
+ *     collections passed their own `z`, `image()` and `reference()`.)
  *
  * The refine rules travel with the schema, so they hold everywhere content is written.
  */
@@ -133,7 +133,7 @@ export function makeSchemas({ z, image, ref }: SchemaContext) {
     date: z.string().optional(),
     /** External URL, where the source is online. */
     url: z.string().url().optional(),
-    /** Path under /sources/ to a scan held in this repo. */
+    /** Path under /sources/ to a scan in the R2 media bucket (src/lib/media.ts). */
     scan: z.string().optional(),
     /**
      * Whether this source has been checked against the original text, or is being taken
@@ -145,7 +145,7 @@ export function makeSchemas({ z, image, ref }: SchemaContext) {
   return { people, things, places, sources };
 }
 
-/** Runtime/seed/export instances: references are bare slugs, images are relative paths. */
+/** Runtime/editor/script instances: references are bare slugs, images are relative paths. */
 export const runtimeSchemas = makeSchemas({
   z: plainZod,
   image: () => plainZod.string(),

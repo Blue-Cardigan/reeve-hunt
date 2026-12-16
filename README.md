@@ -1,7 +1,33 @@
 # The Reeves
 
-A sourced factual record of the Reeve family of north Norfolk. Astro static site; no runtime
-JavaScript beyond the citation tooltips and the per-ancestor widgets.
+A sourced factual record of the Reeve family of north Norfolk. An Astro site on a Cloudflare
+Worker; no runtime JavaScript beyond the citation tooltips, the editor and the per-ancestor
+widgets.
+
+## Where things live
+
+Code and content are kept apart, the way Wikipedia keeps the MediaWiki software apart from its
+article database and from Wikimedia Commons.
+
+| What | Where | How to change it |
+|---|---|---|
+| The code | this repository | pull requests |
+| Page text: people, things, places, sources | the live D1 database (`content` table), the master copy. Every save keeps the previous version in `content_versions`. | the editor at `/edit/…`, or `npm run content:put` |
+| Record scans, PDFs, photographs | the R2 bucket `reeve-family-tree-media`, served at `/sources/…` and `/portraits/…` | `npm run media:put` |
+| Database backups | the private R2 bucket `reeve-family-tree-backups`, under `d1/` | `npm run db:backup` |
+
+Deploying ships code only. Nothing in a deploy writes to the content table, so an edit made in
+the browser can't be overwritten by an older copy in git. Back up before any change to
+production (`npm run db:backup`); D1's Time Travel also keeps 30 days of point-in-time restores.
+
+To work on content offline, `npm run content:export` writes the whole table as markdown into
+`content-snapshot/` (gitignored). Edit a file there and send it back with
+`npm run content:put -- content-snapshot/people/john-reeve.md`. The put validates every entry
+and saves the rows it replaces to `backups/` first.
+
+For local development, `npm run db:pull` copies the live content into the local database.
+Scans are not copied, so they 404 locally unless you put them in the local bucket
+(`npx wrangler r2 object put reeve-family-tree-media/<key> --file <f> --local`).
 
 ```bash
 npm install && npm run dev
@@ -11,14 +37,15 @@ npm install && npm run dev
 
 | Path | What it holds |
 |---|---|
-| `src/content/people/` | One markdown file per person. Frontmatter carries the pedigree links. |
-| `src/content/things/` | Objects, institutions, events and ideas — the crest, the wreck, the tetrahedra. |
-| `src/content/places/` | Brancaster, Titchwell, Reepham, Norwich, Burnham. |
-| `src/content/sources/` | The citation register. Every `[^slug]` in prose resolves to one of these. |
+| D1 `people` | One entry per person. Frontmatter carries the pedigree links. |
+| D1 `things` | Objects, institutions, events and ideas — the crest, the wreck, the tetrahedra. |
+| D1 `places` | Brancaster, Titchwell, Reepham, Norwich, Burnham. |
+| D1 `sources` | The citation register. Every `[^slug]` in prose resolves to one of these. |
+| `src/lib/schemas.ts` | The schema every entry is validated against, in the editor and the scripts. |
 | `src/components/widgets/` | One panel per person, each teaching one thing about them; most are minigames. Registered in `Widget.astro`. Games that save scores are listed in `src/data/games.ts`; scores live in the D1 `game_scores` table behind `/api/scores`. |
-| `public/sources/` | Scans and PDFs, served as citation targets and embedded inline. |
-| `public/portraits/` | Family photographs and portraits set into a biography's prose, beyond the one `portrait` a person page carries in its masthead. Note the licence in the caption for anything not from the family's own prints. |
-| `reference/` | The upstream D60 puzzle-hunt record this was built from, kept for provenance; `reference/replicas/` holds modern replicas of the scanned documents and `reference/transcripts/` the December 2026 research notes. The scans themselves are in `public/sources/`. |
+| R2 `sources/` | Scans and PDFs, served at `/sources/…` as citation targets and embedded inline. |
+| R2 `portraits/` | Family photographs and portraits set into a biography's prose, served at `/portraits/…`, beyond the one `portrait` a person page carries in its masthead. Note the licence in the caption for anything not from the family's own prints. |
+| `reference/` | The upstream D60 puzzle-hunt record this was built from, kept for provenance; `reference/replicas/` holds modern replicas of the scanned documents and `reference/transcripts/` the December 2026 research notes. The scans themselves are in the R2 media bucket. |
 | `docs/history-digest.md` | Dense, labelled digest of the whole history for passing to other models. Update it when content changes. |
 
 Prose follows the `deslop` skill (`~/.claude/skills/deslop`). No em dashes, no tricolons on
@@ -56,11 +83,10 @@ He was shot on 28 February 1786[^raven-annals].                  ← citation
   pages the record floats into the right-hand image column beside its passage, unless its
   transcription is a table.
 
-  Put the image under `public/sources/`, cropped to the entry. Only record images belong there:
-  the repository is public, so no correspondence.
+  Upload the image to the media bucket under `sources/`, cropped to the entry
+  (`npm run media:put -- bap-ann.jpg sources/dodman/bap-ann.jpg`). Only record images belong
+  there: the bucket is served publicly, so no correspondence.
 
-The slug index is built once at plugin construction, so **adding a new person needs a dev-server
-restart**.
 
 ## Biography structure
 
@@ -139,3 +165,9 @@ Set them with `npx wrangler secret put <NAME>`; for local development copy
 | `npm run dev` | Dev server at `localhost:4321` |
 | `npm run build` | Build to `./dist/` |
 | `npm run preview` | Preview the build |
+| `npm run deploy` | Build and deploy the Worker (code only, never content) |
+| `npm run db:backup` | Dump the live database to `backups/` and the backups bucket |
+| `npm run db:pull` | Copy live content into the local database |
+| `npm run content:export` | Live content → `content-snapshot/*.md` |
+| `npm run content:put -- <files>` | Validated `.md` entries → live database (add `--local` for local) |
+| `npm run media:put -- <file-or-folder> <key>` | Upload scans or photos to the media bucket |

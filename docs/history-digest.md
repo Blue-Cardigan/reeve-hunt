@@ -1,7 +1,7 @@
 # The Reeves of Norfolk: a dense history digest
 
 For passing to other models and tools. Revised 6 December 2026 from the site content
-(`src/content/`), Jennifer Reeve's emails and attachments (Jul–Sep 2026), and record searches. Keep it in step
+(the D1 content database), Jennifer Reeve's emails and attachments (Jul–Sep 2026), and record searches. Keep it in step
 with the site: when a page changes, change the line here.
 
 **Precedence.** Original documents outrank recollection. Where a record and a family account disagree, the record wins
@@ -10,7 +10,7 @@ do not hold; treat them as **[R]** leads, never as overriding a document in hand
 emails and the 1912 letter, which is itself one man's recollection.
 
 **Labels.** **[V]** verified against the document itself. **[R]** reported: family papers, Jennifer's research, or
-a secondary retelling. **[U]** unproved, or an inference. Slugs in `code` are site pages (`src/content/people/<slug>.md`
+a secondary retelling. **[U]** unproved, or an inference. Slugs in `code` are site pages (`/people/<slug>`
 etc.). Living people (generation 0, Peter's children, Roswitha, Susan): name and place in the tree only. No
 biography, dates or photos, on the site or in anything derived from it.
 
@@ -19,7 +19,7 @@ biography, dates or photos, on the site or in anything derived from it.
 `raven-annals`); these are not 1833 press. Mackie, *Norfolk Annals* (1901). Neil Holmes, *The Lawless Coast*
 (`norfolk-smugglers`). Norfolk News, 19 Oct 1889 (wedding). Norwich Mercury, 11 Feb 1911. Adolphus records
 (Sept 2026 bundle). Peter Reeve's emails of 2011/2017 and Jennifer's life-story notes (`adolphus-life-story`). Peter's school
-obituary. GRO/FreeBMD index entries (`freebmd-index`). Scans are served from `public/sources/`; modern replicas of the 1912 letter, the Phillips series and the Holmes
+obituary. GRO/FreeBMD index entries (`freebmd-index`). Scans are served from the R2 media bucket at `/sources/`; modern replicas of the 1912 letter, the Phillips series and the Holmes
 extracts are in `reference/replicas/`; the December 2026 record research, with URLs, is in `reference/transcripts/`.
 
 ## Wealth estimates (December 2026; data in `src/data/wealth.ts`, shown on people pages)

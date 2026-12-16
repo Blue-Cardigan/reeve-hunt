@@ -25,7 +25,7 @@ const { values: v, errors } = Astro.props;
 <label>URL <span class="app-hint">(where the source lives online)</span>
   <input type="url" name="fm_url" value={v.url ?? ''} /></label>
 {errors.url && <p class="field-error">{errors.url}</p>}
-<label>Scan path <span class="app-hint">(under /sources/, for scans held in this repo)</span>
+<label>Scan path <span class="app-hint">(under /sources/, for a scan uploaded to the media store with <code>npm run media:put</code>)</span>
   <input type="text" name="fm_scan" value={v.scan ?? ''} /></label>
 <label class="editor-check">
   <input type="checkbox" name="fm_checked" checked={!!v.checked} />

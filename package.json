@@ -15,9 +15,11 @@
     "cf:whoami": "wrangler whoami",
     "db:migrate:local": "wrangler d1 migrations apply reeve-family-tree --local",
     "db:migrate:remote": "wrangler d1 migrations apply reeve-family-tree --remote",
-    "content:seed:local": "node scripts/content-seed.mjs --local",
-    "content:seed:remote": "node scripts/content-seed.mjs --remote",
-    "content:export": "node scripts/content-export.mjs"
+    "content:export": "node --experimental-strip-types scripts/content-export.mjs",
+    "content:put": "node --experimental-strip-types scripts/content-put.mjs",
+    "db:pull": "node scripts/db-pull.mjs",
+    "db:backup": "node scripts/db-backup.mjs",
+    "media:put": "node scripts/media-put.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.1.7",

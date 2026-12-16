@@ -8,6 +8,8 @@ const bindings = env as unknown as Env & Partial<Record<keyof MailSettings, stri
 
 export const DB: D1Database = bindings.DB;
 export const ASSETS: Fetcher = bindings.ASSETS;
+/** Record scans, PDFs and photographs (src/lib/media.ts). */
+export const MEDIA: R2Bucket | undefined = (bindings as any).MEDIA;
 
 /**
  * Access-request notifications. All three are secrets (`wrangler secret put …` in

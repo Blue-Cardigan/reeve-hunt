@@ -73,7 +73,7 @@ export interface Holding {
   under?: boolean;
   /** How the figure was reached, or what it leaves out. One or two sentences. */
   basis: string;
-  /** Site source slugs (src/content/sources). */
+  /** Site source slugs (the `sources` collection in D1). */
   sources?: string[];
   /** Outside references for the estimate's reasoning. */
   links?: WealthLink[];
