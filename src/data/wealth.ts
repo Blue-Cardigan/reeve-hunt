@@ -121,7 +121,7 @@ export const WEALTH: Record<string, WealthEntry> = {
         high: 12000,
         basis:
           'Bought in 1792 or 1793 and the house rebuilt. How much land came with it is not recorded. The lordship alone (wreck, quit-rents, court fees) might fetch a few hundred pounds; with a home farm of a few hundred acres of this light coastal land at £8 to £15 an acre, the whole would cost several thousand. The deed or the land tax returns would settle it.',
-        sources: ['jennifer-correspondence-2026', 'sr-letter'],
+        sources: ['burkes-savills-1981', 'sr-letter'],
         links: [WHITES_1883],
       },
       {

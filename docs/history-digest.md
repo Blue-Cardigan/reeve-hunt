@@ -74,8 +74,8 @@ Christopher (living).
   appears around 196 times in the Norwich Walloon registers (origins Lille, Menen, Veurne) [V `moens-walloons`].
 - **1674** Hearth Tax, Middleton, Suffolk: "William Reeve 4", "Mr. Reve 5" hearths [V]. 1689: Thomas Reeve, yeoman of
   Walpole, a trustee of Walpole Old Chapel (nonconformist) [V].
-- **18th c.** Edmund Reeve (son of Stephen of Middleton) m. Elizabeth Castell, St Augustine's, Norwich; Jennifer says
-  confirmed [R]. Inference: their sons were Edmund the Sheriff and Stephen [U].
+- **1736** Edmund Reeve (son of Stephen of Middleton [V catalogue C 11/2083/19]) m. Elizabeth Castell "of St Augustine",
+  Norwich Cathedral, 29 Sep 1736 [V FreeREG]; son Edmund (the Sheriff) bapt. St Augustine's 8 Jan 1758 [V]. Inference: their sons were Edmund the Sheriff and Stephen [U].
 - **1783–86** NW Norfolk smuggling at its height; dragoons billeted at Burnham inns; 1784 Old Hunstanton killings of a
   revenue man and a dragoon by Thornham smugglers, no conviction [V secondary].
 - **15 Nov 1782** Law Simms m. Ann Raven at Burnham Westgate, by banns [V register].
@@ -85,8 +85,8 @@ Christopher (living).
   "Shilling's Piece". Motive never established. Dr Poyntz, who led the hue and cry, paid for the defence. The column asks
   whether son-in-law Law Simms was involved and does not answer [V `raven-annals`].
 - **c.1783** Law Simms arrives at Burnham Market as the Excise officer for this stretch of coast [R Phillips]. The 1912
-  letter says he *built* Brancaster Hall, undated. Lord of the manor by 1833 [V Joseph's evidence]. Variant: Jennifer
-  recalls a purchase of the Hall and manor in 1793 [R]; a 1981 country-house guide says 1792 [R]. Daughter Mary
+  letter says he *built* Brancaster Hall, undated. Lord of the manor by 1833 [V Joseph's evidence]. Variant: the family
+  date a purchase of the Hall and manor to 1793 [R]; a 1981 country-house guide says 1792 [R `burkes-savills-1981`]. Daughter Mary
   born at Brancaster 7 Oct 1792 [V].
 - **1783** Joseph Newman Reeve baptised Halesworth, 2 Jun, son of Stephen and Mary [V]. (The older "born 1798" was wrong.)
 - **1785** Martin Dodman baptised Grimston, 2 Oct, son of Martin and Elizabeth [V `dodman-records`].
@@ -149,7 +149,8 @@ Christopher (living).
 - **3 Jul 1890** Adolphus Edmund born, 25 Surrey Street, Norwich; bapt. St Stephen 26 Aug [V]. 1891: Josephine b. St
   Helier, Jersey, aged 26 (so b. 1864–65); Edmund b. Swaffham [V census]. Peter's 2017 email said she was born at
   Titchwell [R, contradicted].
-- **1903** Sarah (Dodman) McEneny dies at Ilfracombe [R Jennifer]; indexed as Sarah Mary McEnany, 79, Barnstaple [V]. **1905** Simms and Anne Reeve build the
+- **1903** Sarah (Dodman) McEneny dies 4 Jul 1903 at 3 Coronation Terrace, Ilfracombe; admon to Josephine, £966 10s [V probate
+  calendar]; indexed as Sarah Mary McEnany, 79, Barnstaple [V]. **1905** Simms and Anne Reeve build the
   Reading Room and Institute (Simms Reeve Institute), Brancaster [V Kelly's].
 - **1904–09** Adolphus at Haileybury ("Adolf Edmund"), then Clare College, Cambridge, BA LLB [V]. **3 May 1913**
   commissioned 2nd Lt, 3rd (Special Reserve) Bn Norfolk Regt [V Gazette]. Articled to F. A. Bainbridge, Norwich [V]. 1911:
@@ -233,16 +234,15 @@ Reeve, Henry Adolphus Focking, Louis Henri Goris and Mary Simms Reeve.
   Eugene (New York clerk, killed by a tram). A possible Nelson connection via Elizabeth Nelson Emerson is unconfirmed
   [U]. The family think smuggling money the likeliest origin of the fortune [R]. Transcripts:
   `reference/correspondence/dodman-records-2026-12.md`.
-- **Ann Focking** née Dodman: m. at about 40 Henry Adolphus Focking, German banker (Mennonite from NE Prussia, per
-  Jennifer); 15 Bayswater Terrace; childless; raised Josephine; left ~£11M (today) to Edmund and two Dodman uncles [R].
+- **Ann Focking** née Dodman: m. at about 40 Henry Adolphus Focking, German banker (Mennonite from NE Prussia, family account, no record [R]); m. Richmond, Surrey, Sep qtr 1861 [V index]; 15 Bayswater Terrace; childless; raised Josephine; left ~£11M (today) to Edmund and two Dodman uncles [R].
   The source of Adolphus's name.
 - **Sarah Dodman**: m. (1) Thomas Lipson De Pomeroy [R], an older Jersey widower with children, who died; (2) Patrick McEneny, Dublin military clerk,
   younger. Left Josephine with Ann; lived at Ilfracombe; left Josephine a small sum [R].
 - **Patrick McEneny**: Josephine's father, dead by 1889 [V]; death record not found.
-- **Mary Davie**, m. Stephen at Debenham 1765 [V], dead by 1771; Jennifer and earlier research say of Southwold [R]: "a relative and cousin of Captain Marryat R.N. the novelist" [R letter]. Most likely a
+- **Mary Davie**, m. Stephen at Debenham 1765 [V], dead by 1771; family say of Southwold [R], but the marriage register says Debenham, witness Danl Davie [V, contradicts]: "a relative and cousin of Captain Marryat R.N. the novelist" [R letter]. Most likely a
   Davy kinship (Thomas Marryat MD m. Sarah Davy of Southwold, 1754) [U]. So the Marryat link is not a blood link to the
   spine, which descends from Mary Newman.
-- **Mary Newman**: daughter of "an apothecary or surgeon of Norwich" [R letter]; Halesworth family [R Jennifer].
+- **Mary Newman**: daughter of "an apothecary or surgeon of Norwich" [R letter]; of Halesworth at her marriage there, 2 Dec 1771 [V FreeREG]; died there 1824 [V Gent. Mag.].
 - **John Reeve, surgeon**: Stephen's son by Mary Davie; inherited and sold Middleton 1834; grandfather of D'Arcy and
   Wentworth Reeve [R].
 - **Frederick Marryat** RN (1792–1848), novelist; *Code of Signals* 1817; HMS *Rosario* on revenue duty 1821–22; Huguenot
@@ -269,12 +269,12 @@ Reeve, Henry Adolphus Focking, Louis Henri Goris and Mary Simms Reeve.
 
 - **Excise vs Customs**: Excise (inland duties) organised as collection → district (supervisor) → rides; "head of the
   Excise in this district" most likely a supervisor [U]. Officer pay about £50 a year plus seizure shares; Excise men
-  could search houses, so they were hated. Corruption was common; Jennifer notes an honest officer would have been
-  hated and possibly framed [R].
+  could search houses, so they were hated. Corruption was common; the family suggest an honest officer would have been
+  hated and possibly framed [U].
 - **Rights of wreck**: Statute of Westminster 1275, not wreck if man, dog or cat survived; Wreck Act 1753 made plunder
   capital; no Receiver of Wreck until the 1840s/50s, so lords of the manor or their men acted.
 - **Norwich**: St Augustine's, Norwich-over-the-Water, the Strangers' side of the river. Hosiery and worsted trades
-  linked to the Strangers. Jennifer's open question: were Suffolk and Norwich nonconformist and immigrant merchant families
+  linked to the Strangers. Open question: were Suffolk and Norwich nonconformist and immigrant merchant families
   (Castell, Marryat, Davie, Newman, Focking) a network? [U]. Reading: Frank Meeres, *The Welcome Stranger*.
 - **WWI officer POWs**: Torgau, Burg, Halle, Crefeld etc.; escaping seen as a duty, few succeeded; Swiss internment from
   May 1916 (Château-d'Oex, Mürren; Leysin for TB), Dutch internment for long-held officers from 1918; every repatriated
