@@ -49,9 +49,20 @@ Index [V]: Audrey Goris d. 1929 aged 9 (Sevenoaks). Louis Henri Goris b. 25 Sep 
 24 Feb 1929; maiden name Reid confirmed by a son's birth entry; marriage not in E&W index. Alfred Dodman (1832–1908 per the article; baptism gives b. Thornham 14 Sep 1833 [V `dodman-records`]),
 King's Lynn engineer, buried Titchwell [R Norfolk Archaeology 36]. Brancaster Hall Estate (c.4,400 acres) auctioned "by
 order of the Life Tenant", Oct 1922, particulars from Mills & Reeve [V Country Life]. Simms's second daughter Annie Louise
-m. 1885 J. H. Corner of Esk Hall, Whitby; d. 1897 [R Kelly's Handbook]. Simms b. 24 Feb 1826; Christ's Hospital; Corpus,
+m. 1885 J. H. Corner of Esk Hall, Whitby; d. 1897 [R Kelly's Handbook; V index]. Simms b. 24 Feb 1826; Christ's Hospital; Corpus,
 Cambridge; Middle Temple 1847, called 1850; m. 31 Oct 1854 [R ACAD]. Working notes and URLs:
 `reference/transcripts/research-open-questions-pre1900.md` and `-post1850.md`.
+
+**Brancaster Hall after Simms** (22 Dec 2026). Simms's widow Anne, of Brancaster Hall, d. 19 Feb 1922, aged 91, £74,651,
+exors dau. Mary Simms Reeve and Norman James Adams [V probate]. So she was not the life tenant of the Oct 1922 sale.
+Simms → Annie Louise (1860–97) m. John Henry Corner (d. 17 Mar 1905, £39,202) → Estelle Simms Corner (1887–1927) m. 1910
+Norman James Adams → Henry Simms Norman Adams (b. 1911; Simms-Adams from 1953 [R thepeerage]), owner of the Hall by the
+1930s [V Kelly's]. Marriages, births and deaths [V index]; Estelle's parents and Henry's father are inferred from names,
+dates and places, no certificate seen [R]. Estelle's sister Hilda Louise (1892–1958) m. 1915 J. H. T. Priestman, later
+major-general [R Wikipedia, citing Who Was Who]. So both non-Reeve executors of Simms were husbands of granddaughters.
+Estelle d. 25 Jan 1927, probate "save and except settled land", exors incl. Edmund Reeve and Adolphus [V probate]: she is
+the likeliest life tenant [U]. The Hall and 400 acres were still advertised Sept 1923 [V Country Life]; how they came to
+Henry is not documented. Mary Simms Reeve d. unmarried 17 Dec 1927, £31,318 [V probate]. To settle: Simms's will.
 
 ## Line of descent (spine), oldest first
 
@@ -183,7 +194,7 @@ Christopher (living).
 - **16 Aug 1928** John Edmund born, Hampstead district [V]. **1 Sep 1931** Peter Henry born, Greenwich [V].
 - **1930s** 95 Westcombe Park Road, then 17 Kidbrooke Grove 1935–39 (registers; family say Kidbrooke Gardens; a Barnes uncle's) [V/R]. Adolphus can't get briefs, runs
   a motor garage in Blackheath; extravagance, Swiss trips, gambling, a German nanny [R]. Kelly's lists "Reeve Adolphus
-  Edmund, Maremma", Brancaster; Brancaster Hall now H. Simms Norman Adams's [V].
+  Edmund, Maremma", Brancaster; Brancaster Hall now H. Simms Norman Adams's, Simms Reeve's great-grandson [V/R].
 - **1939** Family moves to Maremma, Brancaster: no electricity or running water; savings gone [R].
 - **28 Oct 1941** Adolphus dies of TB, The Pebbles Nursing Home, Hunstanton, aged 51; buried Titchwell. **Probate 1942:
   £21,248 3s 2d** to Mary and Peter Anthony Bainbridge [V], about £1.1–1.4M today. Peter: father scarred by the war,
@@ -247,7 +258,8 @@ Reeve, Henry Adolphus Focking, Louis Henri Goris and Mary Simms Reeve.
   Wentworth Reeve [R].
 - **Frederick Marryat** RN (1792–1848), novelist; *Code of Signals* 1817; HMS *Rosario* on revenue duty 1821–22; Huguenot
   origin doubtful.
-- **William Hawkins Simms Reeve**: Simms's son; details not yet found. Mary Simms Reeve, daughter, b. c.1856 [V index].
+- **William Hawkins Simms Reeve**: Simms's son; details not yet found. A William H. S. Reeve d. early 1942, aged 83, North
+  Walsham district [V index], may be him [U]. Mary Simms Reeve, daughter, c.1856–1927 [V index, probate].
 
 ## Family stories and the record
 
