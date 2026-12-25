@@ -242,11 +242,20 @@ export function layoutPedigree(people: PedigreePerson[], opts: Options): Pedigre
       const k = near(s);
       if (k !== undefined) key.set(s, k + byId.get(s)!.birthOrder * 0.02);
     }
-    // Nobody to pull towards: sit just beside a partner who has, else stay put.
+    // Nobody to pull towards: sit just beside a partner who has, else stay put. One such
+    // partner sits to the right; several are shared out, earliest first, on both sides, so
+    // that the person they all married stays in the middle, under their own parents.
+    const beside = new Map<string, string[]>();
     for (const s of row.slugs) {
       if (key.has(s)) continue;
       const mate = [...(partners.get(s) ?? [])].find((q) => key.has(q));
-      key.set(s, mate ? key.get(mate)! + 0.005 : x.get(s)!);
+      if (!mate) key.set(s, x.get(s)!);
+      else beside.set(mate, [...(beside.get(mate) ?? []), s]);
+    }
+    for (const [mate, others] of beside) {
+      others.sort((a, b) => byId.get(a)!.birthOrder - byId.get(b)!.birthOrder);
+      const before = Math.floor(others.length / 2);
+      others.forEach((s, i) => key.set(s, key.get(mate)! + (i < before ? i - before : i - before + 1) * 0.005));
     }
     const prev = new Map(row.slugs.map((s, i) => [s, i]));
     if (reorder) row.slugs.sort(
