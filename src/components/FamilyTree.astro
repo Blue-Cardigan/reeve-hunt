@@ -55,6 +55,13 @@ for (const start of ['john-reeve', 'peter-reeve']) {
  * the reasoning; in short, each family that married in gets its own shaded lane beside the
  * Reeve spine, and the lanes are arranged so that their joins don't cross each other.
  */
+/**
+ * The widest the tree may be, in node widths. Nine at the smallest readable --unit (6.35rem, in
+ * the styles below) is 60rem of window with the margins, so from 60rem up the tree always fits
+ * and the page never scrolls sideways, however many people are added. A generation that needs
+ * more room wraps onto a second line. Change this and the 6.35rem together.
+ */
+const MAX_COLS = 9;
 const layout = layoutPedigree(
   people.map((p) => ({
     slug: p.slug,
@@ -70,6 +77,7 @@ const layout = layoutPedigree(
     heavy: descent,
     // Marryat's only tie to the record is as kin of Mary Davie; no parent link to draw.
     anchors: { 'frederick-marryat': 'mary-davie' },
+    maxWidth: MAX_COLS,
   }
 );
 const rows = layout.rows.map((r) => ({
@@ -115,8 +123,8 @@ const tips = Object.fromEntries(
 
   <ol class="tree-rows">
     {
-      rows.map((row, ri) => (
-        <li class="tree-row" data-row={ri}>
+      rows.map((row) => (
+        <li class="tree-row" data-row={gens.indexOf(row.generation)}>
           {row.people.map((p) => (
             <a
               style={`--x:${layout.x.get(p.slug)}`}
@@ -161,11 +169,12 @@ const tips = Object.fromEntries(
 <style>
   /*
    * Horizontal scale. One --unit is one node plus its gutter; the tree is --cols units wide.
-   * The unit shrinks with the window down to a floor where names still fit, and below that
-   * the tree scrolls sideways rather than squashing into illegibility.
+   * The unit shrinks with the window down to a floor where names still fit. MAX_COLS keeps
+   * --cols low enough that the floor is not reached until the window is under 60rem; only
+   * below that does the tree scroll sideways, rather than squash into illegibility.
    */
   .tree-scroll {
-    --unit: clamp(6.9rem, calc((100vw - 2.4rem) / var(--cols-outer, 11.6)), 9.6rem);
+    --unit: clamp(6.35rem, calc((100vw - 2.4rem) / var(--cols-outer, 11.6)), 9.6rem);
     width: min(calc(var(--cols-outer, 11.6) * 9.6rem + 1.2rem), calc(100vw - 1rem));
     position: relative;
     left: 50%;
@@ -218,7 +227,7 @@ const tips = Object.fromEntries(
     background: var(--paper-raised);
     border: 1px solid var(--rule);
     border-radius: 4px;
-    padding: 0.4rem 0.5rem;
+    padding: 0.4rem min(0.5rem, calc(var(--unit) * 0.055));
     font-family: var(--font-ui);
     line-height: 1.25;
     transition: border-color 0.12s ease, transform 0.12s ease;
@@ -229,7 +238,9 @@ const tips = Object.fromEntries(
   }
   .tn-name {
     display: block;
-    font-size: var(--step--1);
+    /* Eases down with the node, so the longest surnames stay inside it. */
+    font-size: min(var(--step--1), calc(var(--unit) * 0.12));
+    overflow-wrap: break-word;
     font-weight: 600;
   }
   .tn-dates,
@@ -404,8 +415,24 @@ const tips = Object.fromEntries(
         };
       };
 
+      /** The x nearest to `want` where a vertical line passes between the nodes of a row. */
+      const gapIn = (rowEl: HTMLElement, want: number) => {
+        const nodes = [...rowEl.querySelectorAll('.tree-node')].map((n) => n.getBoundingClientRect());
+        const edges = [0, ...nodes.flatMap((n) => [n.left - box.left, n.right - box.left]), box.width];
+        let best = want;
+        let off = Infinity;
+        for (let i = 0; i < edges.length; i += 2) {
+          const [l, r] = [edges[i], edges[i + 1]];
+          if (r - l < 4) continue;
+          const inset = Math.min(14, (r - l) / 2); // clear of a lane band where there is room
+          const x = Math.max(l + inset, Math.min(want, r - inset));
+          if (Math.abs(x - want) < off) [best, off] = [x, Math.abs(x - want)];
+        }
+        return best;
+      };
+
       // ---- Lane bands, behind everything. One path per lane, made of a rounded box per
-      // row that the lane occupies; boxes in consecutive rows are stretched to meet, so a
+      // row that the lane occupies; boxes in consecutive generations are stretched to meet, so a
       // line reads as one shaded column, stepping where it narrows or widens.
       const NS = 'http://www.w3.org/2000/svg';
       const lanes: { id: string; label: string }[] = JSON.parse(tree.dataset.lanes || '[]');
@@ -414,7 +441,7 @@ const tips = Object.fromEntries(
       const rowsEl = [...tree.querySelectorAll<HTMLElement>('.tree-row')];
       lanes.forEach((lane, li) => {
         const boxes: { row: number; l: number; r: number; t: number; b: number }[] = [];
-        rowsEl.forEach((rowEl, ri) => {
+        rowsEl.forEach((rowEl) => {
           const nodes = rowEl.querySelectorAll<HTMLElement>(`[data-lane="${lane.id}"]`);
           if (!nodes.length) return;
           let l = Infinity, r = -Infinity, t = Infinity, b = -Infinity;
@@ -426,12 +453,12 @@ const tips = Object.fromEntries(
             b = Math.max(b, q.bottom - box.top);
           }
           const rowBox = rowEl.getBoundingClientRect();
-          boxes.push({ row: ri, l: l - PAD, r: r + PAD, t: t - PAD, b: rowBox.bottom - box.top + PAD });
+          boxes.push({ row: Number(rowEl.dataset.row), l: l - PAD, r: r + PAD, t: t - PAD, b: rowBox.bottom - box.top + PAD });
         });
         if (!boxes.length) return;
         boxes[0].t -= PAD_TOP - PAD;
         for (let i = 0; i + 1 < boxes.length; i++) {
-          if (boxes[i + 1].row === boxes[i].row + 1) {
+          if (boxes[i + 1].row <= boxes[i].row + 1) {
             const meet = (boxes[i].b + boxes[i + 1].t) / 2;
             boxes[i].b = meet + 6;
             boxes[i + 1].t = Math.min(boxes[i + 1].t, meet - 6);
@@ -466,10 +493,25 @@ const tips = Object.fromEntries(
 
           const a = centreOf(parent, 'bottom');
           const b = centreOf(node, 'top');
-          const mid = a.y + (b.y - a.y) / 2;
+          // Where a generation has wrapped, the line has to get past the rows in between. It
+          // goes through the nearest gap in each, never behind somebody who isn't its child.
+          const stops = [a];
+          const from = rowsEl.indexOf(parent.parentElement as HTMLElement);
+          const to = rowsEl.indexOf(node.parentElement as HTMLElement);
+          for (let i = from + 1; i < to; i++) {
+            const r = rowsEl[i].getBoundingClientRect();
+            const x = gapIn(rowsEl[i], (stops[stops.length - 1].x + b.x) / 2);
+            stops.push({ x, y: r.top - box.top }, { x, y: r.bottom - box.top });
+          }
+          stops.push(b);
+          const d = stops.slice(1).map((q, i) => {
+            const p = stops[i];
+            const mid = (p.y + q.y) / 2;
+            return `C ${p.x} ${mid}, ${q.x} ${mid}, ${q.x} ${q.y}`;
+          });
 
           const path = document.createElementNS(NS, 'path');
-          path.setAttribute('d', `M${a.x} ${a.y} C ${a.x} ${mid}, ${b.x} ${mid}, ${b.x} ${b.y}`);
+          path.setAttribute('d', `M${a.x} ${a.y} ${d.join(' ')}`);
           path.setAttribute('fill', 'none');
           path.setAttribute('stroke', 'currentColor');
           path.setAttribute('stroke-width', rel === 'father' ? '1.4' : '1');

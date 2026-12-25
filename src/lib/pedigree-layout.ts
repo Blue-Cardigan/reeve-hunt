@@ -17,6 +17,11 @@
  * layered-graph approach, cut down to what a forty-person pedigree needs. It is computed
  * from the data, not hard-coded, so adding a person moves the tree rather than breaking it.
  *
+ * The tree is never wider than `maxWidth`. Everyone is kept inside that width, and a generation
+ * with too many people for it wraps onto a second line. Families move whole: partners and
+ * siblings stay together, and families off the Reeve patriline move first. So adding people
+ * makes the tree taller, not wider, and the page doesn't have to scroll sideways.
+ *
  * Positions are in node widths: x = 0 is the left edge of the leftmost node.
  */
 
@@ -44,6 +49,7 @@ export interface PedigreeLayout {
   x: Map<string, number>;
   laneOf: Map<string, string>;
   lanes: Lane[];
+  /** Top to bottom. A generation that had to wrap has several rows, one after another. */
   rows: { generation: number; slugs: string[] }[];
   /** Total width in node widths. */
   width: number;
@@ -60,6 +66,11 @@ interface Options {
    * NOT drawn as a line, because the tree's lines mean parentage and nothing else.
    */
   anchors?: Record<string, string>;
+  /**
+   * The widest the tree may be, in node widths. Only a single family (partners and siblings)
+   * too wide to fit on a line of its own can exceed it.
+   */
+  maxWidth?: number;
 }
 
 /** Gap between neighbours in the same lane, and between lanes (room for the lane band). */
@@ -173,7 +184,7 @@ export function layoutPedigree(people: PedigreePerson[], opts: Options): Pedigre
 
   // ---- Rows and positions ------------------------------------------------------------
   const gens = [...new Set(people.map((p) => p.generation))].sort((a, b) => b - a);
-  const rows = gens.map((g) => ({
+  const inRowOrder = gens.map((g) => ({
     generation: g,
     slugs: people
       .filter((p) => p.generation === g)
@@ -186,17 +197,75 @@ export function layoutPedigree(people: PedigreePerson[], opts: Options): Pedigre
       .map((p) => p.slug),
   }));
 
+  const gapBetween = (a: string, b: string) => (laneOf.get(a) === laneOf.get(b) ? GAP_IN : GAP_LANE);
+  /** Width of a row with everyone as close together as they may go. */
+  const packed = (slugs: string[]) =>
+    slugs.reduce((w, s, i) => w + (i === 0 ? 1 : gapBetween(slugs[i - 1], s)), 0);
+
+  const maxWidth = opts.maxWidth ?? Infinity;
+  /** People on the second or later line of a generation that wrapped. */
+  const wrapped = new Set<string>();
+  const rows = inRowOrder.flatMap(({ generation, slugs }) =>
+    wrap(slugs).map((line, i) => {
+      if (i > 0) line.forEach((s) => wrapped.add(s));
+      return { generation, slugs: line };
+    })
+  );
+  /** Everyone is placed between 0 and this. */
+  const limit = Math.max(maxWidth, ...rows.map((r) => packed(r.slugs))) - 1;
+
+  /** Partners and siblings within one generation, as groups that must stay on one line. */
+  function families(slugs: string[]) {
+    const left = new Set(slugs);
+    const out: string[][] = [];
+    for (const start of slugs) {
+      if (!left.delete(start)) continue;
+      const group = [start];
+      for (const s of group) {
+        const kin = [...(partners.get(s) ?? []), ...parentsOf(s).flatMap((p) => children.get(p) ?? [])];
+        for (const k of kin) if (left.delete(k)) group.push(k);
+      }
+      out.push(slugs.filter((s) => group.includes(s)));
+    }
+    return out;
+  }
+
+  /** Split a generation into as many lines as it needs to fit maxWidth. */
+  function wrap(slugs: string[]): string[][] {
+    let stay = slugs;
+    const moved: string[] = [];
+    while (packed(stay) > maxWidth) {
+      const groups = families(stay);
+      if (groups.length < 2) break;
+      const without = (g: string[]) => stay.filter((s) => !g.includes(s));
+      const cost = (g: string[]) => [
+        g.some((s) => patriline.has(s)) ? 1 : 0, // keep the Reeves on the first line
+        packed(without(g)) > maxWidth ? 1 : 0, // then prefer a single move that is enough
+        g.some((s) => laneOf.get(s) !== REEVE) ? 1 : 0, // then keep lanes unbroken
+        g.length,
+      ];
+      const [next] = groups.sort((a, b) => {
+        const [ca, cb] = [cost(a), cost(b)];
+        const i = ca.findIndex((c, k) => c !== cb[k]);
+        return i < 0 ? 0 : ca[i] - cb[i];
+      });
+      stay = without(next);
+      moved.push(...next);
+    }
+    return moved.length ? [stay, ...wrap(slugs.filter((s) => moved.includes(s)))] : [stay];
+  }
+
+  const sideOf = new Map(lanes.map((l) => [l.id, l.side]));
   const x = new Map<string, number>();
   for (const row of rows) place(row.slugs, row.slugs.map((_, i) => i * GAP_LANE));
 
   function place(order: string[], targets: number[]) {
     // Isotonic regression with minimum spacing (pool-adjacent-violators): the closest
-    // positions to the targets, in order, never nearer than the gap.
+    // positions to the targets, in order, never nearer than the gap. Clamping the result to
+    // the width the tree may have keeps both the order and the gaps.
     const offs: number[] = [];
     order.forEach((s, i) => {
-      const gap =
-        i === 0 ? 0 : laneOf.get(order[i - 1]) === laneOf.get(s) ? GAP_IN : GAP_LANE;
-      offs.push(i === 0 ? 0 : offs[i - 1] + gap);
+      offs.push(i === 0 ? 0 : offs[i - 1] + gapBetween(order[i - 1], s));
     });
     const blocks: { sum: number; w: number; n: number }[] = [];
     order.forEach((s, i) => {
@@ -212,9 +281,11 @@ export function layoutPedigree(people: PedigreePerson[], opts: Options): Pedigre
         a.n += b.n;
       }
     });
+    const last = limit - offs[offs.length - 1];
     let i = 0;
     for (const b of blocks) {
-      for (let k = 0; k < b.n; k++, i++) x.set(order[i], b.sum / b.w + offs[i]);
+      const start = Math.max(0, Math.min(b.sum / b.w, last));
+      for (let k = 0; k < b.n; k++, i++) x.set(order[i], start + offs[i]);
     }
   }
 
@@ -239,7 +310,10 @@ export function layoutPedigree(people: PedigreePerson[], opts: Options): Pedigre
     };
     // Siblings who would land on the same spot keep birth order.
     for (const s of row.slugs) {
-      const k = near(s);
+      // A lane on a wrapped line goes to its own edge of the tree. Pulled towards its children
+      // it would sit across the Reeve line on its way down from the line above.
+      const side = wrapped.has(s) ? sideOf.get(laneOf.get(s)!) : 0;
+      const k = side ? (side < 0 ? 0 : limit) : near(s);
       if (k !== undefined) key.set(s, k + byId.get(s)!.birthOrder * 0.02);
     }
     // Nobody to pull towards: sit just beside a partner who has, else stay put. One such
@@ -255,7 +329,16 @@ export function layoutPedigree(people: PedigreePerson[], opts: Options): Pedigre
     for (const [mate, others] of beside) {
       others.sort((a, b) => byId.get(a)!.birthOrder - byId.get(b)!.birthOrder);
       const before = Math.floor(others.length / 2);
-      others.forEach((s, i) => key.set(s, key.get(mate)! + (i < before ? i - before : i - before + 1) * 0.005));
+      // Outside any partner already placed by their children, so that a couple with children
+      // stay next to each other.
+      const couple = [mate, ...(partners.get(mate) ?? [])].filter(
+        (s) => key.has(s) && laneOf.get(s) === laneOf.get(mate)
+      );
+      const from = Math.min(...couple.map((s) => key.get(s)!));
+      const to = Math.max(...couple.map((s) => key.get(s)!));
+      others.forEach((s, i) =>
+        key.set(s, i < before ? from + (i - before) * 0.005 : to + (i - before + 1) * 0.005)
+      );
     }
     const prev = new Map(row.slugs.map((s, i) => [s, i]));
     if (reorder) row.slugs.sort(
@@ -291,9 +374,16 @@ export function layoutPedigree(people: PedigreePerson[], opts: Options): Pedigre
         if ((e[i][0] - e[j][0]) * (e[i][1] - e[j][1]) < 0) n++;
     return n;
   };
-  const around = (r: number) =>
-    (r > 0 ? crossings(rows[r - 1].slugs, rows[r].slugs) : 0) +
-    (r < rows.length - 1 ? crossings(rows[r].slugs, rows[r + 1].slugs) : 0);
+  // Against every line of the generations either side, since either may have wrapped.
+  const around = (r: number) => {
+    const g = gens.indexOf(rows[r].generation);
+    return rows.reduce((n, other) => {
+      const og = gens.indexOf(other.generation);
+      if (og === g - 1) return n + crossings(other.slugs, rows[r].slugs);
+      if (og === g + 1) return n + crossings(rows[r].slugs, other.slugs);
+      return n;
+    }, 0);
+  };
   for (let pass = 0; pass < 4; pass++) {
     let improved = false;
     rows.forEach((row, r) => {

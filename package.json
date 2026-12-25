@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "test": "node --experimental-strip-types --test src/lib/*.test.ts",
     "deploy": "astro build && wrangler deploy",
     "cf:login": "wrangler login",
     "cf:whoami": "wrangler whoami",
