@@ -143,7 +143,7 @@ Christopher (living).
   the surrounding villages" 9 May 1833 and severe at Cley by 22 May [V-OCR `norfolk-newspapers-influenza-1833`], but
   it killed mainly adults; burial pattern (ages, serial deaths, Brancaster from mid-March) points to measles or
   whooping cough [U inference, `creighton-epidemics`]; cholera and smallpox unlikely [`norfolk-annals`]. Second Alfred b. 14 Sep; Sarah (Wilson) bur.
-  Thornham 26 Oct 1833 aged 42, the day of his baptism [V FreeREG transcript]. **1834** Martin m. Eliza Hull at Thornham, 13 Nov [V]; at Titchwell by 1841 [V census].
+  Thornham 26 Oct 1833 aged 42, no. 269, the day of his baptism [V register image]. **1834** Martin m. Eliza Hull at Thornham, 13 Nov [V]; at Titchwell by 1841 [V census].
 - **1835** Law Simms dies [R letter].
 - **1851** Martin Dodman farming 300 acres at Titchwell, 35 labourers [V census]. **1854** Martin buried at Titchwell,
   7 Apr, aged 70; will PROB 11/2192 [V].
@@ -161,11 +161,14 @@ Christopher (living).
   [R; no inquest report found]. Kate's father John Sewell, Swaffham farmer, often in court; her brother John (m. Celia
   Groom, Little Walsingham) shot himself after a riding fall; her cousin Caroline m. Edmund Plane Middleton of Hindringham
   Hall [R].
-- **9 Oct 1889** Edmund (solicitor) m. Josephine Maria McEneny at Christ Church, Lancaster Gate. She is "only surviving
+- **1871** Josephine McEnany, 6, niece, with Adolphus (b. Prussia, naturalised, retired) and Ann Focking at Putney; **1881** at 15
+  Bayswater Terrace, 16, with the Fockings (he 66, retired merchant) and aunt Jane Dodman, 61 [V census].
+- **Sep–Oct 1889** banns at St George Tombland, Norwich, 22 Sep, 29 Sep, 6 Oct [V]. **9 Oct 1889** Edmund (solicitor) m. Josephine Maria McEneny at Christ Church, Lancaster Gate (Paddington no. 185: Edmund 28, Prince of Wales Rd; Josephine 25, 15 Bayswater Terrace, father Patrick McEnany, gentleman; witnesses Alfred Dodman, Anne Focking, Arthur Reeve, Edmund Reeve senior) [V register]. She is "only surviving
   child of the late Patrick McEneny Esq., of Dublin, and niece of Mrs Focking", given away by uncle Alfred Dodman of
   King's Lynn; mother Sarah absent and unmentioned. Gifts include "Servants at Brancaster Hall, flower vase" [V Norfolk News].
 - **3 Jul 1890** Adolphus Edmund born, 25 Surrey Street, Norwich; bapt. St Stephen 26 Aug [V]. 1891: Josephine b. St
-  Helier, Jersey, aged 26 (so b. 1864–65); Edmund b. Swaffham [V census]. Peter's 2017 email said she was born at
+  Helier, Jersey, aged 26; every age 1871–1923 fits b. 1864 [V]; Edmund b. Swaffham [V census]. Birth cert (copy 1913): mother
+  "Josephine Maria Reeve formerly McEnany" [V]. Peter's 2017 email said she was born at
   Titchwell [R, contradicted].
 - **1903** Sarah (Dodman) McEneny dies at Ilfracombe [R Jennifer]; indexed as Sarah Mary McEnany, 79, Barnstaple [V]. **1905** Simms and Anne Reeve build the
   Reading Room and Institute (Simms Reeve Institute), Brancaster [V Kelly's].
@@ -189,8 +192,10 @@ Christopher (living).
   a Belgian, at Faversham; daughter Audrey b. 1920 [V index]. Family say she nursed in Belgium [R].
 - **1920–21** Adolphus admitted Inner Temple 5 May 1920; Bar exams Michaelmas 1920; **called 8 Jun 1921**; 1921 census:
   barrister, 112 Ebury St, chambers 4 Brick Court [V].
-- **1923, 25 Nov** Josephine dies at Old Catton; buried Titchwell among the Dodmans [R]. She commissioned the Titchwell
-  window to her mother and aunts [R].
+- **1907** Josephine erects the Titchwell window (Annunciation, Nativity) to her mother "Sarah McEnany" and aunts Jane
+  Dodman, Anne Focking, Maria Davenport, Caroline Beauvaise, Emily Dodman [V photo; sill inscription R as transcribed].
+- **1921** census, The Grange: Edmund 59, solicitor, 74 The Close; Josephine 56, b. St Helier; companion + 5 servants, 25 rooms [V].
+- **1923, 25 Nov** Josephine dies at The Grange, Old Catton, aged 59; bur. Titchwell 26 Nov, no. 276 [V register, headstone].
 - **1926** Goris divorces Mary, naming Adolphus co-respondent [V TNA J 77/2322/2689]. Family story: Adolphus and Mary met
   as TB patients in a Swiss sanatorium [R]; on the dates, early 1920s [U]. No Reeve–Goris marriage in the England and Wales
   index [V negative].
@@ -206,7 +211,7 @@ Christopher (living).
 - **28 Oct 1941** Adolphus dies of TB, The Pebbles Nursing Home, Hunstanton, aged 51; buried Titchwell. **Probate 1942:
   £21,248 3s 2d** to Mary and Peter Anthony Bainbridge [V], about £1.1–1.4M today. Peter: father scarred by the war,
   guilty to have survived [R].
-- **1944, 16 Mar** Edmund (solicitor) dies; buried Titchwell by Josephine [R].
+- **1944, 16 Mar** Edmund (solicitor) dies; buried Titchwell by Josephine [V headstone, year's last figure weathered].
 - **1952** John elected to the LMS [V `lms-obituary-2017`]. **1954, 19 Mar** gown-and-hood portrait; Peter said it marked a doctorate at King's [R], but he held only an MSc (1953 thesis under Bernard Scott): KCL calendars list "John Edmund Reeve, M.Sc." to 1968 and call him "Mr Reeve" [V `kcl-calendars-reeve`, `lms-obituary-2017`]. Senior Lecturer at King's by 1963. **1957** "On the volume of
   lattice polyhedra", the Reeve tetrahedra: no Pick's theorem in 3D [V]. Supervised Peter Giblin (1968) and Roger Fenn
   (1969). Reading lecturer 1955, King's 1961 (founded topology group), Reader at UEA 1967–88; LMS Council 1966–73, founding
@@ -244,17 +249,19 @@ Reeve, Henry Adolphus Focking, Louis Henri Goris and Mary Simms Reeve.
   dentist), Henry (ale, corn and coal merchant, Hunstanton) [R]. Fates of the first family [R]: John d. in the Bethel
   Hospital, Norwich (suicide; liver disease), m. Elizabeth Nelson Emerson, 5 children; Jane unm.; Ann m. Focking;
   Martin inherited Titchwell, unm.; Maria m. Edward Davenport; Sarah m. (1) Thomas Lipson De Pomeroy (2) Patrick
-  McEneny; Caroline "Caroline Beauvaise" on the Titchwell inscription, d. unm. in the Tyrol; Emily d. London; Frederic
+  McEneny; Caroline "Beaufor [?]" in the 1854 codicil, "Caroline Beauvaise" in the 1907 window, but "spinster" at her death at Schönna near Meran, 27 Apr 1885 [V probate]; Emily d. London; Frederic
   untraced; Alfred engineer, m. Mary Elizabeth Slator, lost money in a copyright suit, business to apprentice Alfred
   Crisp. John's children [R]: John (Cambridge gent., heir of uncle Martin, d. 1930, widow Helen Sheridan), Martin
   Emerson (army, Scotland; two daughters m. in India), Elizabeth (m. George Smith of Hingham), Helen (unm.), Frederick
   Eugene (New York clerk, killed by a tram). A possible Nelson connection via Elizabeth Nelson Emerson is unconfirmed
   [U]. The family think smuggling money the likeliest origin of the fortune [R]. Transcripts:
   `reference/correspondence/dodman-records-2026-12.md`.
-- **Ann Focking** née Dodman: m. at about 40 Henry Adolphus Focking, German banker (Mennonite from NE Prussia, per
-  Jennifer); 15 Bayswater Terrace; childless; raised Josephine; left ~£11M (today) to Edmund and two Dodman uncles [R].
+- **Ann Focking** née Dodman: m. at about 40 Henry Adolphus Focking, b. Prussia, naturalised, retired merchant [V census]
+  (Mennonite, per the family [R]); Putney 1871; 15 Bayswater Terrace; childless; raised Josephine; left ~£11M (today) to Edmund and two Dodman uncles [R].
   The source of Adolphus's name.
-- **Sarah Dodman**: m. (1) Thomas Lipson De Pomeroy [R], an older Jersey widower with children, who died; (2) Patrick McEneny, Dublin military clerk,
+- **Sarah Dodman**: m. (1) Thomas Lipson De Pomeroy, St Helier 1856, "bachelor" [V]; the family say he m. Mary Ann Carpenter,
+  Plymouth 1839, and the 1861 girls (Mary A., Emily C., Sarah L.) were his children by her [R; trade given as miller by
+  Jennifer, sailor by a website quoting the certificate]; (2) Patrick McEneny, Dublin military clerk,
   younger. Left Josephine with Ann; lived at Ilfracombe; left Josephine a small sum [R].
 - **Patrick McEneny**: Josephine's father, dead by 1889 [V]; death record not found.
 - **Mary Davie**, m. Stephen at Debenham 1765 [V], dead by 1771; Jennifer and earlier research say of Southwold [R]: "a relative and cousin of Captain Marryat R.N. the novelist" [R letter]. Most likely a
