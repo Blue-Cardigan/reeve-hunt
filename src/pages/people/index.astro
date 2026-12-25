@@ -16,10 +16,10 @@ const BAND: Record<string, string> = {
 };
 ---
 
-<Base title="Everyone · The Reeves" description="Every person in the record, nearest generation first." tips={await getSourceTips(db)}>
+<Base title="Everyone · The Reeves" description="Every person in the record, youngest generation first." tips={await getSourceTips(db)}>
   <h1>Everyone</h1>
   <p class="muted" style="margin-top:1rem">
-    {people.length} people, nearest generation first. ◆ marks an illustrated panel.
+    {people.length} people, youngest generation first. ◆ marks an illustrated panel.
   </p>
 
   <ul class="index-list">

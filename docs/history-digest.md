@@ -64,6 +64,13 @@ Estelle d. 25 Jan 1927, probate "save and except settled land", exors incl. Edmu
 the likeliest life tenant [U]. The Hall and 400 acres were still advertised Sept 1923 [V Country Life]; how they came to
 Henry is not documented. Mary Simms Reeve d. unmarried 17 Dec 1927, £31,318 [V probate]. To settle: Simms's will.
 
+**The Hall to 1993** (25 Dec 2026). Henry b. 3 Jun 1911, m. 1932 (Barnet) Gabrielle André (c.1906–17 Jul 2006) [V index,
+probate; R thepeerage]; d. 6 Oct 1993, still of Brancaster Hall, £648,708 [V index, probate]. The estate was sold in 1991
+[R Newcastle commons study, citing NRO PD 379/89]; seller and whether the house went with it not known; later the Hartop
+Trust's [R Barrow Common history]. One daughter found, treated as living, name only. Her deceased husbands: Nicholas de
+Winton of Valley Farm, Brancaster (1931–88) [V index; R thepeerage] and Capt. Alwyne Farquharson of Invercauld MC, chief of
+Clan Farquharson (1 May 1919 – 6 Oct 2021), buried Burnham Deepdale [R clan society, parish council]. To settle: Henry's will.
+
 ## Line of descent (spine), oldest first
 
 Stephen Reeve of Middleton, Suffolk, grocer, d. by 1741 [V Chancery C 11/2083/19] → **Edmund Reeve**, grocer of Norwich,
