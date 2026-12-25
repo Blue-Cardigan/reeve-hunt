@@ -131,6 +131,12 @@ nodes actually landed, so the drawing cannot drift out of step with the data. Fa
 line, mothers a dashed one, which makes visible which side of a marriage the record establishes.
 Without JavaScript the rows still read as a pedigree, minus the joining lines.
 
+Below 60rem wide the page shows a second arrangement of the same people
+(`src/components/FamilyTrunk.astro`, `src/lib/family-trunk.ts`): the line of descent runs down the
+screen, one generation a step, and the side branches fold out. Tapping a person opens a sheet with
+their summary, a link to their page and links to their relatives, which move the tree to each one.
+It is worked out from the same parent and spouse links, so new people need no extra work.
+
 ## What is deliberately absent
 
 This grew out of a puzzle hunt that mixed real history with invented narrative. **None of the
