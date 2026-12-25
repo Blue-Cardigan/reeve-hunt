@@ -1,0 +1,727 @@
+---
+import type { ContentRow } from '../lib/content';
+import { layoutPedigree } from '../lib/pedigree-layout';
+import { buildTrunk, twigMembers, type Step, type Twig } from '../lib/family-trunk';
+import TrunkCard from './TrunkCard.astro';
+import TrunkTwig from './TrunkTwig.astro';
+
+/**
+ * THE PEDIGREE ON A NARROW SCREEN.
+ *
+ * Replaces the wide tree (FamilyTree.astro) below 60rem, where the wide one can only be read by
+ * dragging it sideways. The line of descent runs down the page, so ordinary scrolling reads it;
+ * side branches are folded into <details>, which work without JavaScript. With JavaScript, a
+ * tap opens a sheet at the foot of the screen, whose family links walk around the tree.
+ *
+ * See lib/family-trunk.ts for who goes where. The sheet reads the same names, dates and
+ * summaries as the wide tree's hover cards (#tree-tip-data), so render both on the page.
+ */
+interface Props {
+  people: ContentRow[];
+}
+const { people } = Astro.props;
+const byId = new Map(people.map((p) => [p.slug, p]));
+
+// Keep both of these in step with FamilyTree.astro.
+const line = new Set<string>();
+for (const start of ['john-reeve', 'peter-reeve']) {
+  let cursor = byId.get(start);
+  while (cursor) {
+    line.add(cursor.slug);
+    cursor = cursor.data.father ? byId.get(cursor.data.father) : undefined;
+  }
+}
+const anchors = { 'frederick-marryat': 'mary-davie' };
+
+const pedigree = people.map((p) => ({
+  slug: p.slug,
+  name: p.data.name,
+  generation: p.data.generation,
+  father: p.data.father,
+  mother: p.data.mother,
+  spouses: p.data.spouses ?? [],
+  birthOrder: p.data.birthOrder ?? 0,
+}));
+const { steps, arms } = buildTrunk(pedigree, { line, anchors });
+
+// The wide tree's names and colours for the families that married in, so both views agree.
+const lanes = layoutPedigree(pedigree, { tip: 'john-reeve', heavy: line, anchors })
+  .lanes.filter((l) => l.side !== 0);
+const laneOf = (slug: string) => {
+  const i = lanes.findIndex((l) => l.entrant === slug);
+  return i < 0 ? undefined : { label: lanes[i].label, colour: `lane-${i % 4}` };
+};
+
+const label = (slug: string) => byId.get(slug)!.data.shortName ?? byId.get(slug)!.data.name;
+const headcount = (ts: Twig[]) => ts.flatMap(twigMembers).length;
+const count = (n: number) => `${n} ${n === 1 ? 'person' : 'people'}`;
+
+/** "Simms Reeve and family (14 people)", "Herbert Reeve". */
+const offLineLabel = (ts: Twig[]) => {
+  const more = headcount(ts) - ts.length;
+  return ts.map((t) => label(t.slug)).join(', ') + (more ? ` and family (${count(more)})` : '');
+};
+
+/** "Also their child", or which marriage the children came from where there was more than one. */
+const offLineLead = (s: Step) => {
+  const one = s.offLine.length === 1;
+  if (s.partners.length < 2) return one ? 'Also their child' : 'Also their children';
+  const others = new Set(
+    s.offLine.map(({ slug }) => {
+      const { father, mother } = byId.get(slug)!.data;
+      return father === s.slug ? mother : father;
+    })
+  );
+  const [other] = others;
+  return others.size === 1 && other && byId.has(other)
+    ? `${one ? 'Child' : 'Children'} with ${label(other)}`
+    : 'Other children';
+};
+
+/** Who each person's sheet links to. */
+const rel = Object.fromEntries(
+  pedigree.map((p) => {
+    const parents = [p.father, p.mother].filter((s): s is string => !!s && byId.has(s));
+    const children = pedigree
+      .filter((c) => c.father === p.slug || c.mother === p.slug)
+      .sort((a, b) => a.birthOrder - b.birthOrder);
+    const married = pedigree.filter(
+      (q) =>
+        q.slug !== p.slug &&
+        (p.spouses.includes(q.slug) ||
+          q.spouses.includes(p.slug) ||
+          children.some((c) => c.father === q.slug || c.mother === q.slug))
+    );
+    const siblings = pedigree
+      .filter((q) => q.slug !== p.slug && parents.some((s) => q.father === s || q.mother === s))
+      .sort((a, b) => a.birthOrder - b.birthOrder);
+    const slugs = (xs: { slug: string }[]) => xs.map((x) => x.slug);
+    return [
+      p.slug,
+      { l: label(p.slug), p: parents, m: slugs(married), s: slugs(siblings), c: slugs(children) },
+    ];
+  })
+);
+
+const isSplit = arms.length > 0;
+---
+
+<section class="trunk" id="trunk" aria-label="Family tree">
+  <div class="tk-top">
+    <p>Oldest first. Tap anyone to see who they were.</p>
+    <button type="button" id="trunk-all" aria-pressed="false" hidden>Show everyone</button>
+  </div>
+
+  <ol class="tk-steps">
+    {steps.map((s, i) => {
+      const last = i === steps.length - 1 && !isSplit;
+      return (
+        <li class:list={['tk-step', last && 'is-last']}>
+          {s.partners.map((m) => {
+            const lane = laneOf(m.slug);
+            return (
+              m.forebears.length > 0 && (
+                <details class:list={['tk-fold', 'tk-fold--in', lane?.colour]}>
+                  <summary>
+                    <b>{lane?.label ?? label(m.slug)}</b> line, {count(headcount(m.forebears))}
+                  </summary>
+                  <ul class="tk-list">
+                    {m.forebears.map((t) => (
+                      <TrunkTwig twig={t} byId={byId} />
+                    ))}
+                  </ul>
+                  <p class="tk-join">
+                    down to {label(m.slug)}, who married {label(s.slug)}:
+                  </p>
+                </details>
+              )
+            );
+          })}
+          <div class:list={['tk-couple', !s.partners.length && 'is-single']}>
+            <TrunkCard person={byId.get(s.slug)!} line />
+            {s.partners.length > 0 && (
+              <div class="tk-married">
+                {s.partners.map((m) => (
+                  <div class:list={[m.forebears.length > 0 && 'has-lane', laneOf(m.slug)?.colour]}>
+                    <TrunkCard person={byId.get(m.slug)!} />
+                    {m.others.map((o) => (
+                      <TrunkCard person={byId.get(o)!} married />
+                    ))}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+          {s.kin.map((k) => (
+            <div class="tk-kin">
+              {k.of && <span>Kin of {label(k.of)}</span>}
+              <TrunkCard person={byId.get(k.slug)!} />
+            </div>
+          ))}
+          {s.offLine.length > 0 && (
+            <details class="tk-fold tk-fold--off">
+              <summary>
+                {offLineLead(s)}:{' '}
+                <b>{offLineLabel(s.offLine)}</b>
+              </summary>
+              <ul class="tk-list">
+                {s.offLine.map((t) => (
+                  <TrunkTwig twig={t} byId={byId} />
+                ))}
+              </ul>
+            </details>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+
+  {
+    isSplit && (
+      <div class="tk-arms" style={`--arms:${arms.length}`}>
+        {arms.map((a) => (
+          <div class="tk-arm">
+            <TrunkCard person={byId.get(a.slug)!} line />
+            {a.partners.map((m) => (
+              <TrunkCard person={byId.get(m.slug)!} married />
+            ))}
+            {a.kin.map((k) => (
+              <TrunkCard person={byId.get(k.slug)!} />
+            ))}
+            <ul class="tk-list">
+              {a.offLine.map((t) => (
+                <TrunkTwig twig={t} byId={byId} />
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    )
+  }
+
+  <p class="tk-key">
+    <span><b class="k-line"></b> the line of descent</span>
+    <span><b class="k-unproved"></b> placement unproved</span>
+    <span><b class="k-living"></b> living</span>
+  </p>
+</section>
+
+<section id="trunk-sheet" class="sheet" aria-labelledby="trunk-sheet-name" hidden></section>
+<script type="application/json" id="trunk-rel" set:html={JSON.stringify(rel).replace(/</g, '\\u003c')} />
+
+<style is:global>
+  /* One tree at a time: this one below 60rem, the wide one above. */
+  @media (max-width: 59.99rem) {
+    /* Doubled to outrank FamilyTree's own scoped rules. */
+    .tree-scroll.tree-scroll,
+    .tree-key.tree-key {
+      display: none;
+    }
+  }
+  @media (min-width: 60rem) {
+    .trunk.trunk,
+    .sheet.sheet {
+      display: none;
+    }
+  }
+</style>
+
+<style>
+  .trunk {
+    max-width: 34rem;
+    margin: -1.25rem auto 0;
+    font-family: var(--font-ui);
+  }
+  /* Room to scroll the last people clear of the open sheet. */
+  .trunk.has-sheet {
+    padding-bottom: 60vh;
+  }
+  .tk-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.9rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .tk-top p {
+    margin: 0;
+  }
+  .tk-top button {
+    flex: none;
+    min-height: 2.75rem;
+    padding: 0 0.8rem;
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    background: var(--paper-raised);
+    color: var(--ink);
+    font: inherit;
+  }
+  .tk-top button[hidden] {
+    display: none;
+  }
+
+  /* ---- The line ------------------------------------------------------- */
+  .tk-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .tk-step {
+    position: relative;
+    margin: 0;
+    padding-bottom: 1.1rem;
+  }
+  /* The line of descent, down the middle of the left-hand column and behind everything. */
+  .tk-step::before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    bottom: 0;
+    left: calc((100% - 1.1rem) / 4);
+    border-left: 2px solid var(--seal);
+    opacity: 0.55;
+  }
+  .tk-step:first-child::before {
+    top: 1rem;
+  }
+  .tk-step.is-last::before {
+    bottom: auto;
+    height: 1rem;
+  }
+  .tk-step > :global(*) {
+    position: relative;
+    z-index: 1;
+  }
+  .tk-couple {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.1rem;
+    align-items: start;
+  }
+  /* The marriage: a short bar between the two columns. */
+  .tk-couple:not(.is-single)::before {
+    content: '';
+    position: absolute;
+    top: 1.35rem;
+    left: calc(50% - 0.55rem);
+    width: 1.1rem;
+    border-top: 2px solid var(--ink-faint);
+  }
+  .tk-married {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .tk-married > div {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .has-lane > :global(.tk-card:first-child) {
+    border-color: var(--lane);
+  }
+  .tk-kin {
+    margin: 0.4rem 0 0 calc(50% + 0.55rem);
+  }
+  .tk-kin span {
+    display: block;
+    margin: 0 0 0.15rem 0.1rem;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+  }
+
+  /* ---- Side branches --------------------------------------------------- */
+  .tk-fold {
+    border-radius: 6px;
+    font-size: 0.85rem;
+  }
+  .tk-fold summary {
+    display: flow-root;
+    position: relative;
+    box-sizing: border-box;
+    min-height: 2.75rem;
+    padding: 0.7rem 0.7rem 0.6rem 1.75rem;
+    line-height: 1.35;
+    color: var(--ink-soft);
+    cursor: pointer;
+    list-style: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tk-fold summary::-webkit-details-marker {
+    display: none;
+  }
+  .tk-fold summary::before {
+    content: '';
+    position: absolute;
+    left: 0.75rem;
+    top: 1.05rem;
+    width: 0.4rem;
+    height: 0.4rem;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(-45deg);
+  }
+  .tk-fold[open] > summary::before {
+    transform: rotate(45deg);
+  }
+  .tk-fold summary b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .tk-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .tk-fold > .tk-list {
+    padding: 0 0.7rem 0.7rem;
+  }
+
+  /* A family that married in: above the marriage, over the column it joins. */
+  .tk-fold--in {
+    margin-left: calc(50% + 0.55rem);
+    margin-bottom: 0.35rem;
+    background: color-mix(in srgb, var(--lane) 13%, var(--paper));
+  }
+  .tk-fold--in summary b {
+    color: color-mix(in srgb, var(--lane) 70%, var(--ink));
+  }
+  .tk-fold--in[open] {
+    margin-left: 0;
+  }
+  .tk-join {
+    margin: 0;
+    padding: 0 0.7rem 0.6rem;
+    text-align: right;
+    color: var(--ink-soft);
+  }
+  /* Brothers and sisters off the line: below their parents, across the page. */
+  .tk-fold--off {
+    margin-top: 0.5rem;
+    background: var(--paper-sunk);
+  }
+
+  .lane-0 { --lane: #3f7fa8; }
+  .lane-1 { --lane: #8a6bb0; }
+  .lane-2 { --lane: #4f8a5a; }
+  .lane-3 { --lane: #b07a2a; }
+
+  /* ---- Where the line divides ------------------------------------------ */
+  .tk-arms {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--arms), minmax(0, 1fr));
+    column-gap: 1.1rem;
+    padding-top: 1.1rem;
+  }
+  /* A bar from the middle of the first arm to the middle of the last. */
+  .tk-arms::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: calc(50% / var(--arms) - 0.275rem);
+    right: calc(50% / var(--arms) - 0.275rem);
+    border-top: 2px solid var(--seal);
+    opacity: 0.55;
+  }
+  .tk-arm {
+    position: relative;
+    display: grid;
+    gap: 0.35rem;
+    align-content: start;
+  }
+  .tk-arm::before {
+    content: '';
+    position: absolute;
+    top: -1.1rem;
+    left: 50%;
+    height: 1.1rem;
+    border-left: 2px solid var(--seal);
+    opacity: 0.55;
+  }
+  .tk-arm > .tk-list {
+    margin: 0.2rem 0 0 0.45rem;
+    padding-left: 0.65rem;
+    border-left: 1.5px solid var(--rule);
+  }
+
+  .tk-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    margin: 1.5rem 0 0;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+  }
+  .tk-key b {
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-right: 0.3rem;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    vertical-align: -1px;
+  }
+  .tk-key .k-line {
+    border-color: var(--seal);
+    background: var(--seal-tint);
+  }
+  .tk-key .k-unproved {
+    border: 1px dashed var(--accent-unproved);
+  }
+  .tk-key .k-living {
+    border-color: var(--accent-verified);
+  }
+
+  /* ---- The sheet -------------------------------------------------------- */
+  .sheet {
+    position: fixed;
+    z-index: 20;
+    inset: auto 0 0;
+    box-sizing: border-box;
+    max-width: 38rem;
+    max-height: 56vh;
+    margin: 0 auto;
+    padding: 0.9rem 1rem calc(1rem + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--rule);
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    background: var(--paper-raised);
+    box-shadow: 0 -6px 24px rgb(0 0 0 / 0.16);
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+  .sheet[hidden] {
+    display: none;
+  }
+  /* Built by script, so out of reach of Astro's scoping. */
+  .sheet :global(.sh-head) {
+    display: flex;
+    gap: 0.8rem;
+    padding-right: 2.6rem;
+  }
+  .sheet :global(img) {
+    flex: none;
+    width: 4.2rem;
+    height: 5.2rem;
+    object-fit: cover;
+    object-position: 50% 20%;
+    border-radius: 4px;
+    background: var(--rule);
+  }
+  .sheet :global(h2) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.2;
+    outline: none;
+  }
+  .sheet :global(p) {
+    margin: 0.2rem 0 0;
+    color: var(--ink-soft);
+  }
+  .sheet :global(.sh-close) {
+    position: absolute;
+    top: 0.3rem;
+    right: 0.3rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    background: none;
+    color: var(--ink-soft);
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+  .sheet :global(.sh-open) {
+    display: block;
+    margin: 0.8rem 0;
+    padding: 0.7rem;
+    border-radius: 6px;
+    background: var(--seal);
+    color: var(--paper-raised);
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+  }
+  .sheet :global(.sh-rel) {
+    display: grid;
+    grid-template-columns: 4.6rem 1fr;
+    align-items: baseline;
+    margin-top: 0.4rem;
+    color: var(--ink-soft);
+  }
+  .sheet :global(.sh-rel div) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .sheet :global(.sh-rel button) {
+    min-height: 2.5rem;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+  }
+</style>
+
+<script>
+  /**
+   * The phone tree's navigation.
+   *
+   *   tap a person          → the sheet: who they were, their family, and a link to their page
+   *   tap a relative there  → the tree unfolds to that person, and the sheet follows
+   *   /#node-<slug>         → the same, so "The whole pedigree" links land on the right person
+   */
+  type Tip = { n: string; q: string | null; d: string; s: string; p: string | null };
+  type Rel = { l: string; p: string[]; m: string[]; s: string[]; c: string[] };
+
+  const trunk = document.getElementById('trunk');
+  const sheet = document.getElementById('trunk-sheet');
+  const tipsRaw = document.getElementById('tree-tip-data')?.textContent;
+  const relRaw = document.getElementById('trunk-rel')?.textContent;
+
+  if (trunk && sheet && tipsRaw && relRaw) {
+    const TIPS: Record<string, Tip> = JSON.parse(tipsRaw);
+    const REL: Record<string, Rel> = JSON.parse(relRaw);
+    const narrow = window.matchMedia('(max-width: 59.99rem)');
+    const folds = [...trunk.querySelectorAll('details')];
+    const all = document.getElementById('trunk-all') as HTMLButtonElement;
+    let current: HTMLElement | null = null;
+
+    const cardOf = (slug: string) =>
+      trunk.querySelector<HTMLElement>(`[data-person="${CSS.escape(slug)}"]`);
+
+    const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = '') => {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text) e.textContent = text;
+      return e;
+    };
+
+    const close = (refocus = false) => {
+      sheet.hidden = true;
+      trunk.classList.remove('has-sheet');
+      current?.removeAttribute('aria-current');
+      if (refocus) current?.focus({ preventScroll: true });
+      current = null;
+    };
+
+    /** Bring the card into the part of the screen the sheet leaves free. */
+    const reveal = (card: HTMLElement, always: boolean) => {
+      const free = window.innerHeight - sheet.offsetHeight;
+      const r = card.getBoundingClientRect();
+      if (!always && r.top >= 8 && r.bottom <= free - 8) return;
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollBy({
+        top: r.top - Math.max(8, (free - r.height) / 2),
+        behavior: calm ? 'auto' : 'smooth',
+      });
+    };
+
+    const open = (slug: string, jump = false) => {
+      const card = cardOf(slug);
+      const d = TIPS[slug];
+      const r = REL[slug];
+      if (!card || !d || !r) return;
+
+      current?.removeAttribute('aria-current');
+      current = card;
+      card.setAttribute('aria-current', 'true');
+      for (let f = card.closest('details'); f; f = f.parentElement?.closest('details') ?? null) {
+        f.open = true;
+      }
+
+      const head = el('div', 'sh-head');
+      if (d.p) {
+        const img = el('img');
+        img.src = d.p;
+        img.alt = '';
+        head.append(img);
+      }
+      const words = el('div');
+      const name = el('h2', '', d.q ? `${d.n}, ${d.q}` : d.n);
+      name.id = 'trunk-sheet-name';
+      name.tabIndex = -1;
+      words.append(name, el('p', '', d.d), el('p', '', d.s));
+      head.append(words);
+
+      const x = el('button', 'sh-close', '×');
+      x.type = 'button';
+      x.setAttribute('aria-label', 'Close');
+      x.addEventListener('click', () => close(true));
+
+      const go = el('a', 'sh-open', 'Open their page');
+      go.href = `/people/${slug}`;
+
+      sheet.replaceChildren(head, x, go);
+      const groups: [string, string[]][] = [
+        ['Parents', r.p],
+        ['Married', r.m],
+        ['Siblings', r.s],
+        ['Children', r.c],
+      ];
+      for (const [title, slugs] of groups) {
+        if (!slugs.length) continue;
+        const row = el('div', 'sh-rel');
+        const links = el('div');
+        for (const s of slugs) {
+          const b = el('button', '', REL[s].l);
+          b.type = 'button';
+          b.addEventListener('click', () => open(s, true));
+          links.append(b);
+        }
+        row.append(el('span', '', title), links);
+        sheet.append(row);
+      }
+
+      sheet.hidden = false;
+      sheet.scrollTop = 0;
+      trunk.classList.add('has-sheet');
+      name.focus({ preventScroll: true });
+      reveal(card, jump);
+    };
+
+    trunk.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const card = (e.target as Element).closest<HTMLElement>('[data-person]');
+      if (!card) return;
+      e.preventDefault();
+      if (card === current) close();
+      else open(card.dataset.person!);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && current) close(true);
+    });
+
+    const syncAll = () => {
+      const every = folds.every((f) => f.open);
+      all.setAttribute('aria-pressed', String(every));
+      all.textContent = every ? 'Fold away' : 'Show everyone';
+    };
+    all.hidden = !folds.length;
+    all.addEventListener('click', () => {
+      const to = !folds.every((f) => f.open);
+      folds.forEach((f) => (f.open = to));
+    });
+    folds.forEach((f) => f.addEventListener('toggle', syncAll));
+
+    const fromHash = () => {
+      const slug = location.hash.match(/^#node-(.+)$/)?.[1];
+      if (slug && narrow.matches) open(decodeURIComponent(slug), true);
+    };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    narrow.addEventListener('change', () => close());
+  }
+</script>

@@ -1,0 +1,49 @@
+---
+import type { Twig } from '../lib/family-trunk';
+import type { ContentRow } from '../lib/content';
+import TrunkCard from './TrunkCard.astro';
+
+/** One person, whoever they married, and their descendants, indented a step per generation. */
+interface Props {
+  twig: Twig;
+  byId: Map<string, ContentRow>;
+}
+const { twig, byId } = Astro.props;
+---
+
+<li class="twig">
+  <div class="twig-pair">
+    <TrunkCard person={byId.get(twig.slug)!} />
+    {twig.partners.map((p) => <TrunkCard person={byId.get(p)!} married />)}
+  </div>
+  {
+    twig.children.length > 0 && (
+      <ul class="twigs">
+        {twig.children.map((c) => (
+          <Astro.self twig={c} byId={byId} />
+        ))}
+      </ul>
+    )
+  }
+</li>
+
+<style>
+  .twig {
+    position: relative;
+    margin: 0;
+    padding: 0;
+  }
+  .twig-pair {
+    display: grid;
+    gap: 0.25rem;
+  }
+  /* Children hang from a rule that drops from their parents' left edge. */
+  .twigs {
+    list-style: none;
+    margin: 0.4rem 0 0 0.45rem;
+    padding: 0 0 0 0.75rem;
+    border-left: 1.5px solid var(--rule);
+    display: grid;
+    gap: 0.4rem;
+  }
+</style>

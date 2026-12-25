@@ -3,6 +3,7 @@ import { DB } from '../lib/bindings';
 import { getAll, getSourceTips } from '../lib/content';
 import Base from '../layouts/Base.astro';
 import FamilyTree from '../components/FamilyTree.astro';
+import FamilyTrunk from '../components/FamilyTrunk.astro';
 
 const db = DB;
 const people = await getAll(db, 'people');
@@ -21,5 +22,8 @@ const people = await getAll(db, 'people');
       and duplicating it made getElementById return this heading instead, which silently
       stopped the descent lines from ever being drawn. Kept so old /#pedigree links land. */}
   <span id="pedigree" aria-hidden="true"></span>
+  {/* The same people twice, and CSS shows one: across the page where there is width for it,
+      down the page on a phone. */}
   <FamilyTree people={people} />
+  <FamilyTrunk people={people} />
 </Base>
