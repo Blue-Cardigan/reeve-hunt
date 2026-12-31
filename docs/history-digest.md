@@ -39,8 +39,8 @@ was much the richer.
 Probate calendar [V, `probate-calendar`]: Joseph Newman Reeve d. 14 Mar 1862, under £8,000. Mary (Simms) Reeve d. 29 Feb
 1872 at Brancaster Hall, exors son Edmund (surgeon, Swaffham) and dau. Anne Simms Reeve. Henry Adolphus Focking d. 4 Nov
 1883, 15 Bayswater Terrace, £52,250 (m. Ann Dodman, Richmond, 1861). Martin Dodman of Titchwell, gent., d. 26 Jan 1887,
-aged c.65, exors nephew John and niece Helen (Ann and Sarah's brother, bapt. Thornham 1822 [V `dodman-records`]). Dr Edmund Reeve d. Feb 1892
-(20th or 29th; calendar read both ways), £4,581, exors Edmund (solicitor; earliest dated record of him as such) and
+aged c.65, exors nephew John and niece Helen (Ann and Sarah's brother, bapt. Thornham 1822 [V `dodman-records`]). Dr Edmund Reeve d. 29 Feb 1892,
+£4,581, exors Edmund (solicitor) and
 Frances Ellen Reeve. Ann Focking d. 6 May 1907, 74 Thorpe Road, Norwich, aged 88 by the index (86 by her 1820 baptism [V `dodman-records`]), £71,584 (bears out the family's ~£11M).
 Simms Reeve d. 29 Oct 1919, £56,311, exors Edmund, Norman James Adams (engineer) and Maj. J. H. T. Priestman.
 Josephine d. 25 Nov 1923, £20,294 (~£1.6M by CPI; family said ~£1.1M). Edmund d. 16 Mar 1944, Sutton Lodge, Ipswich Rd, £29,773. Muriel
@@ -78,7 +78,7 @@ m. 29 Sep 1736 Norwich Cathedral **Elizabeth Castell** of St Augustine's [V regi
 Reeve", hosier of Halesworth and Norwich, will 8 Feb 1794 [V catalogue], m. (1) 1765 Debenham Mary Davie, (2) 1771
 Halesworth **Mary Newman** (c.1751–1824) [V] (Stephen as son of Edmund and Elizabeth: [R], his baptism not found) →
 **Joseph Newman Reeve** (bapt. Halesworth 2 Jun 1783, d. Brancaster 14 Mar 1862) [V] "Cutfinger" m. 1821/22 **Mary Law Simms** (1792–1872) [V], daughter of **Law Simms** and **Ann Raven**, daughter
-of **John Raven** → **Dr Edmund Reeve** (bapt. 1829, d. Feb 1892) [V] m. 1859 **Kate Sewell** (c.1839–83), daughter of **John Sewell** of Swaffham → **Edmund Reeve**, solicitor
+of **John Raven** → **Dr Edmund Reeve** (bapt. 1829, d. 29 Feb 1892) [V] m. 1859 **Kate Sewell** (c.1839–83), daughter of **John Sewell** of North Pickenham → **Edmund Reeve**, solicitor
 (1861–1944), m. 1889 **Josephine Maria McEneny** (1864–1923), daughter of **Patrick McEneny** and **Sarah Dodman**,
 daughter of **Martin Dodman** of Titchwell (bapt. Grimston 2 Oct 1785, bur. Titchwell 7 Apr 1854) and **Sarah Wilson** (m. Brancaster 15 Jan 1813), son of **Martin** and **Elizabeth Dodman** of Grimston [V] → **Adolphus Edmund Reeve** (1890–1941) m. **Mary Durell Barnes** (b. 1892), daughter of **Henry Barnes** of Faversham and **Mary Emma** (née Barnes or
 Godge) [R] → **John Edmund
@@ -149,17 +149,19 @@ Christopher (living).
   7 Apr, aged 70; will PROB 11/2192 [V].
 - **1854** Simms Reeve m. Anne Browne (b. c.1830 Field Dalling; of the Titchwell Brownes); she is probably the sitter of
   Frederick Sandys's 1860 *Portrait of a Lady* (UMMA, bought 1987) [V catalogue].
-- **1859** Dr Edmund Reeve m. Kate Sewell, Swaffham [V index]. Six sons incl. Edmund (1861), Arthur (clergyman),
-  Charles Ernest, Herbert (1868–1956; Archdeacon of Waitotara NZ; Rector of Brancaster 1924–45), Harold Sewell [V/R].
-  The doctor practised at Swaffham, then as Poor Law medical officer, 5th district Aylsham Union, at Reepham; sang comic
-  songs at fundraisers [R].
+- **1859** Dr Edmund Reeve m. Kate Sewell, North Pickenham, 27 Apr [V `reeve-sewell-registers`]. Nine children: Edmund (1861), Mary Catherine
+  (1863–92), John Newman (1864), Arthur (1865; clergyman), Charles Ernest (1867), Herbert (1868–1956; Archdeacon of Waitotara NZ;
+  Rector of Brancaster 1924–45), Harold Sewell (1869), Frances Ellen (1870), Francis Newman (c.1875–86) [V].
+  The doctor practised at Swaffham, then as Poor Law medical officer, 5th district Aylsham Union, at Reepham by 1877. Family says he sang
+  comic songs at fundraisers [R]; the Edmund Reeve singing at Reepham in 1887 was probably his son [U]. Lived in London Street, Swaffham, in 1869
+  [V `edmund-reeve-doctor-records`].
 - **1872** Simms Reeve Recorder of Great Yarmouth (declared 24 Apr). JP; lord of the manor; **1898 High Sheriff of
   Norfolk** [V Gazette]. QC only per museum catalogue [R].
-- **1880** Mills & Reeve founded in Norwich by Henry Mills and Edmund Reeve, for Norwich tramway legal work [R firm lore].
-  Edmund was 18, too young to be a solicitor [U: compressed in telling]. No Norwich trams ran until July 1900.
-- **1883** Kate Reeve dies, Aylsham district (includes Reepham), aged 44 [V index]. Family says she was tossed by a cow outside a Reepham pub
-  [R; no inquest report found]. Kate's father John Sewell, Swaffham farmer, often in court; her brother John (m. Celia
-  Groom, Little Walsingham) shot himself after a riding fall; her cousin Caroline m. Edmund Plane Middleton of Hindringham
+- **1884–89** Mills & Reeve founded in Norwich by Henry Jacob Mills and Edmund Reeve. The firm says 1880, for tramway work [R firm lore].
+  Edmund passed his Final in 1883 [V]; the firm existed by Oct 1889 [V]; obituary: two years after he joined Sam Linay [V `edp-edmund-reeve-1944`]. No Norwich trams ran until July 1900.
+- **17 Sep 1883** Kate Reeve dies aged 44, tossed by a cow on 25 Aug at the Woodrow Inn, Cawston; open verdict
+  [V `kate-reeve-inquest-1883`]. Kate's father John Sewell, Manor Farm, North Pickenham, often in court [R]; her brother John (m. Celia
+  Groom, Great Walsingham) took his own life, 26 May 1877, after a riding fall years before [V `john-sewell-inquest-1877`]; her cousin Caroline m. Edmund Plane Middleton of Hindringham
   Hall [R].
 - **9 Oct 1889** Edmund (solicitor) m. Josephine Maria McEneny at Christ Church, Lancaster Gate. She is "only surviving
   child of the late Patrick McEneny Esq., of Dublin, and niece of Mrs Focking", given away by uncle Alfred Dodman of
@@ -304,8 +306,8 @@ Reeve, Henry Adolphus Focking, Louis Henri Goris and Mary Simms Reeve.
 
 Stephen's baptism (Norwich, c.1740) to prove him a son of Edmund and Elizabeth. Elizabeth's Walloon baptism. The
 Sheriff's will (PROB 11/1837/362). Law Simms's 1792/93 purchase (deed, manor rolls). The rest of Martin Dodman's will (PROB 11/2192, next folio);
-Sarah Wilson's burial; Sarah Dodman's baptism. The lost "Cutfinger" cutting. Kate's
-inquest (Norfolk papers, late 1883). Edmund's admission as solicitor vs 1880 founding. Adolphus: WO 339/9041, ICRC POW
+Sarah Wilson's burial; Sarah Dodman's baptism. The lost "Cutfinger" cutting. Law Lists 1884–89
+for the year Mills & Reeve began. Adolphus: WO 339/9041, ICRC POW
 card, divorce file J 77/2322/2689, marriage to Mary (abroad?), Laura Marshall's child. Rachel's marriage (Scotland?).
 Barnes/Godge parentage. The wills behind the probate entries (beneficiaries). Who sold Titchwell Marsh to the RSPB. Location of the original signet, the Sheriff's seal, the J.N.R.
 fob seal, Stephen's miniature, John's sovereign.
