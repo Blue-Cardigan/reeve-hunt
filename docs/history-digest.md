@@ -153,8 +153,8 @@ Christopher (living).
   (1863–92), John Newman (1864), Arthur (1865; clergyman), Charles Ernest (1867), Herbert (1868–1956; Archdeacon of Waitotara NZ;
   Rector of Brancaster 1924–45), Harold Sewell (1869), Frances Ellen (1870), Francis Newman (c.1875–86) [V].
   The doctor practised at Swaffham, then as Poor Law medical officer, 5th district Aylsham Union, at Reepham by 1877. Family says he sang
-  comic songs at fundraisers [R]; the Edmund Reeve singing at Reepham in 1887 was probably his son [U]. Lived in London Street, SWAFFHAM, in 1869
-  (not London Street, Norwich, the firm's later address) [V `edmund-reeve-doctor-records`].
+  comic songs at fundraisers [R]; the Edmund Reeve singing at Reepham in 1887 was probably his son [U]. Lived in London Street, Swaffham, in 1869
+  [V `edmund-reeve-doctor-records`].
 - **1872** Simms Reeve Recorder of Great Yarmouth (declared 24 Apr). JP; lord of the manor; **1898 High Sheriff of
   Norfolk** [V Gazette]. QC only per museum catalogue [R].
 - **1884–89** Mills & Reeve founded in Norwich by Henry Jacob Mills and Edmund Reeve. The firm says 1880, for tramway work [R firm lore].
